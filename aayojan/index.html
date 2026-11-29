@@ -132,6 +132,7 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
 .pdf .pb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.btn.sm{padding:5px 10px;font-size:13px;border-radius:9px}.btn.lt{background:var(--cream);color:var(--navy);border:1px solid var(--gold)}
 .note{color:var(--muted);font-size:13px;margin-top:10px}
 .scrim{display:none}
+.wdm{display:none}
 .subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px}
 .sbtn{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
 .sc{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;position:relative;box-shadow:0 8px 18px rgba(10,26,68,.22),inset 0 -5px 0 rgba(0,0,0,.15);transition:transform .2s}
@@ -151,7 +152,8 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
  .side{transform:translateX(-100%)}.side.open{transform:none}
  .main{margin-left:0}.top .ham{display:block}
  .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
- .hero{padding:22px}.hero h1{font-size:23px}.hero .badge{position:static;display:inline-block;margin-top:14px}
+ .hero{padding:16px 16px;border-radius:16px}.hero h1{font-size:20px}.hero p{display:none}.hero .badge{display:none}
+ .hero .today{margin-top:10px;font-size:13px;padding:6px 10px;border-radius:10px;display:block;line-height:1.5}.wdm{display:block;color:var(--gold)}.nx{display:block}.nx i{display:none}
  .circle{width:96px;height:96px}.circle b{font-size:36px}.stds{grid-template-columns:repeat(3,1fr);gap:14px}
  .les{grid-template-columns:1fr}.wrap{padding:14px}.top .yr{display:none}
 }
@@ -213,17 +215,18 @@ function home(){
  const t=iso(new Date()), nd=nearestDay(t), i=D.days.indexOf(nd);
  let s=`<div class="hero"><h1>ધોરણ 3 થી 8 નું <span>શૈક્ષણિક આયોજન</span></h1>
  <p>માસવાર આયોજન, વાર્ષિક આયોજન, પાઠવાર અધ્યયન નિષ્પત્તિ અને દિવસ મુજબ બદલાતું દૈનિક આયોજન – એક જ જગ્યાએ.</p>
- <div class="today">📅 આજે : ${fmt(t)} ${t!==nd?'· આગામી કાર્યદિવસ : '+fmt(nd):''}</div>
+ <div class="today">📅 આજે : ${fmt(t)}${t!==nd?'<span class="nx"><i> · </i>આગામી કાર્યદિવસ : '+fmt(nd)+'</span>':''}<span class="wdm">કાર્યદિવસ ${i+1} / ${D.days.length} · દ્વિતીય સત્ર</span></div>
  <div class="badge">કાર્યદિવસ<br>${i+1} / ${D.days.length}<small>દ્વિતીય સત્ર</small></div></div>
  <div class="sec-t">ધોરણ પસંદ કરો</div><div class="stds">`;
  STDS.forEach(n=>s+=`<a class="stdbtn" href="#/std/${n}/daily"><div class="circle g${n}"><b>${n}</b><small>ધોરણ</small></div><span>ધોરણ ${n}</span></a>`);
- s+=`</div><div class="sec-t">ઝડપી લિંક</div><div class="tiles">`;
- VIEWS.forEach(v=>s+=`<a class="tile" href="#/std/${curStd}/${v[0]}"><div class="ti">${v[1]}</div><div><b>${v[2]}</b><small>${v[3]}</small></div></a>`);
+ s+='</div>';
  Object.entries(GRP).forEach(([g,G])=>{
-  s+=`</div><div class="sec-t">📚 ${G.t} – વિષયવાર દૈનિક આયોજન</div><div class="subs">`;
+  s+=`<div class="sec-t">📚 ${G.t} – વિષયવાર દૈનિક આયોજન</div><div class="subs">`;
   G.subs.forEach(k=>s+=`<a class="sbtn" href="#/sub/${g}/${k}"><div class="sc" style="background:${SCOL[k]}">${ICON[k]}</div><span>${D.subj[k]}</span></a>`);
+  s+='</div>';
  });
- s+=`</div><div class="sec-t">અન્ય</div><div class="tiles">`;
+ s+=`<div class="sec-t">આયોજન</div><div class="tiles">`;
+ VIEWS.forEach(v=>s+=`<a class="tile" href="#/std/${curStd}/${v[0]}"><div class="ti">${v[1]}</div><div><b>${v[2]}</b><small>${v[3]}</small></div></a>`);
  s+=`<a class="tile" href="#/pdf"><div class="ti">📄</div><div><b>PDF ડાઉનલોડ</b><small>છાપવા માટે બધી ફાઇલો</small></div></a></div>`;
  return s;
 }
