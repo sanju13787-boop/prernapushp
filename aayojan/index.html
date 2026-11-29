@@ -146,6 +146,35 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
 .tabpill{padding:6px 12px;border-radius:20px;text-decoration:none;font-weight:600;color:var(--navy);border:1px solid var(--line);font-size:13.5px}
 .tabpill.on{background:var(--navy)!important;color:var(--gold);border-color:var(--navy)}
 .mini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;margin-right:4px}
+
+/* ---------- dark mode ---------- */
+html.dark{--bg:#0b1020;--ink:#e3e8f6;--muted:#9aa6c4;--line:#27315a;--cream:#2b2510;--card:#131a33;
+--c-guj:#1a2a4d;--c-mat:#3b2a16;--c-env:#14352a;--c-sci:#14352a;--c-ss:#2a2350;--c-eng:#0f3442;--c-hin:#40192a;--c-san:#3a3313}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark .top{background:rgba(13,18,38,.92)}
+html.dark .shead,html.dark .card,html.dark .dcard,html.dark .tile,html.dark .dnav,html.dark .pdf{background:var(--card);box-shadow:none}
+html.dark .les .ln{background:#0f1530}
+html.dark .sec-t,html.dark .top .crumb,html.dark .shead h2,html.dark .acc summary,html.dark .les .ln,html.dark .tile b,html.dark .pdf b,html.dark .dnav .dt{color:#fff}
+html.dark .stdbtn span,html.dark .sbtn span,html.dark .spick span,html.dark .dcard .hd b,html.dark .chip{color:var(--ink)}
+html.dark .tabs a,html.dark .tabpill,html.dark .dnav button,html.dark .dnav input{color:var(--ink);background:#1a2245;border-color:var(--line)}
+html.dark .tabs a.on,html.dark .tabpill.on,html.dark .dnav button.pri{background:var(--gold)!important;color:#0a1a44;border-color:var(--gold)}
+html.dark .dnav input{color-scheme:dark}
+html.dark tbody tr:nth-child(even) td:not(.m){background:#161e3c}
+html.dark .ann .nov{background:#1b2347!important}
+html.dark .it{border-color:#2a3460}
+html.dark .rv,html.dark .dcard .hd span,html.dark .les .ln span{color:#ff8a7a}
+html.dark .msg{background:#3a1717;border-color:#6b2a2a;color:#ffc2b8}
+html.dark .b1{background:#3a1626}html.dark .b1 h4{color:#ff8fb0}
+html.dark .b2{background:#1a2250}html.dark .b2 h4{color:#9fb0ff}
+html.dark .b3{background:#3a1b1a}html.dark .b3 h4{color:#ff9a8c}
+html.dark .b4{background:#352a0c}html.dark .b4 h4{color:#ffd25a}
+html.dark .b5{background:#0f2c44}html.dark .b5 h4{color:#7cc4ff}
+html.dark .btn.lt{background:#2b2510;color:var(--gold)}
+html.dark .tile .ti{background:#2b2510}
+html.dark .pdf .ic{background:#3a1717;color:#ff8a7a}
+html.dark .apr{color:#0a1a44}
+.theme{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:40px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;display:grid;place-items:center}
+@media print{html.dark body{background:#fff;color:#000}}
 @media (max-width:900px){
  .subs{grid-template-columns:repeat(3,1fr);gap:12px}.sc{width:70px;height:70px;font-size:24px}
  .spick .circle{width:36px;height:36px}.spick .circle b{font-size:16px}.spick{gap:6px}.spick .circle.sel{transform:scale(1.08)}
@@ -154,11 +183,12 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
  .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25}
  .hero{padding:16px 16px;border-radius:16px}.hero h1{font-size:20px}.hero p{display:none}.hero .badge{display:none}
  .hero .today{margin-top:10px;font-size:13px;padding:6px 10px;border-radius:10px;display:block;line-height:1.5}.wdm{display:block;color:var(--gold)}.nx{display:block}.nx i{display:none}
- .circle{width:96px;height:96px}.circle b{font-size:36px}.stds{grid-template-columns:repeat(3,1fr);gap:14px}
+ .circle{width:72px;height:72px}.circle b{font-size:28px}.circle small{bottom:10px;font-size:9.5px}.circle:before{inset:4px}.stds{grid-template-columns:repeat(3,1fr);gap:10px}.stdbtn{gap:6px}.stdbtn span{font-size:13.5px}
  .les{grid-template-columns:1fr}.wrap{padding:14px}.top .yr{display:none}
 }
 @media print{.side,.top,.dnav button,.dnav input,.tabs,.foot{display:none!important}.main{margin:0}.wrap{padding:0}}
 </style>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');})();</script>
 </head>
 <body>
 <aside class="side" id="side">
@@ -172,7 +202,7 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
- <div class="top"><button class="ham" id="ham" aria-label="menu">☰</button><div class="crumb" id="crumb">હોમ</div><div class="yr">વર્ષ 2026-27</div></div>
+ <div class="top"><button class="ham" id="ham" aria-label="menu">☰</button><div class="crumb" id="crumb">હોમ</div><button class="theme" id="theme" title="Light / Dark mode" aria-label="Light / Dark mode">🌙</button><div class="yr">વર્ષ 2026-27</div></div>
  <div class="wrap" id="app"></div>
  <div class="foot">એકમ ક્રમ અને અધ્યયન નિષ્પત્તિ GCERT, ગાંધીનગર મુજબ · Created By સંજય કતબા · WhatsApp 96876 13787</div>
 </div>
@@ -336,6 +366,9 @@ function render(){
 }
 $('#ham').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('show')};
 $('#scrim').onclick=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('show')};
+function setThemeIcon(){$('#theme').textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'}
+$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}setThemeIcon()};
+setThemeIcon();
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 // refresh daily automatically when date changes (page kept open overnight)
 let lastToday=iso(new Date());setInterval(()=>{const t=iso(new Date());if(t!==lastToday){lastToday=t;curDay=null;render();}},60000);
