@@ -132,6 +132,10 @@ tbody tr:nth-child(even) td:not(.m){background:#fffcf0}
 .pdf .pb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.btn.sm{padding:5px 10px;font-size:13px;border-radius:9px}.btn.lt{background:var(--cream);color:var(--navy);border:1px solid var(--gold)}
 .note{color:var(--muted);font-size:13px;margin-top:10px}
 .scrim{display:none}
+.pic .stdbtn em,.pic.sm .stdbtn em{font-style:normal;font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
+.pic .circle b{font-size:40px}.pic .circle small{bottom:14px;font-weight:700}
+.pic.sm{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:900px){.pic .circle b{font-size:28px}.pic .circle small{bottom:6px;font-size:9px}.pic .stdbtn em{font-size:11px}.pic.sm{grid-template-columns:repeat(3,1fr)}}
 .holi{display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,#fff4d6,#ffe1e1);border:2px dashed #e67e22;border-radius:20px;padding:22px 24px;margin-bottom:14px}
 .holi .em{font-size:56px;line-height:1}.holi b{display:block;font-size:22px;color:#c0392b}.holi span{display:block;color:var(--muted);margin:4px 0 12px;font-weight:600}
 .dnav.hd{border-color:#e67e22;background:#fff8ef}.chip.hchip{background:#ffe1e1;border-color:#e67e22;color:#c0392b}
@@ -239,7 +243,7 @@ function nav(){
   G.subs.forEach(k=>s+=a(`#/sub/${g}/${k}`,ICON[k],D.subj[k]+' – દૈનિક',sp==g+'/'+k));
   s+='</details>';
  });
- s+='<div class="grp">અન્ય</div>'+a('#/pdf','📄','PDF ડાઉનલોડ',h=='#/pdf');
+ s+='<div class="grp">અન્ય</div>'+`<details class="sub" ${p[1]==='pdf'?'open':''}><summary><span class="ic">📄</span>PDF ડાઉનલોડ</summary>`+a('#/pdf','🗂️','બધા વિભાગ',h=='#/pdf')+PGRP.map(G=>a('#/pdf/'+G[0],G[2],G[3],p[1]==='pdf'&&p[2]==G[0])).join('')+'</details>';
  $('#nav').innerHTML=s;
  function a(href,ic,t,on){return `<a href="${href}" class="${on?'on':''}"><span class="ic">${ic}</span>${t}</a>`}
 }
@@ -354,15 +358,35 @@ function subDaily(g,k){
  return h+'</div>'+(g=='p'&&k=='hin'?'<p class="note">હિન્દી વિષય ધોરણ 4 અને 5 માં જ છે.</p>':'')+NOTE;
 }
 function go(step){let d=curDay||iso(new Date());if(d<S0)d=S0;if(d>S1)d=S1;d=addDays(d,step);if(d<S0)d=S0;if(d>S1)d=S1;curDay=d;render();window.scrollTo({top:0,behavior:'smooth'});}
-const PGRP=[['Masvar_Ayojan','📅 માસવાર આયોજન'],['Masik_Ayojan','📒 માસિક આયોજન (નોટબુક પદ્ધતિ)'],['Masvar_Nondhpothi','🗒️ માસવાર – નોંધપોથીના મુદ્દા'],['Varshik','🗓️ વાર્ષિક આયોજન'],['Patvar','🎯 પાઠવાર અધ્યયન નિષ્પત્તિ'],['Dainik','📘 દૈનિક આયોજન']];
-function pdfs(){
+const PGRP=[['masvar','Masvar_Ayojan','📅','માસવાર આયોજન','મહિના મુજબ પાઠની યાદી'],['masik','Masik_Ayojan','📒','માસિક આયોજન','નોટબુક પદ્ધતિ – પાઠ સામે પ્રવૃત્તિ'],['nondh','Masvar_Nondhpothi','🗒️','નોંધપોથીના મુદ્દા','તારીખવાર દૈનિક નોંધપોથી'],['varshik','Varshik','🗓️','વાર્ષિક આયોજન','જૂનથી એપ્રિલ – એકમ યાદી'],['patvar','Patvar','🎯','પાઠવાર નિષ્પત્તિ','પાઠ સામે અધ્યયન નિષ્પત્તિ'],['dainik','Dainik','📘','દૈનિક આયોજન','123 કાર્યદિવસનું આયોજન']];
+const PSUB=[['std','🏫','ધોરણવાર','એક ધોરણના બધા વિષય'],['s35','🧒','વિષયવાર ધો. 3–5','એક વિષયમાં ધો. 3, 4, 5'],['s68','🧑‍🎓','વિષયવાર ધો. 6–8','એક વિષયમાં ધો. 6, 7, 8']];
+function pcat(c){const G=PGRP.find(x=>x[0]==c);return PDFS.filter(([h])=>h.startsWith('pdf/'+G[1])&&!(G[1]==='Masvar_Ayojan'&&h.includes('Nondhpothi')))}
+function psub(h){if(/_Std[3-8]\.pdf$/.test(h)||/Std3-5\.pdf$/.test(h)&&h.includes('Masvar_Ayojan_Std3-5')||h.includes('Std-wise')||h.includes('Std3-8'))return 'std';if(h.includes('Std3-5'))return 's35';if(h.includes('Std6-8'))return 's68';return 'std'}
+const PCOL={masvar:'g7',masik:'g6',nondh:'g4',varshik:'g5',patvar:'g3',dainik:'g8'};
+function pcard([h,t]){return `<div class="pdf" data-f="${h}"><div class="ic">PDF</div><div style="flex:1"><b>${t}</b><small class="st">2026-27</small><div class="pb"><a class="btn sm" href="${h}" download>⬇️ ડાઉનલોડ</a><a class="btn sm lt" href="${h}" target="_blank" rel="noopener">👁️ ખોલો</a></div></div></div>`}
+function pdfs(c,sub){
  setTimeout(checkPdf,50);
- return `<div class="sec-t">PDF ડાઉનલોડ</div><div id="pmsg"></div>${PGRP.map(([pre,gt])=>{const L=PDFS.filter(([h])=>h.startsWith('pdf/'+pre)&&!(pre==='Masvar_Ayojan'&&h.includes('Nondhpothi')));return L.length?`<div class="sec-t" style="font-size:16px;margin-top:18px">${gt}</div><div class="pdfs">${L.map(([h,t])=>`<div class="pdf" data-f="${h}"><div class="ic">PDF</div><div style="flex:1"><b>${t}</b><small class="st">2026-27</small><div class="pb"><a class="btn sm" href="${h}" download>⬇️ ડાઉનલોડ</a><a class="btn sm lt" href="${h}" target="_blank" rel="noopener">👁️ ખોલો</a></div></div></div>`).join('')}</div>`:''}).join('')}`}
+ if(!c||!PGRP.find(x=>x[0]==c)){
+  return `<div class="sec-t">📄 PDF ડાઉનલોડ</div><div id="pmsg"></div><p class="note" style="margin:-4px 4px 14px">જોઈતા આયોજનનું આઇકન દબાવો.</p><div class="stds pic">${PGRP.map(G=>`<a class="stdbtn" href="#/pdf/${G[0]}"><div class="circle ${PCOL[G[0]]}"><b>${G[2]}</b><small>${pcat(G[0]).length} PDF</small></div><span>${G[3]}</span><em>${G[4]}</em></a>`).join('')}</div>`;
+ }
+ const G=PGRP.find(x=>x[0]==c), L=pcat(c), subs=PSUB.filter(S=>L.some(x=>psub(x[0])==S[0]));
+ let s=`<div class="shead"><h2>${G[2]} ${G[3]}<small>${G[4]} · કુલ ${L.length} PDF</small></h2><div class="spick"><a class="tabpill" href="#/pdf">⬅️ બધા વિભાગ</a>${PGRP.map(x=>`<a class="tabpill ${x[0]==c?'on':''}" href="#/pdf/${x[0]}">${x[2]} ${x[3]}</a>`).join('')}</div></div><div id="pmsg"></div>`;
+ if(subs.length>1){
+  if(!sub||!subs.find(x=>x[0]==sub)) {
+   s+=`<div class="stds pic sm">${subs.map(S=>`<a class="stdbtn" href="#/pdf/${c}/${S[0]}"><div class="sc" style="background:${S[0]=='std'?'linear-gradient(135deg,#4f8cff,#1f4fd1)':S[0]=='s35'?'linear-gradient(135deg,#35c27a,#14874c)':'linear-gradient(135deg,#ffa24c,#e0601a)'}">${S[1]}</div><span>${S[2]}</span><em>${S[3]} · ${L.filter(x=>psub(x[0])==S[0]).length} PDF</em></a>`).join('')}</div>`;
+   return s;
+  }
+  const S=subs.find(x=>x[0]==sub);
+  s+=`<div class="tabs" style="margin-bottom:12px">${subs.map(x=>`<a href="#/pdf/${c}/${x[0]}" class="${x[0]==sub?'on':''}">${x[1]} ${x[2]}</a>`).join('')}</div><div class="pdfs">${L.filter(x=>psub(x[0])==sub).map(pcard).join('')}</div>`;
+  return s;
+ }
+ return s+`<div class="pdfs">${L.map(pcard).join('')}</div>`;
+}
 async function checkPdf(){
  const m=document.getElementById('pmsg'); if(!m) return;
  if(location.protocol==='file:'){m.innerHTML='<div class="msg">ℹ️ વેબસાઇટ ફાઇલ તરીકે ખોલી છે. PDF ચાલુ કરવા <b>index.html</b> ની બાજુમાં <b>pdf</b> ફોલ્ડર હોવું જરૂરી છે. GitHub પર અપલોડ કર્યા પછી લિંકથી ખોલશો તો બરાબર ચાલશે.</div>';return;}
  let miss=0;
- await Promise.all(PDFS.map(async([h])=>{try{const r=await fetch(h,{method:'HEAD',cache:'no-store'});if(!r.ok)throw 0;}catch(e){miss++;const el=document.querySelector(`.pdf[data-f="${h}"] .st`);if(el){el.textContent='❌ ફાઇલ મળી નથી';el.style.color='#c0392b'}}}));
+ await Promise.all([...document.querySelectorAll('.pdf[data-f]')].map(x=>[x.dataset.f]).map(async([h])=>{try{const r=await fetch(h,{method:'HEAD',cache:'no-store'});if(!r.ok)throw 0;}catch(e){miss++;const el=document.querySelector(`.pdf[data-f="${h}"] .st`);if(el){el.textContent='❌ ફાઇલ મળી નથી';el.style.color='#c0392b'}}}));
  if(miss) m.innerHTML=`<div class="msg">⚠️ ${miss} PDF ફાઇલ સર્વર પર મળી નથી. GitHub repository માં <b>pdf</b> નામનું ફોલ્ડર (અંદરની બધી PDF સાથે) <b>index.html</b> ની બાજુમાં અપલોડ કરો.</div>`;
 }
 function render(){
@@ -372,7 +396,7 @@ function render(){
   crumb=`${V[2]} › ધોરણ ${n}`;
   html=shead(n,V[0])+({monthly,annual,lo,daily})[V[0]](n);}
  else if(p[1]==='sub'&&GRP[p[2]]&&GRP[p[2]].subs.includes(p[3])){crumb=`${GRP[p[2]].t} › ${D.subj[p[3]]} – દૈનિક`;html=subDaily(p[2],p[3]);}
- else if(p[1]==='pdf'){crumb='PDF ડાઉનલોડ';html=pdfs();}
+ else if(p[1]==='pdf'){const G=PGRP.find(x=>x[0]==p[2]);const S=PSUB.find(x=>x[0]==p[3]);crumb='PDF ડાઉનલોડ'+(G?' › '+G[3]:'')+(S?' › '+S[2]:'');html=pdfs(p[2],p[3]);}
  else html=home();
  $('#app').innerHTML=html;$('#crumb').textContent=crumb;nav();
  $('#side').classList.remove('open');$('#scrim').classList.remove('show');
