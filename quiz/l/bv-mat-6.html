@@ -122,6 +122,22 @@ footer a{color:var(--brand);text-decoration:none}
 .lo{margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:6px 12px}
 .lo summary{cursor:pointer;color:var(--deep);font-weight:600}
 .lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
+.sec{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .n{background:var(--brand);color:#fff;border-radius:8px;padding:1px 9px;font-size:14px}
+.sec>summary small{color:var(--muted);font-weight:400}
+.sec .in{padding:0 14px 12px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.crit{font-size:14px;color:#7c4a03;background:var(--goldbg);border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.bq{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start}
+.bq .id{flex:0 0 auto;margin-top:2px}
+.bq .tx{flex:1;user-select:text}
+.bq .tx .em{font-size:28px;letter-spacing:3px;display:block}
+.bq .an{display:none;color:var(--ok);font-size:14.5px;margin-top:3px}
+.showans .bq .an{display:block}
+.chk{display:flex;gap:4px}.chk button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:15px}
+.chk button.y{background:var(--okbg);border-color:var(--ok)}.chk button.x{background:var(--badbg);border-color:var(--bad)}
 @media (max-width:560px){
  body{font-size:16px}
  .std .c{width:56px;height:56px;font-size:20px}
@@ -240,7 +256,8 @@ async function lessonPage(k,sk,i,tab){
  <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (શેર અને પ્રિન્ટમાં આવશે)" value="${esc(SCHOOL)}"></div>
  ${SCHOOL?`<div class="meta"><span>શાળા : <b>${esc(SCHOOL)}</b></span></div>`:''}
  <div class="tabs">
-  <button data-t="hw" class="${tab==='hw'?'on':''}">📘 30 પ્રશ્નોનું ગૃહકાર્ય</button>
+  ${l.b?`<button data-t="bank" class="${tab==='bank'?'on':''}">📚 પ્રકારવાર પ્રશ્નો + રોજનું ગૃહકાર્ય</button>`:''}
+  <button data-t="hw" class="${tab==='hw'?'on':''}">🎯 30 MCQ ક્વિઝ</button>
   <button data-t="ts" class="${tab==='ts'?'on':''}">📝 30 ગુણની એકમ કસોટી</button>
   <button data-t="key" class="${tab==='key'?'on':''}">🔑 શિક્ષક : જવાબ કુંજી</button>
  </div>
@@ -249,7 +266,9 @@ async function lessonPage(k,sk,i,tab){
  $('#view').innerHTML=h;
  $('#sch').addEventListener('change',e=>{SCHOOL=e.target.value.trim();try{localStorage.setItem('qz_school',SCHOOL)}catch(_){}route()});
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash=`#/l/${k}/${sk}/${i}/${b.dataset.t}`});
- if(tab==='ts') testView(info); else if(tab==='key') keyView(info); else hwView(info);
+ if(tab==='hw'&&l.b&&!location.hash.endsWith('/hw')) tab='bank'; /* પ્રશ્નબેંક હોય તો પહેલું તે ખૂલે */
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));
+ if(tab==='ts') (l.b?bankTestView(info):testView(info)); else if(tab==='key') keyView(info); else if(tab==='bank'&&l.b) bankView(info); else hwView(info);
 }
 
 /* ===== શેર લખાણ ===== */
@@ -358,8 +377,74 @@ function confirmLeft(left){
  b.dataset.ask=1;b.textContent=`⚠ ${left} પ્રશ્ન બાકી છે – છતાં પૂર્ણ કરવા ફરી દબાવો`;return false;
 }
 
+/* ===== પ્રકારવાર પ્રશ્નબેંક + રોજનું ગૃહકાર્ય =====
+ દરેક પ્રશ્નપ્રકારના 20 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
+ રોજ 5-5 પ્રશ્નો (દિવસ 1–4) WhatsApp પર ગૃહકાર્ય તરીકે મોકલી શકાય. */
+const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
+function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
+function bankView(info){
+ const l=info.l;
+ let h=`<div class="bar"><button class="btn gold" id="ans">👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)</button>
+ <button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button></div>
+ <div class="note">📅 <b>રોજનું ગૃહકાર્ય :</b> દરેક પ્રશ્નપ્રકાર ખોલો અને "દિવસ 1 (1–5)" જેવું બટન દબાવો. તે દિવસના 5 પ્રશ્નો WhatsApp પર જશે. ${info.k==='bv'?'બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.':''}</div>`;
+ l.b.forEach((sec,si)=>{
+  const days=Math.ceil(sec.q.length/5);
+  h+=`<details class="sec" ${si===0?'open':''}><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
+  ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
+  <div class="days noprint">${Array.from({length:days},(_,d)=>`<button class="wab" data-day="${si}:${d}">${WAI} દિવસ ${d+1} (${d*5+1}–${Math.min(d*5+5,sec.q.length)})</button>`).join('')}
+  <button class="wab" style="background:var(--wad)" data-all="${si}">${WAI} આખો પ્રકાર</button></div>
+  ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div><button class="wab noprint" data-q="${si}:${qi}" title="WhatsApp">${WAI}</button></div>`}).join('')}
+  </div></details>`;});
+ $('#body').innerHTML=h;
+ $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
+ const head=(si,t)=>headText(info,t)+`પ્રશ્નપ્રકાર : ${l.b[si].y}\n`;
+ $('#body').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [si,qi]=b.dataset.q.split(':').map(Number);
+  share(head(si,'ગૃહકાર્ય પ્રશ્ન')+`\nપ્રશ્ન ${bid(si,qi)} (1 ગુણ)\n${bankText(l.b[si].q[qi])}`+SIGN)});
+ $('#body').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const [si,d]=b.dataset.day.split(':').map(Number);
+  const qs=l.b[si].q.slice(d*5,d*5+5);
+  share(head(si,`આજનું ગૃહકાર્ય – દિવસ ${d+1}`)+'\n'+qs.map((q,j)=>`${bid(si,d*5+j)}. ${bankText(q)}`).join('\n')+'\n\nદરેક પ્રશ્નનો જવાબ નોટમાં લખો/બોલીને કહો.'+SIGN)});
+ $('#body').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const si=+b.dataset.all;
+  share(head(si,'ગૃહકાર્ય')+'\n'+l.b[si].q.map((q,qi)=>`${bid(si,qi)}. ${bankText(q)}`).join('\n')+SIGN)});
+}
+
+/* ===== 30 ગુણની એકમ કસોટી : પ્રશ્નબેંકમાંથી (દરેક પ્રકારમાંથી વારાફરતી) ===== */
+function bankTestPlan(info){
+ const l=info.l,seed=info.k+info.sk+info.i,pick=[],perm=l.b.map((sec,si)=>shuffled(sec.q.map((_,qi)=>qi),seed+si));
+ for(let r=0;pick.length<30&&r<20;r++) l.b.forEach((sec,si)=>{if(pick.length<30&&perm[si][r]!==undefined)pick.push([si,perm[si][r]])});
+ pick.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+ return pick;
+}
+function bankTestView(info){
+ const l=info.l,pick=bankTestPlan(info),marks=pick.map(()=>1),total=marks.reduce((a,b)=>a+b,0);
+ if(!ST.chk)ST.chk={};
+ let h=`<div class="bar"><button class="btn wa" id="shT">${WAI} સંપૂર્ણ કસોટી WhatsApp પર શેર કરો</button>
+ <button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF તરીકે સાચવો</button></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid">${SCHOOL?`<label>શાળા : <b>${esc(SCHOOL)}</b></label>`:''}<label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label>
+ <label>સમય : <b>${info.k==='bv'?'30 મિનિટ (વ્યક્તિગત)':'45 મિનિટ'}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>તારીખ : <input></label><label>મેળવેલ ગુણ : <b id="got">—</b></label></div>
+ <p style="font-size:14.5px;color:var(--muted);margin:10px 0 0">${info.k==='bv'?'બાલવાટિકા : શિક્ષક દરેક પ્રવૃત્તિ બાળક પાસે કરાવે/પૂછે અને ✓ (1 ગુણ) કે ✗ (0 ગુણ) દબાવે. કુલ ગુણ આપોઆપ ગણાશે.':'દરેક પ્રશ્ન 1 ગુણનો. શિક્ષક ✓/✗ દબાવી ગુણ આપી શકે.'} પ્રશ્નો પ્રકારવાર પ્રશ્નોમાંથી જ છે; દરેક સાથે મૂળ ID છે.</p></div>
+ <div class="card">`;
+ let last=-1;
+ pick.forEach(([si,qi],ti)=>{const q=l.b[si].q[qi],[a,b]=q[0].split('||');
+  if(si!==last){h+=`<div style="font-weight:700;color:var(--deep);margin:10px 0 2px">${esc(l.b[si].y)}</div>`;last=si}
+  h+=`<div class="bq"><span class="id">${ti+1}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div style="font-size:13px;color:var(--muted)">મૂળ ID : ${bid(si,qi)} · ${marks[ti]} ગુણ</div></div>
+  <span class="chk noprint"><button data-c="${ti}:1" class="${ST.chk[ti]===1?'y':''}">✓</button><button data-c="${ti}:0" class="${ST.chk[ti]===0?'x':''}">✗</button></span>
+  <button class="wab noprint" data-sh="${ti}">${WAI}</button></div>`;});
+ h+='</div>';
+ $('#body').innerHTML=h;
+ const upd=()=>{const v=Object.values(ST.chk);$('#got').textContent=v.length?`${v.reduce((a,b)=>a+b,0)} / ${total} (${v.length} તપાસ્યા)`:'—'};upd();
+ $('#body').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [ti,v]=b.dataset.c.split(':').map(Number);ST.chk[ti]=v;
+  b.parentNode.children[0].className=v===1?'y':'';b.parentNode.children[1].className=v===0?'x':'';upd()});
+ $('#body').querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const ti=+b.dataset.sh,[si,qi]=pick[ti];
+  share(headText(info,'એકમ કસોટી પ્રશ્ન')+`\nકસોટી પ્રશ્ન : ${ti+1} | મૂળ ID : ${bid(si,qi)} | ગુણ : ${marks[ti]}\n\n${bankText(l.b[si].q[qi])}`+SIGN)});
+ $('#shT').onclick=()=>share(headText(info,`એકમ કસોટી (કુલ ગુણ ${total})`)+'\nવિદ્યાર્થીનું નામ : ________   તારીખ : ________\n\n'+pick.map(([si,qi],ti)=>`${ti+1}. [${bid(si,qi)}] (${marks[ti]} ગુણ) ${bankText(l.b[si].q[qi])}`).join('\n')+SIGN);
+}
+
 /* ===== શિક્ષક વિભાગ : જવાબ કુંજી (ડિફોલ્ટ છુપાયેલી) ===== */
 function keyView(info){
+ if(info.l.b) return bankKeyView(info);
  const l=info.l,{order,marks}=testPlan(info),tot=marks.reduce((a,b)=>a+b,0);
  let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે. વિદ્યાર્થીને ગૃહકાર્ય કે કસોટી આપતી વખતે આ ટૅબ ખોલશો નહીં. કસોટી : ${order.length} પ્રશ્ન, કુલ ${tot} ગુણ${tot!==30?' ⚠ (30 નથી!)':''}.</div>
  <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ જવાબ કુંજી પ્રિન્ટ કરો</button></div>
@@ -372,6 +457,21 @@ function keyView(info){
  ${window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ (ઇન્ટરનેટ વગર પણ ચાલે)</b><p style="margin:6px 0">ગૃહકાર્ય, કસોટી, જવાબ કુંજી અને WhatsApp બટન સાથેની એક જ ફાઇલ.</p>
  <a class="btn pr" style="display:inline-block;text-decoration:none" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>⬇️ HTML ફાઇલ ડાઉનલોડ કરો</a>
  <p style="font-size:14px;color:var(--muted);margin:8px 0 0"><b>કેવી રીતે વાપરવી :</b> (1) બટન દબાવો, ફાઇલ ફોનના Download/કમ્પ્યુટરના Downloads ફોલ્ડરમાં સેવ થશે. (2) ફાઇલ પર ટૅપ/ડબલ-ક્લિક કરો; Chrome કે બીજા બ્રાઉઝરમાં ખૂલશે. (3) WhatsApp બટન માટે ઇન્ટરનેટ જોઈએ; બાકીની ક્વિઝ ઇન્ટરનેટ વગર ચાલે.</p></div>`}`;
+ $('#body').innerHTML=h;
+ $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
+}
+function bankKeyView(info){
+ const l=info.l,pick=bankTestPlan(info);
+ let h=`<div class="note">🔒 ફક્ત શિક્ષક માટે. કસોટી : ${pick.length} પ્રશ્ન × 1 ગુણ = ${pick.length} ગુણ${pick.length!==30?' ⚠':''}.</div>
+ <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ</button></div>
+ <div id="kk" class="hide"><div class="card"><b>એકમ કસોટીની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>પ્રશ્ન</th><th>અપેક્ષિત જવાબ / ચકાસણી</th><th>ગુણ</th></tr>
+ ${pick.map(([si,qi],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>1</td></tr>`).join('')}
+ <tr><th colspan="4">કુલ</th><th>${pick.length}</th></tr></table></div>
+ <div class="card"><b>30 MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ID</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>અ-${pad(qi+1)}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div>
+ <div class="card"><b>પ્રકારવાર પ્રશ્નો : મૂલ્યાંકન માપદંડ</b><table class="key"><tr><th>પ્રકાર</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.b.map(sec=>`<tr><td>${esc(sec.y)}</td><td>${esc(info.crit[sec.y]||'')}</td></tr>`).join('')}</table>
+ <p style="font-size:14px">દરેક પ્રશ્નનો અપેક્ષિત જવાબ "📚 પ્રકારવાર પ્રશ્નો" ટૅબમાં "અપેક્ષિત જવાબ બતાવો" દબાવવાથી દેખાશે.</p></div></div>
+ ${window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ</b> <a class="btn pr" style="display:inline-block;text-decoration:none;margin-left:8px" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>ડાઉનલોડ કરો</a>
+ <p style="font-size:14px;color:var(--muted);margin:8px 0 0">ફાઇલ સેવ થયા પછી તેના પર ટૅપ/ડબલ-ક્લિક કરો. તે બ્રાઉઝરમાં ખૂલશે. WhatsApp બટન માટે ઇન્ટરનેટ જોઈએ.</p></div>`}`;
  $('#body').innerHTML=h;
  $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
 }
