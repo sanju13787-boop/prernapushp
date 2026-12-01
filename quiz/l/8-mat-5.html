@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<title>ગૃહકાર્ય અને એકમ કસોટી – દ્વિતીય સત્ર 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* ===== બાળમૈત્રી થીમ : તેજસ્વી રંગો, ગોળ ખૂણા, Baloo Bhai 2 ફૉન્ટ ===== */
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-400.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-600.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-800.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+:root{
+ --bg:#fff8e7;--panel:#fff;--ink:#2b2350;--muted:#6b6490;--line:#f0e3c4;
+ --brand:#7c3aed;--deep:#4c1d95;--soft:#f3e8ff;--gold:#f59e0b;--goldbg:#fff4d6;
+ --ok:#16a34a;--okbg:#dcfce7;--bad:#e11d48;--badbg:#ffe4e6;--wa:#22c55e;--wad:#15803d;
+ --sky:#38bdf8;--pink:#f472b6;--orange:#fb923c;--green:#4ade80;--yellow:#facc15;
+ --shadow:0 4px 0 rgba(76,29,149,.10),0 10px 24px rgba(124,58,237,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(#ffe2a8 1.6px,transparent 1.6px);background-size:22px 22px;color:var(--ink);
+ font-family:BB,'Noto Sans Gujarati','Nirmala UI','Shruti',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+
+/* ===== ઉપરની પટ્ટી : મેઘધનુષ્ય ===== */
+header.top{background:linear-gradient(120deg,#7c3aed,#ec4899 45%,#fb923c 75%,#facc15);color:#fff;padding:14px 0 26px;position:relative;
+ border-radius:0 0 34px 34px;box-shadow:0 6px 0 #f59e0b33}
+header.top::after{content:"☁️ ⭐ 🌈 ⭐ ☁️";position:absolute;right:18px;bottom:4px;font-size:18px;opacity:.9;letter-spacing:6px}
+header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px}
+header.top a.home{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;flex:1}
+header.top .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;flex:0 0 54px;box-shadow:0 4px 0 #0002;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+header.top h1{font-size:22px;margin:0;line-height:1.25;font-weight:800;text-shadow:0 2px 0 #0002}
+header.top small{display:block;opacity:.95;font-size:14px;font-weight:600}
+.crumb{font-size:15px;margin:14px 0 4px;color:var(--muted)}
+.crumb a{color:var(--brand);text-decoration:none;font-weight:600}
+
+/* ===== હોમ ===== */
+.hero{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-top:16px;border:3px dashed #fcd34d}
+.hero h2{margin:0 0 4px;font-size:22px;color:var(--deep);font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px;margin-top:20px}
+.std{background:var(--panel);border:0;border-radius:24px;box-shadow:var(--shadow);padding:14px 6px 12px;text-align:center;color:var(--ink);text-decoration:none;display:block;transition:transform .15s}
+.std:hover{transform:translateY(-4px) rotate(-1deg)}
+.std .c{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;border:4px solid #fff;box-shadow:0 0 0 3px #0001,0 5px 0 #0002}
+.std b{display:block;font-size:17px;font-weight:800}
+.std span{font-size:13px;color:var(--muted)}
+.std.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+
+/* ===== વિષય અને પાઠ યાદી ===== */
+.subj{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+.subj h3{margin:0;padding:12px 18px;font-size:20px;color:#fff;font-weight:800}
+.les{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:2px dotted var(--line);color:var(--ink);text-decoration:none}
+.les:hover{background:#fffbeb}
+.les .n{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 38px;box-shadow:0 3px 0 #f59e0b}
+.les .t{flex:1;font-weight:600}
+.les .q{font-size:13.5px;color:var(--muted);font-weight:400}
+.les.wait{color:var(--muted)}
+.les.wait .q{color:var(--gold)}
+
+/* ===== પાઠ પાનું ===== */
+.head{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:16px 18px;margin-top:8px;border-top:8px solid var(--pink)}
+.head h2{margin:0;font-size:24px;color:var(--deep);line-height:1.3;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink);font-weight:800}
+.school{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.school input{flex:1;min-width:200px;border:2px solid var(--line);border-radius:14px;padding:7px 12px;font:inherit;font-size:16px;background:#fffdf5}
+.tabs{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{border:0;background:#fef3c7;border-radius:999px;padding:9px 16px;font-size:16px;color:var(--deep);font-weight:700;box-shadow:0 3px 0 #f59e0b55}
+.tabs button:nth-child(2){background:#e0f2fe;box-shadow:0 3px 0 #38bdf855}
+.tabs button:nth-child(3){background:#fce7f3;box-shadow:0 3px 0 #f472b655}
+.tabs button:nth-child(4){background:#dcfce7;box-shadow:0 3px 0 #4ade8055}
+.tabs button.on{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{border:0;border-radius:16px;padding:10px 16px;font-size:16px;background:var(--soft);color:var(--deep);font-weight:700;box-shadow:0 3px 0 #0001}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 3px 0 var(--wad)}
+.btn.pr{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.btn.gold{background:var(--yellow);color:#713f12;box-shadow:0 3px 0 #ca8a04}
+.btn:active,.wab:active,.tabs button:active{transform:translateY(2px)}
+.note{background:#ecfeff;border:2px dashed #67e8f9;border-radius:18px;padding:10px 14px;font-size:15.5px;margin:10px 0;color:#155e75}
+.warn{background:var(--badbg);border:2px solid #fda4af;color:var(--bad);border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700}
+
+/* ===== પ્રશ્ન કાર્ડ ===== */
+.card{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid;border-left:8px solid var(--sky)}
+.card:nth-of-type(4n+1){border-left-color:var(--pink)}.card:nth-of-type(4n+2){border-left-color:var(--orange)}.card:nth-of-type(4n+3){border-left-color:var(--green)}
+.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.id{background:var(--brand);color:#fff;border-radius:12px;padding:1px 10px;font-weight:800}
+.tag{background:#e0f2fe;color:#075985;border-radius:12px;padding:1px 10px;font-weight:600}
+.mk{background:var(--goldbg);color:#92400e;border-radius:12px;padding:1px 10px;font-weight:700}
+.ctop .sp{flex:1}
+.wab{border:0;background:var(--wa);color:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--wad)}
+.wab svg,.btn svg{width:16px;height:16px;fill:#fff}
+.qt{font-size:20px;font-weight:700;margin:10px 0 8px;user-select:text}
+.qt .em{font-size:38px;letter-spacing:4px;line-height:1.4;display:block;margin-top:4px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opts.big{grid-template-columns:repeat(3,1fr)}
+.opt{border:3px solid #e9e3fb;background:#fff;border-radius:18px;padding:10px 12px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--ink);user-select:text;font-weight:600;transition:transform .1s}
+.opt:hover{transform:scale(1.03);border-color:#c4b5fd}
+.opts.big .opt{flex-direction:column;justify-content:center;text-align:center;font-size:30px;padding:10px 4px;line-height:1.25}
+.opts.big .opt .l{font-size:13px}
+.opt .l{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-size:14px;font-weight:800;flex:0 0 28px}
+.opt.sel{border-color:var(--brand);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .3s}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:16px;border-radius:14px;padding:7px 12px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.ok::before{content:"🎉 "}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.bad::before{content:"💡 "}
+.score{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-radius:0 0 20px 20px;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:16px;font-weight:600}
+.score b{color:#fde68a}
+
+/* ===== કસોટી પત્રક ===== */
+.paper{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin-top:12px;border:3px solid #fcd34d}
+.paper h3{text-align:center;margin:0 0 6px;color:var(--deep);font-size:22px;font-weight:800}
+.paper h3::before{content:"⭐ "}.paper h3::after{content:" ⭐"}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;font-size:16px}
+.pgrid label{display:flex;gap:6px;align-items:center}
+.pgrid input{flex:1;border:0;border-bottom:2px dashed #c4b5fd;font:inherit;font-size:16px;padding:2px 4px;background:transparent}
+.result{background:var(--okbg);border:3px solid var(--ok);border-radius:24px;padding:16px;text-align:center;margin:14px 0}
+.result .big{font-size:46px;font-weight:800;color:var(--ok)}
+
+/* ===== શિક્ષક જવાબ કુંજી ===== */
+.key{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px;margin-top:8px}
+.key th,.key td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.key th{background:#fef3c7;color:var(--deep)}
+
+footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+footer .card{display:inline-block;padding:12px 20px;border-left:0;border-top:6px solid var(--yellow)}
+footer b{color:var(--deep)}
+footer a{color:var(--brand);text-decoration:none}
+.lo{margin-top:10px;font-size:15px;background:#f0fdf4;border-radius:14px;padding:6px 12px;border:2px dashed #86efac}
+.lo summary{cursor:pointer;color:#166534;font-weight:700}
+.lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
+
+/* ===== પ્રકારવાર પ્રશ્નો ===== */
+.sec{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden;border:3px solid #fde68a}
+.sec:nth-of-type(5n+2){border-color:#bae6fd}.sec:nth-of-type(5n+3){border-color:#fbcfe8}.sec:nth-of-type(5n+4){border-color:#bbf7d0}.sec:nth-of-type(5n){border-color:#ddd6fe}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:800;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"👇";margin-left:auto}
+.sec[open]>summary::after{content:"👆"}
+.sec>summary .n{background:var(--orange);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;box-shadow:0 3px 0 #c2410c}
+.sec>summary small{color:var(--muted);font-weight:600}
+.sec .in{padding:0 14px 12px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.crit{font-size:14.5px;color:#7c4a03;background:var(--goldbg);border-radius:14px;padding:6px 12px;margin-bottom:8px}
+.bq{border-top:2px dotted var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.bq .id{flex:0 0 auto;margin-top:3px;background:var(--sky)}
+.bq .tx{flex:1;user-select:text;font-weight:600}
+.bq .tx .em{font-size:32px;letter-spacing:3px;display:block}
+.bq .an{display:none;color:var(--ok);font-size:15px;margin-top:3px}
+.showans .bq .an{display:block}
+.chk{display:flex;gap:4px}.chk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 11px;font-size:16px;font-weight:800}
+.chk button.y{background:var(--okbg);border-color:var(--ok)}.chk button.x{background:var(--badbg);border-color:var(--bad)}
+
+/* ===== ડાબું મેનુ ===== */
+.layout{display:flex;gap:18px;max-width:1240px;margin:0 auto;padding:0 14px}
+#view{flex:1;min-width:0;padding-bottom:30px}
+#side{flex:0 0 270px;position:sticky;top:10px;align-self:flex-start;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:10px;margin-top:16px;border:3px solid #fde68a}
+#side .sh{display:block;padding:8px 12px;border-radius:14px;color:var(--deep);text-decoration:none;font-weight:800}
+#side .ss{margin:4px 0}
+#side .ss>summary{list-style:none;cursor:pointer;padding:6px 8px;border-radius:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+#side .ss>summary::-webkit-details-marker{display:none}
+#side .ss>summary:hover,#side .sh:hover,#side .sh.on{background:#fef3c7}
+#side .ss.off{padding:6px 8px;display:flex;align-items:center;gap:8px;color:#a8a3c4;font-weight:700}
+#side .ss.off small{margin-left:auto;font-size:11.5px}
+#side .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:0 0 30px}
+#side .sb{font-size:14px;font-weight:800;margin:8px 0 2px 12px}
+#side .sl{display:block;font-size:14.5px;padding:5px 10px 5px 22px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
+#side .sl:hover{background:var(--soft)}
+#side .sl.on{background:var(--brand);color:#fff}
+#side .sl.off{color:#b5b0cf}
+header.top .menu{display:none;border:0;background:#fff3;color:#fff;font-size:26px;border-radius:14px;width:46px;height:46px}
+.shade{display:none}
+@media (max-width:900px){
+ header.top .menu{display:block}
+ #side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s}
+ body.sideopen #side{transform:none}
+ body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+ .layout{display:block}
+}
+body.kid #side,body.kid header.top .menu{display:none}
+body.kid .layout{max-width:900px}
+
+/* ===== પાઠનું પોસ્ટર ===== */
+.poster{margin-top:8px;border-radius:28px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,var(--pc),#ec4899 55%,#fb923c);box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff2}
+.poster::after{content:"";position:absolute;left:30%;bottom:-60px;width:140px;height:140px;border-radius:50%;background:#fff1}
+.poster .pe{display:flex;flex-wrap:wrap;gap:4px;font-size:40px;background:#fff;border-radius:22px;padding:6px 10px;box-shadow:0 5px 0 #0002;max-width:100%}
+.poster .pe span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.poster .pt{flex:1;min-width:200px;z-index:1}
+.poster .pt small{display:block;font-weight:700;opacity:.95;font-size:15px}
+.poster .pt b{display:block;font-size:28px;line-height:1.2;font-weight:800;text-shadow:0 2px 0 #0003}
+.poster .pt i{display:inline-block;font-style:normal;background:#fff;color:var(--deep);border-radius:999px;padding:2px 14px;margin-top:6px;font-weight:700;font-size:16px}
+.les .pe{font-size:24px;letter-spacing:2px}
+.allpdf{background:linear-gradient(90deg,#fef3c7,#fce7f3,#e0f2fe);border-radius:24px;padding:12px 16px;margin:12px 0;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.allpdf b{font-size:19px;color:var(--deep);display:block}.allpdf small{color:var(--muted)}
+.allpdf .bar{margin:4px 0}
+.linkbox{background:#ecfeff;border:3px dashed #67e8f9;border-radius:24px;padding:12px 16px;margin:12px 0}
+.linkbox .lk{background:#fff;border-radius:12px;padding:6px 10px;font-size:13.5px;word-break:break-all;margin:6px 0;color:#0e7490;font-family:monospace}
+.linkbox small{color:#155e75}
+.tsec{font-weight:800;color:#fff;background:var(--orange);border-radius:999px;display:inline-block;padding:2px 14px;margin:12px 0 2px}
+@media (max-width:560px){.poster .pe{font-size:30px}.poster .pt b{font-size:23px}}
+
+@media (max-width:560px){
+ body{font-size:17px}
+ header.top::after{display:none}
+ .std .c{width:60px;height:60px;font-size:23px}
+ .stds{grid-template-columns:repeat(3,1fr);gap:10px}
+ .opts.big .opt{font-size:26px}
+ .qt{font-size:18.5px}
+}
+/* ===== પ્રિન્ટ : બટનો અને નેવિગેશન છુપાવો ===== */
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:13pt}
+ header.top,.crumb,.tabs,.bar,.wab,.school input,.score,.noprint,footer .soc,#side,.linkbox,.allpdf{display:none!important}
+ .layout{display:block}
+ .card,.head,.paper,.sec{box-shadow:none}
+ .opt{border-width:1px;padding:4px 8px}
+ .fb{display:none}
+}
+
+/* ===== નવી ડિઝાઇન : પ્રેરણાપુષ્પ મોબાઇલ વ્યૂ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+:root{--navy:#173b72;--navy2:#102c59;--blue:#2878d0;--ink:#1d2b45;--muted:#718098;--line:#e7edf5;--bg:#f4f7fc;--purple:#7658d8;
+ --brand:#2878d0;--deep:#173b72;--soft:#eaf3ff;--panel:#fff;--shadow:0 4px 14px #18365a0d}
+body{background:#eaf0f8;background-image:none;font-family:'Noto Sans Gujarati',BB,'Nirmala UI',sans-serif;font-size:15px;color:var(--ink);padding-bottom:84px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 35px #1725541a}
+header.top{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;border-radius:0;box-shadow:none;color:var(--ink)}
+header.top::after{display:none}
+header.top a.home{display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;color:inherit}
+header.top .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2878d0,#7658d8);display:grid;place-items:center;color:#fff;font-size:22px;flex:none;box-shadow:none;animation:none}
+header.top .brand b{display:block;font-size:17px;color:var(--navy);line-height:1.4}
+header.top .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+header.top .menu{display:block!important;border:0;background:#eef4fc;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:18px}
+.layout{display:block;max-width:none;padding:0}
+main#view{padding:14px 13px 22px}
+#side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s;border:0;box-shadow:0 0 30px #0003}
+body.sideopen #side{transform:none}
+body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+#side .sl.on{background:var(--navy)}
+.crumb{font-size:12px;margin:2px 0 8px}.crumb a{color:var(--blue)}
+.hero{background:linear-gradient(130deg,#173b72,#286bb5 62%,#7658d8);color:#fff;padding:20px 17px;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 9px 20px #173b7222;border:0;margin:0}
+.hero:after{content:"📚";position:absolute;right:12px;bottom:4px;font-size:60px;opacity:.24;transform:rotate(-10deg)}
+.hero .eyebrow{font-size:11px;color:#dcecff;margin-bottom:7px}
+.hero h2{font-size:22px;line-height:1.5;margin:0 0 7px;max-width:320px;color:#fff}
+.hero p{font-size:12.5px;line-height:1.8;color:#e8f1ff;margin:0;max-width:330px}
+.hero-btn{margin-top:13px;border:0;background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-size:12px;font-weight:800;display:inline-block;text-decoration:none}
+.search{margin:13px 0;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;box-shadow:0 3px 12px #18365a08}
+.search span{color:var(--muted);font-size:18px;padding-left:3px}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:13px;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px}
+.stat .i{width:36px;height:36px;background:#eaf3ff;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;color:var(--navy);font-size:18px;line-height:1.2}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.section{margin-top:20px;scroll-margin-top:78px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 1px 11px}
+.section-head h2{font-size:17px;color:var(--navy);margin:0}.section-head small{font-size:11px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grade{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 9px;color:var(--ink);box-shadow:0 3px 10px #18365a07}
+.grade.active{border:2px solid var(--blue);background:#f2f8ff;padding:10px 8px}
+.grade.off{opacity:.55}
+.gnum{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.gname{flex:1}.gname b{font-size:13px;display:block;white-space:nowrap}.gname small{font-size:11px;display:block;color:var(--muted);margin-top:2px;white-space:nowrap}
+.arrow{font-size:18px;color:var(--c);flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #18365a09}
+.subjects{display:flex;overflow-x:auto;gap:7px;padding:1px 1px 9px;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subject{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subject.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lesson-list{display:grid;gap:9px;margin-top:10px}
+.lesson{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfdff}
+.lesson-head{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.lnum{width:32px;height:32px;border-radius:9px;background:#fff1d7;color:#9a6e0c;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ltitle{flex:1}.ltitle b{font-size:13px;display:block}.ltitle small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.lem{font-size:20px;flex:none}
+.lesson-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.action{border:0;border-radius:8px;background:#eaf3ff;color:#2464a5;padding:8px 3px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.action.mcq{background:#f0edff;color:#684cc0}.action.test{background:#eaf8f0;color:#198251}
+.lesson.wait{opacity:.6}
+.note{background:#f6f9fd;border:1px dashed #cbd9ea;border-radius:12px;padding:15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.info{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.info b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+footer.wrap{padding:8px 13px 18px;max-width:none}
+footer .card{display:block;background:transparent;box-shadow:none;border:0;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--navy)}footer a{color:var(--blue)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);height:67px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18365a0d}
+.bottomnav a,.bottomnav button{border:0;background:transparent;color:#77839a;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;text-decoration:none}
+.bottomnav span{font-size:19px;line-height:1}.bottomnav .active{background:#eff5ff;color:var(--blue);font-weight:800}
+.head{border-top:0;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.tabs button{font-size:13px;padding:8px 12px}
+.card{border-radius:14px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;z-index:60;max-width:90%;text-align:center}
+body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
+@media print{.bottomnav,.toast{display:none!important}body{padding:0;background:#fff}.app{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top noprint">
+ <a class="home" href="#/"><span class="logo">🦉</span><span class="brand"><b>પ્રેરણાપુષ્પ</b><small>ગૃહકાર્ય, ક્રિયાકલાપ અને એકમ કસોટી</small></span></a>
+ <button class="menu" id="mbtn" aria-label="મેનુ">☰</button>
+</header>
+<div class="layout">
+ <aside id="side" class="noprint"></aside>
+ <div class="shade" id="shade"></div>
+ <main id="view"></main>
+</div>
+<footer class="wrap"><div class="card">Created with ❤️ by <b>સંજય કતબા</b> · પ્રેરણાપુષ્પ · શૈક્ષણિક વર્ષ 2026-27<br>
+ <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
+<nav class="bottomnav noprint" id="bnav">
+ <a href="#/" data-n="home"><span>🏠</span>હોમ</a>
+ <a href="#/#gradeSection" data-n="std"><span>🎒</span>ધોરણો</a>
+ <a href="#/#studySection" data-n="study"><span>📚</span>અભ્યાસ</a>
+ <button id="bshare"><span>📲</span>શેર</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.READY={"8": 1};window.SOLO="#/l/8/mat/4";window.QZ_8={"subs":["mat"],"les":{"mat":[{"no":"7","t":"રાશિઓની તુલના","q":[]},{"no":"8","t":"બૈજિક પદાવલિઓ અને નિત્યસમ","q":[]},{"no":"9","t":"માપન","q":[]},{"no":"10","t":"ઘાત અને ઘાતાંક","q":[]},{"no":"11","t":"સમપ્રમાણ અને વ્યસ્ત પ્રમાણ","q":[{"t":"8 પેનની કિંમત ₹1080 – 11 પેનની?","o":["₹1485","₹88","₹1091"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"પાઇપ વધે તો ટાંકી ભરાવાનો સમય?","o":["એ જ","વધે","ઘટે"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"y = 9x (સમપ્રમાણ), x = 6 – y?","o":["15","54","6"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"xy = 60 (વ્યસ્ત), x = 3 – y?","o":["180","57","20"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"40 કિમી/કલાકે 4 કલાક – 20 કિમી/કલાકે કેટલો સમય?","o":["8 કલાક","2 કલાક","4 કલાક"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"60 કિમી/કલાકે 6 કલાક – 30 કિમી/કલાકે કેટલો સમય?","o":["12 કલાક","3 કલાક","6 કલાક"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"xy = 24 (વ્યસ્ત), x = 2 – y?","o":["48","22","12"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"નકશામાં 1 સેમી = 40 કિમી – 3 સેમી?","o":["120 કિમી","40 કિમી","43 કિમી"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"નકશામાં 1 સેમી = 70 કિમી – 8 સેમી?","o":["560 કિમી","70 કિમી","78 કિમી"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"50 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય?","o":["2 કલાક","5 કલાક","3 કલાક"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"2 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં?","o":["10","50","2"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"નકશામાં 1 સેમી = 50 કિમી – 8 સેમી?","o":["58 કિમી","50 કિમી","400 કિમી"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"5 મજૂર કામ 12 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં?","o":["30","14","12"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"6 મજૂર કામ 6 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં?","o":["36","1","6"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"xy = 36 (વ્યસ્ત), x = 4 – y?","o":["144","9","32"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"મજૂર વધે તો કામના દિવસ?","o":["એ જ","વધે","ઘટે"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"3 મજૂર કામ 6 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં?","o":["9","4","6"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"3 પેનની કિંમત ₹75 – 4 પેનની?","o":["₹100","₹12","₹79"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"x અને y સમપ્રમાણમાં – x/y = ?","o":["અચળ","0","બદલાય"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"50 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય?","o":["4 કલાક","5 કલાક","3 કલાક"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"y = 8x (સમપ્રમાણ), x = 3 – y?","o":["11","24","3"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"નકશામાં 1 સેમી = 90 કિમી – 6 સેમી?","o":["90 કિમી","96 કિમી","540 કિમી"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"60 કિમી/કલાકે 3 કલાક – 20 કિમી/કલાકે કેટલો સમય?","o":["9 કલાક","3 કલાક","1 કલાક"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"y = 2x (સમપ્રમાણ), x = 4 – y?","o":["8","6","4"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"y = 8x (સમપ્રમાણ), x = 8 – y?","o":["64","16","8"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"2 પેનની કિંમત ₹190 – 5 પેનની?","o":["₹195","₹10","₹475"],"a":2,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"y = 3x (સમપ્રમાણ), x = 7 – y?","o":["21","10","7"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"30 કિમી/કલાકે 2 કલાક – 60 કિમી/કલાકે કેટલો સમય?","o":["4 કલાક","1 કલાક","2 કલાક"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"નકશામાં 1 સેમી = 70 કિમી – 9 સેમી?","o":["79 કિમી","630 કિમી","70 કિમી"],"a":1,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"},{"t":"4 પેનની કિંમત ₹340 – 8 પેનની?","o":["₹680","₹32","₹348"],"a":0,"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ"}],"lo":[["M810","સમપ્રમાણ અને વ્યસ્તપ્રમાણને લગતા કોયડા ઉકેલે છે."]],"b":[{"y":"બહુવિકલ્પી/બહુ-પસંદગી MCQ","q":[["2 મજૂર કામ 8 દિવસમાં કરે – 8 મજૂર કેટલા દિવસમાં? (ક) 2 (ખ) 32 (ગ) 8","(ક) 2"],["6 મજૂર કામ 12 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં? (ક) 2 (ખ) 12 (ગ) 72","(ગ) 72"],["સાચાં વિધાન પસંદ કરો : (1) 40 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય → 4 કલાક | (2) ઝડપ વધે તો સમય → વધે | (3) 50 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય → 5 કલાક","(1), (3)"],["4 મજૂર કામ 15 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં? (ક) 15 (ખ) 18 (ગ) 20","(ગ) 20"],["સાચાં વિધાન પસંદ કરો : (1) 3 પેનની કિંમત ₹345 – 3 પેનની → ₹345 | (2) xy = 48 (વ્યસ્ત), x = 6 – y → 288 | (3) 5 પેનની કિંમત ₹225 – 3 પેનની → ₹135","(1), (3)"],["સાચાં વિધાન પસંદ કરો : (1) વસ્તુ વધે તો કિંમત (સમપ્રમાણ) → વધે | (2) 2 મજૂર કામ 10 દિવસમાં કરે – 5 મજૂર કેટલા દિવસમાં → 4 | (3) y = 5x (સમપ્રમાણ), x = 8 – y → 13","(1), (2)"],["સાચાં વિધાન પસંદ કરો : (1) y = 3x (સમપ્રમાણ), x = 6 – y → 9 | (2) 3 પેનની કિંમત ₹165 – 2 પેનની → ₹110 | (3) y = 3x (સમપ્રમાણ), x = 8 – y → 24","(2), (3)"],["સાચાં વિધાન પસંદ કરો : (1) y = 2x (સમપ્રમાણ), x = 2 – y → 4 | (2) y = 6x (સમપ્રમાણ), x = 6 – y → 12 | (3) 5 પેનની કિંમત ₹225 – 9 પેનની → ₹405","(1), (3)"],["9 પેનની કિંમત ₹90 – 7 પેનની? (ક) ₹70 (ખ) ₹97 (ગ) ₹63","(ક) ₹70"],["સાચાં વિધાન પસંદ કરો : (1) x અને y વ્યસ્ત પ્રમાણમાં – xy =  → અચળ | (2) 5 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં → 5 | (3) 2 મજૂર કામ 12 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં → 72","(1), (2)"],["સાચાં વિધાન પસંદ કરો : (1) xy = 24 (વ્યસ્ત), x = 6 – y → 4 | (2) 50 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય → 4 કલાક | (3) x અને y સમપ્રમાણમાં – x/y =  → અચળ","(1), (3)"],["6 પેનની કિંમત ₹540 – 10 પેનની? (ક) ₹60 (ખ) ₹900 (ગ) ₹550","(ખ) ₹900"],["સાચાં વિધાન પસંદ કરો : (1) 5 મજૂર કામ 15 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં → 25 | (2) મજૂર વધે તો કામના દિવસ → વધે | (3) 40 કિમી/કલાકે 6 કલાક – 60 કિમી/કલાકે કેટલો સમય → 4 કલાક","(1), (3)"],["સાચાં વિધાન પસંદ કરો : (1) 50 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય → 3 કલાક | (2) નકશામાં 1 સેમી = 50 કિમી – 7 સેમી → 350 કિમી | (3) નકશામાં 1 સેમી = 90 કિમી – 8 સેમી → 720 કિમી","(2), (3)"],["સાચાં વિધાન પસંદ કરો : (1) 50 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય → 5 કલાક | (2) 40 કિમી/કલાકે 2 કલાક – 80 કિમી/કલાકે કેટલો સમય → 4 કલાક | (3) નકશામાં 1 સેમી = 40 કિમી – 2 સેમી → 80 કિમી","(1), (3)"],["8 પેનની કિંમત ₹1200 – 4 પેનની? (ક) ₹600 (ખ) ₹1204 (ગ) ₹32","(ક) ₹600"],["સાચાં વિધાન પસંદ કરો : (1) y = 8x (સમપ્રમાણ), x = 8 – y → 16 | (2) નકશામાં 1 સેમી = 70 કિમી – 8 સેમી → 560 કિમી | (3) 5 પેનની કિંમત ₹225 – 10 પેનની → ₹450","(2), (3)"],["2 પેનની કિંમત ₹200 – 8 પેનની? (ક) ₹800 (ખ) ₹16 (ગ) ₹208","(ક) ₹800"],["સાચાં વિધાન પસંદ કરો : (1) વસ્તુ વધે તો કિંમત (સમપ્રમાણ) → વધે | (2) y = 7x (સમપ્રમાણ), x = 6 – y → 13 | (3) x અને y સમપ્રમાણમાં – x/y =  → અચળ","(1), (3)"],["સાચાં વિધાન પસંદ કરો : (1) x અને y વ્યસ્ત પ્રમાણમાં – xy =  → 0 | (2) x અને y સમપ્રમાણમાં – x/y =  → અચળ | (3) નકશામાં 1 સેમી = 20 કિમી – 4 સેમી → 80 કિમી","(2), (3)"],["y = 5x (સમપ્રમાણ), x = 7 – y? (ક) 7 (ખ) 12 (ગ) 35","(ગ) 35"],["40 કિમી/કલાકે 2 કલાક – 80 કિમી/કલાકે કેટલો સમય? (ક) 1 કલાક (ખ) 4 કલાક (ગ) 2 કલાક","(ક) 1 કલાક"],["સાચાં વિધાન પસંદ કરો : (1) 2 પેનની કિંમત ₹170 – 3 પેનની → ₹173 | (2) 6 મજૂર કામ 20 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં → 12 | (3) નકશામાં 1 સેમી = 90 કિમી – 4 સેમી → 360 કિમી","(2), (3)"],["30 કિમી/કલાકે 4 કલાક – 60 કિમી/કલાકે કેટલો સમય? (ક) 8 કલાક (ખ) 2 કલાક (ગ) 4 કલાક","(ખ) 2 કલાક"],["50 કિમી/કલાકે 6 કલાક – 60 કિમી/કલાકે કેટલો સમય? (ક) 6 કલાક (ખ) 7 કલાક (ગ) 5 કલાક","(ગ) 5 કલાક"],["પાઇપ વધે તો ટાંકી ભરાવાનો સમય? (ક) એ જ (ખ) વધે (ગ) ઘટે","(ગ) ઘટે"],["40 કિમી/કલાકે 6 કલાક – 20 કિમી/કલાકે કેટલો સમય? (ક) 12 કલાક (ખ) 6 કલાક (ગ) 3 કલાક","(ક) 12 કલાક"],["સાચાં વિધાન પસંદ કરો : (1) 6 મજૂર કામ 15 દિવસમાં કરે – 5 મજૂર કેટલા દિવસમાં → 18 | (2) xy = 48 (વ્યસ્ત), x = 6 – y → 8 | (3) xy = 48 (વ્યસ્ત), x = 3 – y → 144","(1), (2)"],["3 પેનની કિંમત ₹165 – 2 પેનની? (ક) ₹6 (ખ) ₹110 (ગ) ₹167","(ખ) ₹110"],["સાચાં વિધાન પસંદ કરો : (1) મજૂર વધે તો કામના દિવસ → ઘટે | (2) xy = 24 (વ્યસ્ત), x = 6 – y → 4 | (3) y = 9x (સમપ્રમાણ), x = 4 – y → 13","(1), (2)"]]},{"y":"વિધાન-કારણ પ્રશ્ન","q":[["વિધાન (A) : 60 કિમી/કલાકે 2 કલાક – 40 કિમી/કલાકે કેટલો સમય = 3 કલાક. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : લાંબો પડછાયો. કારણ (R) : ઊંચી વસ્તુ. – A અને R તપાસો.","A અને R બંને સાચાં, R યોગ્ય કારણ છે."],["વિધાન (A) : ઓછા દિવસ. કારણ (R) : વધુ મજૂર. – A અને R તપાસો.","A અને R બંને સાચાં, R યોગ્ય કારણ છે."],["વિધાન (A) : મજૂર વધે તો કામના દિવસ = ઘટે. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : વધુ કિંમત. કારણ (R) : વધુ વસ્તુ. – A અને R તપાસો.","A અને R બંને સાચાં, R યોગ્ય કારણ છે."],["વિધાન (A) : y = 9x (સમપ્રમાણ), x = 2 – y = 18. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : 6 પેનની કિંમત ₹450 – 4 પેનની = ₹300. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : 5 મજૂર કામ 15 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં = 75. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : 6 મજૂર કામ 15 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં = 90. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : ઓછો સમય. કારણ (R) : વધુ ઝડપ. – A અને R તપાસો.","A અને R બંને સાચાં, R યોગ્ય કારણ છે."],["વિધાન (A) : xy = 12 (વ્યસ્ત), x = 6 – y = 2. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : xy = 12 (વ્યસ્ત), x = 2 – y = 24. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 6"],["વિધાન (A) : 40 કિમી/કલાકે 2 કલાક – 80 કિમી/કલાકે કેટલો સમય = 1 કલાક. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : પાઇપ વધે તો ટાંકી ભરાવાનો સમય = ઘટે. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : 3 મજૂર કામ 20 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં = 80. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 5"],["વિધાન (A) : નકશામાં 1 સેમી = 30 કિમી – 4 સેમી = 120 કિમી. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : y = 4x (સમપ્રમાણ), x = 7 – y = 11. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 28"],["વિધાન (A) : 5 પેનની કિંમત ₹150 – 15 પેનની = ₹165. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ ₹450"],["વિધાન (A) : મજૂર વધે તો કામના દિવસ = વધે. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ ઘટે"],["વિધાન (A) : વસ્તુ વધે તો કિંમત (સમપ્રમાણ) = વધે. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : 30 કિમી/કલાકે 6 કલાક – 20 કિમી/કલાકે કેટલો સમય = 9 કલાક. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : x અને y સમપ્રમાણમાં – x/y = 0. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ અચળ"],["વિધાન (A) : નકશામાં 1 સેમી = 30 કિમી – 8 સેમી = 38 કિમી. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 240 કિમી"],["વિધાન (A) : 30 કિમી/કલાકે 6 કલાક – 60 કિમી/કલાકે કેટલો સમય = 12 કલાક. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 3 કલાક"],["વિધાન (A) : 5 મજૂર કામ 20 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં = 50. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : વસ્તુ વધે તો કિંમત (સમપ્રમાણ) = ઘટે. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ વધે"],["વિધાન (A) : xy = 60 (વ્યસ્ત), x = 6 – y = 10. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A સાચું"],["વિધાન (A) : નકશામાં 1 સેમી = 60 કિમી – 5 સેમી = 65 કિમી. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 300 કિમી"],["વિધાન (A) : xy = 60 (વ્યસ્ત), x = 4 – y = 240. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 15"],["વિધાન (A) : 2 મજૂર કામ 10 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં = 5. કારણ (R) : ગણતરી/નિયમ પ્રમાણે. – A સાચું છે? રીત બતાવો.","A ખોટું – સાચો જવાબ 20"]]},{"y":"ખોટું નિવેદન સુધારો","q":[["xy = 36 (વ્યસ્ત), x = 6 – y = 216 – તપાસો અને સુધારો.","ખોટું – સાચું : 6"],["60 કિમી/કલાકે 2 કલાક – 40 કિમી/કલાકે કેટલો સમય = 3 કલાક – તપાસો અને સુધારો.","સાચું"],["3 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં = 20 – તપાસો અને સુધારો.","ખોટું – સાચું : 3"],["9 પેનની કિંમત ₹1125 – 8 પેનની = ₹1133 – તપાસો અને સુધારો.","ખોટું – સાચું : ₹1000"],["5 પેનની કિંમત ₹750 – 9 પેનની = ₹759 – તપાસો અને સુધારો.","ખોટું – સાચું : ₹1350"],["8 પેનની કિંમત ₹640 – 7 પેનની = ₹560 – તપાસો અને સુધારો.","સાચું"],["2 પેનની કિંમત ₹130 – 8 પેનની = ₹520 – તપાસો અને સુધારો.","સાચું"],["xy = 60 (વ્યસ્ત), x = 2 – y = 120 – તપાસો અને સુધારો.","ખોટું – સાચું : 30"],["y = 7x (સમપ્રમાણ), x = 3 – y = 21 – તપાસો અને સુધારો.","સાચું"],["5 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં = 20 – તપાસો અને સુધારો.","ખોટું – સાચું : 5"],["xy = 60 (વ્યસ્ત), x = 4 – y = 240 – તપાસો અને સુધારો.","ખોટું – સાચું : 15"],["5 મજૂર કામ 12 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં = 5 – તપાસો અને સુધારો.","સાચું"],["પાઇપ વધે તો ટાંકી ભરાવાનો સમય = વધે – તપાસો અને સુધારો.","ખોટું – સાચું : ઘટે"],["y = 2x (સમપ્રમાણ), x = 3 – y = 5 – તપાસો અને સુધારો.","ખોટું – સાચું : 6"],["y = 7x (સમપ્રમાણ), x = 3 – y = 10 – તપાસો અને સુધારો.","ખોટું – સાચું : 21"],["મજૂર વધે તો કામના દિવસ = વધે – તપાસો અને સુધારો.","ખોટું – સાચું : ઘટે"],["ઝડપ વધે તો સમય = વધે – તપાસો અને સુધારો.","ખોટું – સાચું : ઘટે"],["xy = 12 (વ્યસ્ત), x = 6 – y = 2 – તપાસો અને સુધારો.","સાચું"],["8 પેનની કિંમત ₹1160 – 3 પેનની = ₹435 – તપાસો અને સુધારો.","સાચું"],["y = 8x (સમપ્રમાણ), x = 7 – y = 56 – તપાસો અને સુધારો.","સાચું"],["નકશામાં 1 સેમી = 80 કિમી – 8 સેમી = 640 કિમી – તપાસો અને સુધારો.","સાચું"],["નકશામાં 1 સેમી = 50 કિમી – 4 સેમી = 200 કિમી – તપાસો અને સુધારો.","સાચું"],["xy = 60 (વ્યસ્ત), x = 2 – y = 30 – તપાસો અને સુધારો.","સાચું"],["y = 4x (સમપ્રમાણ), x = 2 – y = 6 – તપાસો અને સુધારો.","ખોટું – સાચું : 8"],["40 કિમી/કલાકે 3 કલાક – 120 કિમી/કલાકે કેટલો સમય = 9 કલાક – તપાસો અને સુધારો.","ખોટું – સાચું : 1 કલાક"],["7 પેનની કિંમત ₹840 – 8 પેનની = ₹960 – તપાસો અને સુધારો.","સાચું"],["પાઇપ વધે તો ટાંકી ભરાવાનો સમય = ઘટે – તપાસો અને સુધારો.","સાચું"],["નકશામાં 1 સેમી = 30 કિમી – 3 સેમી = 33 કિમી – તપાસો અને સુધારો.","ખોટું – સાચું : 90 કિમી"],["xy = 24 (વ્યસ્ત), x = 6 – y = 144 – તપાસો અને સુધારો.","ખોટું – સાચું : 4"],["5 મજૂર કામ 6 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં = 8 – તપાસો અને સુધારો.","ખોટું – સાચું : 15"]]},{"y":"ટૂંકા જવાબ/વ્યાખ્યા સાથે ઉદાહરણ","q":[["50 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","5 કલાક"],["3 મજૂર કામ 10 દિવસમાં કરે – 5 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","6"],["નકશામાં 1 સેમી = 40 કિમી – 8 સેમી? (રીત સાથે ઉકેલો)","320 કિમી"],["મજૂર વધે તો કામના દિવસ? (રીત સાથે ઉકેલો)","ઘટે"],["પાઇપ વધે તો ટાંકી ભરાવાનો સમય? (રીત સાથે ઉકેલો)","ઘટે"],["નકશામાં 1 સેમી = 90 કિમી – 4 સેમી? (રીત સાથે ઉકેલો)","360 કિમી"],["y = 4x (સમપ્રમાણ), x = 7 – y? (રીત સાથે ઉકેલો)","28"],["xy = 36 (વ્યસ્ત), x = 4 – y? (રીત સાથે ઉકેલો)","9"],["x અને y સમપ્રમાણમાં – x/y = ? (રીત સાથે ઉકેલો)","અચળ"],["નકશામાં 1 સેમી = 50 કિમી – 6 સેમી? (રીત સાથે ઉકેલો)","300 કિમી"],["5 મજૂર કામ 6 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","30"],["6 પેનની કિંમત ₹150 – 2 પેનની? (રીત સાથે ઉકેલો)","₹50"],["y = 7x (સમપ્રમાણ), x = 6 – y? (રીત સાથે ઉકેલો)","42"],["5 પેનની કિંમત ₹700 – 9 પેનની? (રીત સાથે ઉકેલો)","₹1260"],["નકશામાં 1 સેમી = 30 કિમી – 2 સેમી? (રીત સાથે ઉકેલો)","60 કિમી"],["30 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","3 કલાક"],["y = 2x (સમપ્રમાણ), x = 6 – y? (રીત સાથે ઉકેલો)","12"],["xy = 24 (વ્યસ્ત), x = 4 – y? (રીત સાથે ઉકેલો)","6"],["9 પેનની કિંમત ₹1080 – 6 પેનની? (રીત સાથે ઉકેલો)","₹720"],["5 મજૂર કામ 8 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","40"],["6 મજૂર કામ 20 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","10"],["નકશામાં 1 સેમી = 60 કિમી – 9 સેમી? (રીત સાથે ઉકેલો)","540 કિમી"],["4 પેનની કિંમત ₹420 – 7 પેનની? (રીત સાથે ઉકેલો)","₹735"],["y = 8x (સમપ્રમાણ), x = 6 – y? (રીત સાથે ઉકેલો)","48"],["y = 6x (સમપ્રમાણ), x = 8 – y? (રીત સાથે ઉકેલો)","48"],["30 કિમી/કલાકે 2 કલાક – 60 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","1 કલાક"],["40 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","4 કલાક"],["9 પેનની કિંમત ₹900 – 4 પેનની? (રીત સાથે ઉકેલો)","₹400"],["5 મજૂર કામ 20 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","100"],["2 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","2"]]},{"y":"વિસ્તૃત/વિશ્લેષણાત્મક જવાબ","q":[["સમપ્રમાણ અને વ્યસ્ત પ્રમાણ ઉદાહરણ સાથે સમજાવો.","વિગતવાર ઉત્તર"],["એકમ પદ્ધતિ સમજાવો.","વિગતવાર ઉત્તર"],["50 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય? – પગલાંવાર સમજાવો.","5 કલાક"],["પાઇપ વધે તો ટાંકી ભરાવાનો સમય? – પગલાંવાર સમજાવો.","ઘટે"],["વસ્તુ વધે તો કિંમત (સમપ્રમાણ)? – પગલાંવાર સમજાવો.","વધે"],["xy = 12 (વ્યસ્ત), x = 2 – y? – પગલાંવાર સમજાવો.","6"],["નકશામાં 1 સેમી = 80 કિમી – 5 સેમી? – પગલાંવાર સમજાવો.","400 કિમી"],["x અને y વ્યસ્ત પ્રમાણમાં – xy = ? – પગલાંવાર સમજાવો.","અચળ"],["5 મજૂર કામ 10 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં? – પગલાંવાર સમજાવો.","25"],["9 પેનની કિંમત ₹1215 – 10 પેનની? – પગલાંવાર સમજાવો.","₹1350"],["નકશામાં 1 સેમી = 50 કિમી – 5 સેમી? – પગલાંવાર સમજાવો.","250 કિમી"],["8 પેનની કિંમત ₹1000 – 3 પેનની? – પગલાંવાર સમજાવો.","₹375"],["y = 6x (સમપ્રમાણ), x = 5 – y? – પગલાંવાર સમજાવો.","30"],["xy = 24 (વ્યસ્ત), x = 2 – y? – પગલાંવાર સમજાવો.","12"],["y = 4x (સમપ્રમાણ), x = 9 – y? – પગલાંવાર સમજાવો.","36"],["4 મજૂર કામ 12 દિવસમાં કરે – 6 મજૂર કેટલા દિવસમાં? – પગલાંવાર સમજાવો.","8"],["સમપ્રમાણ ઓળખવાની રીત સમજાવો.","વિગતવાર ઉત્તર"],["y = 4x (સમપ્રમાણ), x = 6 – y? – પગલાંવાર સમજાવો.","24"],["xy = 36 (વ્યસ્ત), x = 6 – y? – પગલાંવાર સમજાવો.","6"],["y = 9x (સમપ્રમાણ), x = 6 – y? – પગલાંવાર સમજાવો.","54"],["60 કિમી/કલાકે 3 કલાક – 20 કિમી/કલાકે કેટલો સમય? – પગલાંવાર સમજાવો.","9 કલાક"],["6 મજૂર કામ 6 દિવસમાં કરે – 4 મજૂર કેટલા દિવસમાં? – પગલાંવાર સમજાવો.","9"],["40 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? – પગલાંવાર સમજાવો.","4 કલાક"],["y = 2x (સમપ્રમાણ), x = 7 – y? – પગલાંવાર સમજાવો.","14"],["નકશામાં 1 સેમી = 30 કિમી – 4 સેમી? – પગલાંવાર સમજાવો.","120 કિમી"],["50 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? – પગલાંવાર સમજાવો.","5 કલાક"],["40 કિમી/કલાકે 6 કલાક – 30 કિમી/કલાકે કેટલો સમય? – પગલાંવાર સમજાવો.","8 કલાક"],["4 મજૂર કામ 20 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં? – પગલાંવાર સમજાવો.","8"],["7 પેનની કિંમત ₹70 – 7 પેનની? – પગલાંવાર સમજાવો.","₹70"],["6 મજૂર કામ 15 દિવસમાં કરે – 5 મજૂર કેટલા દિવસમાં? – પગલાંવાર સમજાવો.","18"]]},{"y":"તુલનાત્મક મૂલ્યાંકન","q":[["તુલના : (અ) 3 પેનની કિંમત ₹210 – 4 પેનની  (બ) y = 9x (સમપ્રમાણ), x = 5 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","₹280 ; 45"],["તુલના : (અ) 4 મજૂર કામ 6 દિવસમાં કરે – 6 મજૂર કેટલા દિવસમાં  (બ) x અને y સમપ્રમાણમાં – x/y – બંનેના જવાબ શોધી રીતની તુલના કરો.","4 ; અચળ"],["તુલના : (અ) મજૂર વધે તો કામના દિવસ  (બ) નકશામાં 1 સેમી = 30 કિમી – 5 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","ઘટે ; 150 કિમી"],["તુલના : (અ) xy = 12 (વ્યસ્ત), x = 3 – y  (બ) x અને y સમપ્રમાણમાં – x/y – બંનેના જવાબ શોધી રીતની તુલના કરો.","4 ; અચળ"],["તુલના : (અ) નકશામાં 1 સેમી = 70 કિમી – 6 સેમી  (બ) 3 મજૂર કામ 8 દિવસમાં કરે – 4 મજૂર કેટલા દિવસમાં – બંનેના જવાબ શોધી રીતની તુલના કરો.","420 કિમી ; 6"],["તુલના (માપદંડ: સંબંધ) : પેનની સંખ્યા-કિંમત અને મજૂર-દિવસ","સમપ્રમાણ vs વ્યસ્ત પ્રમાણ"],["તુલના : ઝડપ-અંતર (સમય અચળ) અને ઝડપ-સમય (અંતર અચળ)","સમપ્રમાણ vs વ્યસ્ત પ્રમાણ"],["તુલના : (અ) 50 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય  (બ) 60 કિમી/કલાકે 4 કલાક – 80 કિમી/કલાકે કેટલો સમય – બંનેના જવાબ શોધી રીતની તુલના કરો.","5 કલાક ; 3 કલાક"],["તુલના : (અ) y = 6x (સમપ્રમાણ), x = 9 – y  (બ) xy = 48 (વ્યસ્ત), x = 2 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","54 ; 24"],["તુલના : (અ) 4 મજૂર કામ 20 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં  (બ) y = 5x (સમપ્રમાણ), x = 6 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","80 ; 30"],["તુલના : (અ) y = 8x (સમપ્રમાણ), x = 2 – y  (બ) ઝડપ વધે તો સમય – બંનેના જવાબ શોધી રીતની તુલના કરો.","16 ; ઘટે"],["તુલના : (અ) y = 4x (સમપ્રમાણ), x = 5 – y  (બ) નકશામાં 1 સેમી = 40 કિમી – 4 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","20 ; 160 કિમી"],["તુલના : (અ) y = 3x (સમપ્રમાણ), x = 9 – y  (બ) x અને y સમપ્રમાણમાં – x/y – બંનેના જવાબ શોધી રીતની તુલના કરો.","27 ; અચળ"],["તુલના : x/y અચળ અને xy અચળ","સમપ્રમાણ vs વ્યસ્ત પ્રમાણ"],["તુલના : (અ) xy = 48 (વ્યસ્ત), x = 4 – y  (બ) 4 પેનની કિંમત ₹220 – 8 પેનની – બંનેના જવાબ શોધી રીતની તુલના કરો.","12 ; ₹440"],["તુલના : (અ) 5 મજૂર કામ 15 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં  (બ) નકશામાં 1 સેમી = 50 કિમી – 8 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","75 ; 400 કિમી"],["તુલના : (અ) xy = 24 (વ્યસ્ત), x = 6 – y  (બ) નકશામાં 1 સેમી = 70 કિમી – 9 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","4 ; 630 કિમી"],["તુલના : (અ) પાઇપ વધે તો ટાંકી ભરાવાનો સમય  (બ) નકશામાં 1 સેમી = 90 કિમી – 6 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","ઘટે ; 540 કિમી"],["તુલના : (અ) 4 પેનની કિંમત ₹560 – 10 પેનની  (બ) xy = 24 (વ્યસ્ત), x = 3 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","₹1400 ; 8"],["તુલના : (અ) નકશામાં 1 સેમી = 40 કિમી – 9 સેમી  (બ) 60 કિમી/કલાકે 6 કલાક – 20 કિમી/કલાકે કેટલો સમય – બંનેના જવાબ શોધી રીતની તુલના કરો.","360 કિમી ; 18 કલાક"],["તુલના : (અ) 6 પેનની કિંમત ₹150 – 5 પેનની  (બ) નકશામાં 1 સેમી = 40 કિમી – 4 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","₹125 ; 160 કિમી"],["તુલના : (અ) 9 પેનની કિંમત ₹945 – 6 પેનની  (બ) નકશામાં 1 સેમી = 60 કિમી – 9 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","₹630 ; 540 કિમી"],["તુલના : (અ) મજૂર વધે તો કામના દિવસ  (બ) y = 3x (સમપ્રમાણ), x = 6 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","ઘટે ; 18"],["તુલના : (અ) ઝડપ વધે તો સમય  (બ) xy = 36 (વ્યસ્ત), x = 2 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","ઘટે ; 18"],["તુલના : (અ) 2 મજૂર કામ 6 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં  (બ) x અને y વ્યસ્ત પ્રમાણમાં – xy – બંનેના જવાબ શોધી રીતની તુલના કરો.","4 ; અચળ"],["તુલના : (અ) xy = 12 (વ્યસ્ત), x = 6 – y  (બ) નકશામાં 1 સેમી = 70 કિમી – 9 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","2 ; 630 કિમી"],["તુલના : (અ) નકશામાં 1 સેમી = 40 કિમી – 3 સેમી  (બ) નકશામાં 1 સેમી = 70 કિમી – 5 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","120 કિમી ; 350 કિમી"],["તુલના : (અ) નકશામાં 1 સેમી = 80 કિમી – 5 સેમી  (બ) y = 9x (સમપ્રમાણ), x = 6 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","400 કિમી ; 54"],["તુલના : (અ) નકશામાં 1 સેમી = 70 કિમી – 7 સેમી  (બ) xy = 60 (વ્યસ્ત), x = 2 – y – બંનેના જવાબ શોધી રીતની તુલના કરો.","490 કિમી ; 30"],["તુલના : (અ) xy = 48 (વ્યસ્ત), x = 4 – y  (બ) નકશામાં 1 સેમી = 40 કિમી – 2 સેમી – બંનેના જવાબ શોધી રીતની તુલના કરો.","12 ; 80 કિમી"]]},{"y":"ગણિતીય તર્ક/સાબિતી/બહુ-પગથિયાં","q":[["નકશામાં 1 સેમી = 80 કિમી – 2 સેમી? (રીત સાથે ઉકેલો)","160 કિમી"],["xy = 24 (વ્યસ્ત), x = 6 – y? (રીત સાથે ઉકેલો)","4"],["x અને y વ્યસ્ત પ્રમાણમાં – xy = ? (રીત સાથે ઉકેલો)","અચળ"],["8 મી થાંભલાનો પડછાયો 7 મી – તે જ સમયે ઝાડનો પડછાયો 14 મી, ઝાડની ઊંચાઈ?","16.0 મી"],["2 મજૂર કામ 6 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં? (રીત સાથે ઉકેલો)","12"],["y = 6x (સમપ્રમાણ), x = 9 – y? (રીત સાથે ઉકેલો)","54"],["2 પાઇપ ટાંકી 12 કલાકમાં ભરે – 4 પાઇપ?","6 કલાક"],["4 પાઇપ ટાંકી 12 કલાકમાં ભરે – 8 પાઇપ?","6 કલાક"],["વસ્તુ વધે તો કિંમત (સમપ્રમાણ)? (રીત સાથે ઉકેલો)","વધે"],["9 પેનની કિંમત ₹315 – 8 પેનની? (રીત સાથે ઉકેલો)","₹280"],["4 પાઇપ ટાંકી 8 કલાકમાં ભરે – 8 પાઇપ?","4 કલાક"],["3 પાઇપ ટાંકી 8 કલાકમાં ભરે – 6 પાઇપ?","4 કલાક"],["હૉસ્ટેલમાં 40 વિદ્યાર્થી માટે 15 દિવસનો ખોરાક – 5 વધુ આવે તો?","13.3 દિવસ"],["xy = 24 (વ્યસ્ત), x = 2 – y? (રીત સાથે ઉકેલો)","12"],["40 કિમી/કલાકે 3 કલાક – 60 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","2 કલાક"],["નકશામાં 1 સેમી = 70 કિમી – 7 સેમી? (રીત સાથે ઉકેલો)","490 કિમી"],["નકશામાં 1 સેમી = 40 કિમી – 7 સેમી? (રીત સાથે ઉકેલો)","280 કિમી"],["હૉસ્ટેલમાં 30 વિદ્યાર્થી માટે 10 દિવસનો ખોરાક – 5 વધુ આવે તો?","8.6 દિવસ"],["નકશામાં 1 સેમી = 80 કિમી – 8 સેમી? (રીત સાથે ઉકેલો)","640 કિમી"],["6 મી થાંભલાનો પડછાયો 9 મી – તે જ સમયે ઝાડનો પડછાયો 35 મી, ઝાડની ઊંચાઈ?","23.3 મી"],["5 મી થાંભલાનો પડછાયો 7 મી – તે જ સમયે ઝાડનો પડછાયો 22 મી, ઝાડની ઊંચાઈ?","15.7 મી"],["7 મી થાંભલાનો પડછાયો 7 મી – તે જ સમયે ઝાડનો પડછાયો 33 મી, ઝાડની ઊંચાઈ?","33.0 મી"],["હૉસ્ટેલમાં 20 વિદ્યાર્થી માટે 10 દિવસનો ખોરાક – 5 વધુ આવે તો?","8.0 દિવસ"],["નકશામાં 1 સેમી = 60 કિમી – 2 સેમી? (રીત સાથે ઉકેલો)","120 કિમી"],["xy = 24 (વ્યસ્ત), x = 3 – y? (રીત સાથે ઉકેલો)","8"],["હૉસ્ટેલમાં 30 વિદ્યાર્થી માટે 15 દિવસનો ખોરાક – 10 વધુ આવે તો?","11.2 દિવસ"],["7 મી થાંભલાનો પડછાયો 3 મી – તે જ સમયે ઝાડનો પડછાયો 32 મી, ઝાડની ઊંચાઈ?","74.7 મી"],["2 મી થાંભલાનો પડછાયો 9 મી – તે જ સમયે ઝાડનો પડછાયો 33 મી, ઝાડની ઊંચાઈ?","7.3 મી"],["xy = 12 (વ્યસ્ત), x = 3 – y? (રીત સાથે ઉકેલો)","4"],["60 કિમી/કલાકે 2 કલાક – 120 કિમી/કલાકે કેટલો સમય? (રીત સાથે ઉકેલો)","1 કલાક"]]},{"y":"કેસ સ્ટડી/પરિસ્થિતિ વિશ્લેષણ","q":[["કેસ : ધ્રુવ ઘરના કામમાં આ સમસ્યા ઉકેલે છે – 60 કિમી/કલાકે 4 કલાક – 80 કિમી/કલાકે કેટલો સમય? તેણે કઈ રીત વાપરવી અને જવાબ શું?","3 કલાક"],["કેસ : મીત મેળામાં આ સમસ્યા ઉકેલે છે – y = 2x (સમપ્રમાણ), x = 4 – y? તેણે કઈ રીત વાપરવી અને જવાબ શું?","8"],["પરિસ્થિતિ : હૉસ્ટેલમાં 20 વિદ્યાર્થી માટે 20 દિવસનો ખોરાક – 10 વધુ આવે તો?","13.3 દિવસ"],["પરિસ્થિતિ : હૉસ્ટેલમાં 40 વિદ્યાર્થી માટે 10 દિવસનો ખોરાક – 5 વધુ આવે તો?","8.9 દિવસ"],["પરિસ્થિતિ : હૉસ્ટેલમાં 20 વિદ્યાર્થી માટે 15 દિવસનો ખોરાક – 10 વધુ આવે તો?","10.0 દિવસ"],["પરિસ્થિતિ : 3 પાઇપ ટાંકી 12 કલાકમાં ભરે – 6 પાઇપ?","6 કલાક"],["કેસ : જાનવી મેળામાં આ સમસ્યા ઉકેલે છે – y = 2x (સમપ્રમાણ), x = 2 – y? તેણે કઈ રીત વાપરવી અને જવાબ શું?","4"],["પરિસ્થિતિ : હૉસ્ટેલમાં 40 વિદ્યાર્થી માટે 10 દિવસનો ખોરાક – 10 વધુ આવે તો?","8.0 દિવસ"],["કેસ : મીત પ્રવાસમાં આ સમસ્યા ઉકેલે છે – ઝડપ વધે તો સમય? તેણે કઈ રીત વાપરવી અને જવાબ શું?","ઘટે"],["કેસ : જાનવી પ્રવાસમાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 50 કિમી – 9 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","450 કિમી"],["કેસ : આરવ ઘરના કામમાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 20 કિમી – 5 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","100 કિમી"],["પરિસ્થિતિ : 2 પાઇપ ટાંકી 6 કલાકમાં ભરે – 4 પાઇપ?","3 કલાક"],["કેસ : મીત ઘરના કામમાં આ સમસ્યા ઉકેલે છે – 7 પેનની કિંમત ₹1015 – 11 પેનની? તેણે કઈ રીત વાપરવી અને જવાબ શું?","₹1595"],["કેસ : શબનમ ઘરના કામમાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 20 કિમી – 7 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","140 કિમી"],["કેસ : ક્રિશા મેળામાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 90 કિમી – 8 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","720 કિમી"],["કેસ : કનુ શાળાના પ્રોજેક્ટમાં આ સમસ્યા ઉકેલે છે – xy = 36 (વ્યસ્ત), x = 6 – y? તેણે કઈ રીત વાપરવી અને જવાબ શું?","6"],["કેસ : મીત મેળામાં આ સમસ્યા ઉકેલે છે – વસ્તુ વધે તો કિંમત (સમપ્રમાણ)? તેણે કઈ રીત વાપરવી અને જવાબ શું?","વધે"],["કેસ : મીત ઘરના કામમાં આ સમસ્યા ઉકેલે છે – x અને y વ્યસ્ત પ્રમાણમાં – xy = ? તેણે કઈ રીત વાપરવી અને જવાબ શું?","અચળ"],["કેસ : ધ્રુવ મેળામાં આ સમસ્યા ઉકેલે છે – પાઇપ વધે તો ટાંકી ભરાવાનો સમય? તેણે કઈ રીત વાપરવી અને જવાબ શું?","ઘટે"],["પરિસ્થિતિ : 8 મી થાંભલાનો પડછાયો 5 મી – તે જ સમયે ઝાડનો પડછાયો 15 મી, ઝાડની ઊંચાઈ?","24.0 મી"],["પરિસ્થિતિ : 4 મી થાંભલાનો પડછાયો 7 મી – તે જ સમયે ઝાડનો પડછાયો 34 મી, ઝાડની ઊંચાઈ?","19.4 મી"],["કેસ : ક્રિશા શાળાના પ્રોજેક્ટમાં આ સમસ્યા ઉકેલે છે – 30 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? તેણે કઈ રીત વાપરવી અને જવાબ શું?","3 કલાક"],["પરિસ્થિતિ : 3 મી થાંભલાનો પડછાયો 7 મી – તે જ સમયે ઝાડનો પડછાયો 33 મી, ઝાડની ઊંચાઈ?","14.1 મી"],["કેસ : યશ મેળામાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 80 કિમી – 8 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","640 કિમી"],["કેસ : આરવ ઘરના કામમાં આ સમસ્યા ઉકેલે છે – y = 4x (સમપ્રમાણ), x = 5 – y? તેણે કઈ રીત વાપરવી અને જવાબ શું?","20"],["પરિસ્થિતિ : 4 પાઇપ ટાંકી 12 કલાકમાં ભરે – 8 પાઇપ?","6 કલાક"],["કેસ : ક્રિશા ઘરના કામમાં આ સમસ્યા ઉકેલે છે – xy = 36 (વ્યસ્ત), x = 2 – y? તેણે કઈ રીત વાપરવી અને જવાબ શું?","18"],["કેસ : રિયા રમતના મેદાનમાં આ સમસ્યા ઉકેલે છે – 30 કિમી/કલાકે 6 કલાક – 60 કિમી/કલાકે કેટલો સમય? તેણે કઈ રીત વાપરવી અને જવાબ શું?","3 કલાક"],["કેસ : તીર્થ શાળાના પ્રોજેક્ટમાં આ સમસ્યા ઉકેલે છે – નકશામાં 1 સેમી = 60 કિમી – 9 સેમી? તેણે કઈ રીત વાપરવી અને જવાબ શું?","540 કિમી"],["પરિસ્થિતિ : હૉસ્ટેલમાં 40 વિદ્યાર્થી માટે 15 દિવસનો ખોરાક – 5 વધુ આવે તો?","13.3 દિવસ"]]},{"y":"સ્ત્રોત આધારિત પ્રશ્ન","q":[["3 મજૂર કામ 12 દિવસમાં કરે – 4 મજૂર કેટલા દિવસમાં? – જવાબ અને પુરાવો (ગણતરી) આપો.","9"],["કારણ : ઊંચી વસ્તુ → પરિણામ/તારણ?","લાંબો પડછાયો"],["કારણ : વધુ ઝડપ → પરિણામ/તારણ?","ઓછો સમય"],["xy = 12 (વ્યસ્ત), x = 2 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","6"],["3 પેનની કિંમત ₹270 – 4 પેનની? – જવાબ અને પુરાવો (ગણતરી) આપો.","₹360"],["y = 2x (સમપ્રમાણ), x = 4 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","8"],["xy = 36 (વ્યસ્ત), x = 4 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","9"],["60 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય? – જવાબ 6 કલાક કેમ આવે? તારણ લખો.","6 કલાક"],["40 કિમી/કલાકે 4 કલાક – 20 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","8 કલાક"],["નકશામાં 1 સેમી = 80 કિમી – 4 સેમી? – જવાબ 320 કિમી કેમ આવે? તારણ લખો.","320 કિમી"],["કારણ : વધુ મજૂર → પરિણામ/તારણ?","ઓછા દિવસ"],["30 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","3 કલાક"],["60 કિમી/કલાકે 4 કલાક – 40 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","6 કલાક"],["9 પેનની કિંમત ₹540 – 2 પેનની? – જવાબ અને પુરાવો (ગણતરી) આપો.","₹120"],["y = 6x (સમપ્રમાણ), x = 7 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","42"],["xy = 60 (વ્યસ્ત), x = 4 – y? – જવાબ 15 કેમ આવે? તારણ લખો.","15"],["4 પેનની કિંમત ₹300 – 13 પેનની? – જવાબ અને પુરાવો (ગણતરી) આપો.","₹975"],["30 કિમી/કલાકે 4 કલાક – 20 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","6 કલાક"],["કારણ : વધુ વસ્તુ → પરિણામ/તારણ?","વધુ કિંમત"],["7 પેનની કિંમત ₹175 – 5 પેનની? – જવાબ ₹125 કેમ આવે? તારણ લખો.","₹125"],["6 પેનની કિંમત ₹570 – 7 પેનની? – જવાબ અને પુરાવો (ગણતરી) આપો.","₹665"],["6 મજૂર કામ 20 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં? – જવાબ અને પુરાવો (ગણતરી) આપો.","60"],["xy = 36 (વ્યસ્ત), x = 6 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","6"],["નકશામાં 1 સેમી = 60 કિમી – 8 સેમી? – જવાબ 480 કિમી કેમ આવે? તારણ લખો.","480 કિમી"],["y = 8x (સમપ્રમાણ), x = 7 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","56"],["નકશામાં 1 સેમી = 80 કિમી – 9 સેમી? – જવાબ અને પુરાવો (ગણતરી) આપો.","720 કિમી"],["50 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","5 કલાક"],["ઝડપ વધે તો સમય? – જવાબ ઘટે કેમ આવે? તારણ લખો.","ઘટે"],["50 કિમી/કલાકે 2 કલાક – 20 કિમી/કલાકે કેટલો સમય? – જવાબ અને પુરાવો (ગણતરી) આપો.","5 કલાક"],["y = 7x (સમપ્રમાણ), x = 7 – y? – જવાબ અને પુરાવો (ગણતરી) આપો.","49"]]},{"y":"ગ્રાફ/ડેટા વિશ્લેષણ","q":[["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : મીત – y = 7x (સમપ્રમાણ), x = 7 – y, આરવ – x અને y સમપ્રમાણમાં – x/y = , તીર્થ – y = 8x (સમપ્રમાણ), x = 4 – y – દરેકનો જવાબ?","49, અચળ, 32"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : કનુ – મજૂર વધે તો કામના દિવસ, જાનવી – 5 મજૂર કામ 10 દિવસમાં કરે – 10 મજૂર કેટલા દિવસમાં, આરવ – ઝડપ વધે તો સમય – દરેકનો જવાબ?","ઘટે, 5, ઘટે"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : ધ્રુવ – 50 કિમી/કલાકે 6 કલાક – 30 કિમી/કલાકે કેટલો સમય, ક્રિશા – મજૂર વધે તો કામના દિવસ, યશ – 5 મજૂર કામ 12 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં – દરેકનો જવાબ?","10 કલાક, ઘટે, 5"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : ક્રિશા 28, તીર્થ 5, જાનવી 17, રિયા 20 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","ક્રિશા; ક્રિશા, રિયા"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : યશ 14, આરવ 13, કનુ 25, શબનમ 15 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","કનુ; કનુ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : રિયા 9, આરવ 28, કનુ 10, મીત 19 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","આરવ; આરવ, મીત"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : યશ – 2 મજૂર કામ 15 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં, તીર્થ – 40 કિમી/કલાકે 4 કલાક – 80 કિમી/કલાકે કેટલો સમય, કનુ – x અને y સમપ્રમાણમાં – x/y =  – દરેકનો જવાબ?","10, 2 કલાક, અચળ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : કનુ 25, ધ્રુવ 11, યશ 20, ક્રિશા 9 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","કનુ; કનુ, યશ"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : આરવ – xy = 24 (વ્યસ્ત), x = 2 – y, જાનવી – 50 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય, મીત – ઝડપ વધે તો સમય – દરેકનો જવાબ?","12, 5 કલાક, ઘટે"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : કનુ 24, શબનમ 26, મીત 12, જાનવી 9 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","શબનમ; કનુ, શબનમ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : ક્રિશા 11, આરવ 27, તીર્થ 7, કનુ 9 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","આરવ; આરવ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : જાનવી 16, મીત 5, ક્રિશા 14, શબનમ 20 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","શબનમ; જાનવી, ક્રિશા, શબનમ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : રિયા 23, તીર્થ 6, આરવ 8, ક્રિશા 15 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","રિયા; રિયા, ક્રિશા"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : મીત 24, રિયા 7, ક્રિશા 8, યશ 9 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","મીત; મીત"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : જાનવી – y = 8x (સમપ્રમાણ), x = 7 – y, રિયા – xy = 24 (વ્યસ્ત), x = 2 – y, મીત – નકશામાં 1 સેમી = 30 કિમી – 7 સેમી – દરેકનો જવાબ?","56, 12, 210 કિમી"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : કનુ 13, ક્રિશા 20, મીત 21, તીર્થ 26 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","તીર્થ; મીત, તીર્થ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : તીર્થ 5, આરવ 25, રિયા 27, ધ્રુવ 21 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","રિયા; આરવ, રિયા, ધ્રુવ"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : કનુ – xy = 36 (વ્યસ્ત), x = 4 – y, આરવ – 7 પેનની કિંમત ₹280 – 15 પેનની, શબનમ – y = 8x (સમપ્રમાણ), x = 7 – y – દરેકનો જવાબ?","9, ₹600, 56"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : ક્રિશા – xy = 48 (વ્યસ્ત), x = 3 – y, કનુ – નકશામાં 1 સેમી = 90 કિમી – 2 સેમી, ધ્રુવ – નકશામાં 1 સેમી = 40 કિમી – 2 સેમી – દરેકનો જવાબ?","16, 180 કિમી, 80 કિમી"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : જાનવી – મજૂર વધે તો કામના દિવસ, ક્રિશા – વસ્તુ વધે તો કિંમત (સમપ્રમાણ), ધ્રુવ – 40 કિમી/કલાકે 6 કલાક – 60 કિમી/કલાકે કેટલો સમય – દરેકનો જવાબ?","ઘટે, વધે, 4 કલાક"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : તીર્થ – નકશામાં 1 સેમી = 60 કિમી – 5 સેમી, આરવ – 7 પેનની કિંમત ₹700 – 5 પેનની, ધ્રુવ – 2 મજૂર કામ 6 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં – દરેકનો જવાબ?","300 કિમી, ₹500, 4"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : મીત – ઝડપ વધે તો સમય, તીર્થ – xy = 12 (વ્યસ્ત), x = 4 – y, જાનવી – ઝડપ વધે તો સમય – દરેકનો જવાબ?","ઘટે, 3, ઘટે"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : ક્રિશા 24, મીત 28, જાનવી 14, ધ્રુવ 20 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","મીત; ક્રિશા, મીત"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : રિયા 28, શબનમ 12, આરવ 6, મીત 19 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","રિયા; રિયા, મીત"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : રિયા 24, શબનમ 14, ક્રિશા 13, મીત 15 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","રિયા; રિયા"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : રિયા 6, મીત 22, ક્રિશા 20, યશ 19 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","મીત; મીત, ક્રિશા, યશ"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : ધ્રુવ 15, શબનમ 16, તીર્થ 14, કનુ 7 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","શબનમ; ધ્રુવ, શબનમ, તીર્થ"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : ધ્રુવ – 6 પેનની કિંમત ₹150 – 7 પેનની, રિયા – 5 મજૂર કામ 6 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં, આરવ – નકશામાં 1 સેમી = 60 કિમી – 6 સેમી – દરેકનો જવાબ?","₹175, 10, 360 કિમી"],["કોષ્ટક (દરેકનો પ્રશ્ન-જવાબ) : મીત – 8 પેનની કિંમત ₹1080 – 8 પેનની, શબનમ – 3 પેનની કિંમત ₹60 – 15 પેનની, ધ્રુવ – xy = 12 (વ્યસ્ત), x = 2 – y – દરેકનો જવાબ?","₹1080, ₹300, 6"],["ગ્રાફ (કસોટીમાં 'પ્રમાણ' ના સાચા જવાબ) : શબનમ 10, જાનવી 7, ધ્રુવ 13, કનુ 17 – સૌથી વધુ અને સરેરાશથી વધુ કોણ?","કનુ; ધ્રુવ, કનુ"]]},{"y":"નકશો/આકૃતિ/મોડેલ","q":[["નકશામાં 1 સેમી = 3 કિમી. 9 સેમી અંતર = ?","27 કિમી"],["xy = 12 ના (x, y) કોષ્ટક બનાવી આલેખ દોરો.","વક્ર"],["નકશામાં 1 સેમી = 6 કિમી. 5 સેમી અંતર = ?","30 કિમી"],["નકશામાં 1 સેમી = 6 કિમી. 7 સેમી અંતર = ?","42 કિમી"],["ગ્રીડમાં (5,1) થી 3 ખાનાં પૂર્વ અને 4 ખાનાં ઉત્તર – નવું સ્થાન?","(8,5)"],["ગ્રીડમાં (4,1) થી 4 ખાનાં પૂર્વ અને 2 ખાનાં ઉત્તર – નવું સ્થાન?","(8,3)"],["ગ્રીડમાં (5,0) થી 2 ખાનાં પૂર્વ અને 3 ખાનાં ઉત્તર – નવું સ્થાન?","(7,3)"],["કનુ દક્ષિણ તરફ મોં રાખી ઊભો/ઊભી છે, પાછળ ફરે તો કઈ દિશા?","ઉત્તર"],["આરવ દક્ષિણ તરફ મોં રાખી ઊભો/ઊભી છે, પાછળ ફરે તો કઈ દિશા?","ઉત્તર"],["નકશામાં 1 સેમી = 5 કિમી. 5 સેમી અંતર = ?","25 કિમી"],["નકશામાં 1 સેમી = 5 કિમી. 8 સેમી અંતર = ?","40 કિમી"],["આરવ ઉત્તર તરફ મોં રાખી ઊભો/ઊભી છે, જમણે ફરે તો કઈ દિશા?","પૂર્વ"],["ગ્રીડમાં (2,5) થી 2 ખાનાં પૂર્વ અને 4 ખાનાં ઉત્તર – નવું સ્થાન?","(4,9)"],["y = 4x નો આલેખ દોરો (x = 1 થી 5).","ઉગમબિંદુમાંથી પસાર થતી રેખા"],["ગ્રીડમાં (3,4) થી 1 ખાનાં પૂર્વ અને 3 ખાનાં ઉત્તર – નવું સ્થાન?","(4,7)"],["તીર્થ પશ્ચિમ તરફ મોં રાખી ઊભો/ઊભી છે, પાછળ ફરે તો કઈ દિશા?","પૂર્વ"],["નકશામાં 1 સેમી = 6 કિમી. 6 સેમી અંતર = ?","36 કિમી"],["ગ્રીડમાં (4,5) થી 1 ખાનાં પૂર્વ અને 4 ખાનાં ઉત્તર – નવું સ્થાન?","(5,9)"],["y = 3x નો આલેખ દોરો (x = 1 થી 5).","ઉગમબિંદુમાંથી પસાર થતી રેખા"],["ગ્રીડમાં (2,3) થી 2 ખાનાં પૂર્વ અને 2 ખાનાં ઉત્તર – નવું સ્થાન?","(4,5)"],["y = 2x નો આલેખ દોરો (x = 1 થી 5).","ઉગમબિંદુમાંથી પસાર થતી રેખા"],["કનુ દક્ષિણ તરફ મોં રાખી ઊભો/ઊભી છે, ડાબે ફરે તો કઈ દિશા?","પૂર્વ"],["જાનવી દક્ષિણ તરફ મોં રાખી ઊભો/ઊભી છે, પાછળ ફરે તો કઈ દિશા?","ઉત્તર"],["તીર્થ ઉત્તર તરફ મોં રાખી ઊભો/ઊભી છે, ડાબે ફરે તો કઈ દિશા?","પશ્ચિમ"],["નકશામાં 1 સેમી = 7 કિમી. 7 સેમી અંતર = ?","49 કિમી"],["ગ્રીડમાં (1,3) થી 3 ખાનાં પૂર્વ અને 2 ખાનાં ઉત્તર – નવું સ્થાન?","(4,5)"],["નકશામાં 1 સેમી = 9 કિમી. 6 સેમી અંતર = ?","54 કિમી"],["તીર્થ પશ્ચિમ તરફ મોં રાખી ઊભો/ઊભી છે, ડાબે ફરે તો કઈ દિશા?","દક્ષિણ"],["ગ્રીડમાં (1,4) થી 4 ખાનાં પૂર્વ અને 4 ખાનાં ઉત્તર – નવું સ્થાન?","(5,8)"],["શબનમ પૂર્વ તરફ મોં રાખી ઊભો/ઊભી છે, જમણે ફરે તો કઈ દિશા?","દક્ષિણ"]]},{"y":"પરિકલ્પના-પ્રયોગ-તારણ","q":[["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 2 મજૂર કામ 8 દિવસમાં કરે – 4 મજૂર કેટલા દિવસમાં?","4"],["પ્રયોગ/પ્રવૃત્તિ : પડછાયા માપી ઝાડની ઊંચાઈ શોધો. – અનુમાન, અવલોકન અને તારણ લખો.","અનુમાન-અવલોકન-તારણ"],["પ્રયોગ/પ્રવૃત્તિ : વર્ગની સફાઈ ટુકડીનો સમય ગણો. – અનુમાન, અવલોકન અને તારણ લખો.","અનુમાન-અવલોકન-તારણ"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : વસ્તુ વધે તો કિંમત (સમપ્રમાણ)?","વધે"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : નકશામાં 1 સેમી = 40 કિમી – 2 સેમી?","80 કિમી"],["પ્રયોગ/પ્રવૃત્તિ : બજારના ભાવ પરથી સમપ્રમાણ કોષ્ટક બનાવો. – અનુમાન, અવલોકન અને તારણ લખો.","અનુમાન-અવલોકન-તારણ"],["પ્રયોગ/પ્રવૃત્તિ : રસોઈની વાનગી બમણી કરવા સામગ્રી ગણો. – અનુમાન, અવલોકન અને તારણ લખો.","અનુમાન-અવલોકન-તારણ"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 4 પેનની કિંમત ₹220 – 3 પેનની?","₹165"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 3 મજૂર કામ 12 દિવસમાં કરે – 12 મજૂર કેટલા દિવસમાં?","3"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 5 મજૂર કામ 6 દિવસમાં કરે – 3 મજૂર કેટલા દિવસમાં?","10"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : નકશામાં 1 સેમી = 60 કિમી – 5 સેમી?","300 કિમી"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 30 કિમી/કલાકે 4 કલાક – 120 કિમી/કલાકે કેટલો સમય?","1 કલાક"],["પ્રયોગ/પ્રવૃત્તિ : નકશાનો માપક્રમ વાપરી અંતર શોધો. – અનુમાન, અવલોકન અને તારણ લખો.","અનુમાન-અવલોકન-તારણ"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : xy = 60 (વ્યસ્ત), x = 2 – y?","30"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 3 મજૂર કામ 6 દિવસમાં કરે – 1 મજૂર કેટલા દિવસમાં?","18"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 5 પેનની કિંમત ₹200 – 13 પેનની?","₹520"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : પાઇપ વધે તો ટાંકી ભરાવાનો સમય?","ઘટે"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 6 પેનની કિંમત ₹450 – 2 પેનની?","₹150"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : નકશામાં 1 સેમી = 20 કિમી – 3 સેમી?","60 કિમી"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 60 કિમી/કલાકે 4 કલાક – 80 કિમી/કલાકે કેટલો સમય?","3 કલાક"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 5 પેનની કિંમત ₹275 – 2 પેનની?","₹110"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 2 પેનની કિંમત ₹110 – 8 પેનની?","₹440"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : xy = 48 (વ્યસ્ત), x = 6 – y?","8"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 5 પેનની કિંમત ₹500 – 13 પેનની?","₹1300"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 4 મજૂર કામ 12 દિવસમાં કરે – 6 મજૂર કેટલા દિવસમાં?","8"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 40 કિમી/કલાકે 6 કલાક – 20 કિમી/કલાકે કેટલો સમય?","12 કલાક"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 2 પેનની કિંમત ₹290 – 12 પેનની?","₹1740"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : નકશામાં 1 સેમી = 40 કિમી – 3 સેમી?","120 કિમી"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 4 મજૂર કામ 12 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં?","24"],["પહેલાં અનુમાન કરો, પછી ઉકેલી ચકાસો : 9 પેનની કિંમત ₹1350 – 3 પેનની?","₹450"]]},{"y":"સંશોધન/પ્રોજેક્ટ/સર્વે","q":[["પ્રોજેક્ટ (પોસ્ટર બનાવી) : પડછાયા માપી ઝાડની ઊંચાઈ શોધો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["રસોડામાં પ્રમાણ સંબંધી વસ્તુઓ ગણો અને કોષ્ટક બનાવો.","પ્રવૃત્તિ"],["વર્ગની સફાઈ ટુકડીનો સમય ગણો.","પ્રવૃત્તિ"],["મેદાનમાં પ્રમાણ સંબંધી વસ્તુઓ ગણો અને કોષ્ટક બનાવો.","પ્રવૃત્તિ"],["રસોઈની વાનગી બમણી કરવા સામગ્રી ગણો.","પ્રવૃત્તિ"],["શેરીમાં પ્રમાણ સંબંધી વસ્તુઓ ગણો અને કોષ્ટક બનાવો.","પ્રવૃત્તિ"],["ઘરે પ્રમાણ સંબંધી વસ્તુઓ જુઓ અને ચિત્ર દોરો.","પ્રવૃત્તિ"],["વર્ગમાં પ્રમાણ સંબંધી વસ્તુઓ માપો અને નોંધો.","પ્રવૃત્તિ"],["પડછાયા માપી ઝાડની ઊંચાઈ શોધો.","પ્રવૃત્તિ"],["બગીચામાં પ્રમાણ સંબંધી વસ્તુઓ ગણો અને કોષ્ટક બનાવો.","પ્રવૃત્તિ"],["રસોડામાં પ્રમાણ સંબંધી વસ્તુઓ માપો અને નોંધો.","પ્રવૃત્તિ"],["શેરીમાં પ્રમાણ સંબંધી વસ્તુઓ શોધી યાદી બનાવો.","પ્રવૃત્તિ"],["પ્રોજેક્ટ (જૂથમાં) : રસોઈની વાનગી બમણી કરવા સામગ્રી ગણો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["પ્રોજેક્ટ (ઘરે) : બજારના ભાવ પરથી સમપ્રમાણ કોષ્ટક બનાવો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["પ્રોજેક્ટ (જૂથમાં) : પડછાયા માપી ઝાડની ઊંચાઈ શોધો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["બજારના ભાવ પરથી સમપ્રમાણ કોષ્ટક બનાવો.","પ્રવૃત્તિ"],["પ્રોજેક્ટ (પોસ્ટર બનાવી) : નકશાનો માપક્રમ વાપરી અંતર શોધો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["નકશાનો માપક્રમ વાપરી અંતર શોધો.","પ્રવૃત્તિ"],["પ્રોજેક્ટ (પોસ્ટર બનાવી) : રસોઈની વાનગી બમણી કરવા સામગ્રી ગણો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["પ્રોજેક્ટ (વર્ગમાં) : વર્ગની સફાઈ ટુકડીનો સમય ગણો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["મેદાનમાં પ્રમાણ સંબંધી વસ્તુઓ શોધી યાદી બનાવો.","પ્રવૃત્તિ"],["બગીચામાં પ્રમાણ સંબંધી વસ્તુઓ જુઓ અને ચિત્ર દોરો.","પ્રવૃત્તિ"],["પ્રોજેક્ટ (પોસ્ટર બનાવી) : બજારના ભાવ પરથી સમપ્રમાણ કોષ્ટક બનાવો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["મેદાનમાં પ્રમાણ સંબંધી વસ્તુઓ જુઓ અને ચિત્ર દોરો.","પ્રવૃત્તિ"],["પ્રોજેક્ટ (ઘરે) : નકશાનો માપક્રમ વાપરી અંતર શોધો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["પ્રોજેક્ટ (વર્ગમાં) : બજારના ભાવ પરથી સમપ્રમાણ કોષ્ટક બનાવો. – અહેવાલ તૈયાર કરો.","પ્રોજેક્ટ"],["શેરીમાં પ્રમાણ સંબંધી વસ્તુઓ જુઓ અને ચિત્ર દોરો.","પ્રવૃત્તિ"],["બગીચામાં પ્રમાણ સંબંધી વસ્તુઓ શોધી યાદી બનાવો.","પ્રવૃત્તિ"],["શાળામાં પ્રમાણ સંબંધી વસ્તુઓ શોધી યાદી બનાવો.","પ્રવૃત્તિ"],["શેરીમાં પ્રમાણ સંબંધી વસ્તુઓ માપો અને નોંધો.","પ્રવૃત્તિ"]]},{"y":"સર્જનાત્મક લેખન/વિવાદ/મંતવ્ય","q":[["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : બજાર)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : શાળા)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : બૅંક)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : ખેતી)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : પ્રવાસ)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : બાંધકામ)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : રમતગમત)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : રમતગમત)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : બજાર)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : ખેતી)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : રસોડું)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : બૅંક)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : બૅંક)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : રમતગમત)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : રસોડું)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : પ્રવાસ)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : બજાર)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : શાળા)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : પ્રવાસ)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : પ્રવાસ)","સ્વ-રચના"],["\"પ્રમાણ\" પર મિત્રને સમજાવતો સંવાદ લખો. (સંદર્ભ : શાળા)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : રસોડું)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : રમતગમત)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : બૅંક)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : બાંધકામ)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : બાંધકામ)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : બજાર)","સ્વ-રચના"],["\"પ્રમાણ\" નો રોજિંદા જીવનમાં ઉપયોગ – તમારો મત 5 વાક્યમાં લખો. (સંદર્ભ : ખેતી)","સ્વ-રચના"],["\"પ્રમાણ\" વિષય પર ગણિત કોયડો રચો અને ઉકેલ આપો. (સંદર્ભ : બાંધકામ)","સ્વ-રચના"],["\"પ્રમાણ\" સહેલું કે અઘરું? – ચર્ચા માટે બંને પક્ષના મુદ્દા લખો. (સંદર્ભ : રસોડું)","સ્વ-રચના"]]},{"y":"સ્વમૂલ્યાંકન/સહપાઠી મૂલ્યાંકન","q":[["સ્વમૂલ્યાંકન : 'y = 9x (સમપ્રમાણ), x = 7 – y?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","63"],["ચિંતન : 'પ્રમાણ' માં મારું સ્વમૂલ્યાંકન (1-5) અને કારણ? (બજારમાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : 'y = 8x (સમપ્રમાણ), x = 2 – y?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","16"],["સ્વમૂલ્યાંકન : '60 કિમી/કલાકે 6 કલાક – 40 કિમી/કલાકે કેટલો સમય?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","9 કલાક"],["સ્વમૂલ્યાંકન : 'xy = 24 (વ્યસ્ત), x = 6 – y?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","4"],["ચિંતન : 'પ્રમાણ' માં મને અઘરું શું લાગ્યું અને કેમ? (રસોડામાં)","સ્વ-ઉત્તર"],["ચિંતન : 'પ્રમાણ' માં મારું સ્વમૂલ્યાંકન (1-5) અને કારણ? (શાળામાં)","સ્વ-ઉત્તર"],["ચિંતન : 'પ્રમાણ' માં હું આગળ શું સુધારીશ? (બજારમાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : 'નકશામાં 1 સેમી = 60 કિમી – 4 સેમી?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","240 કિમી"],["સ્વમૂલ્યાંકન : 'નકશામાં 1 સેમી = 70 કિમી – 6 સેમી?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","420 કિમી"],["સ્વમૂલ્યાંકન : '6 પેનની કિંમત ₹690 – 5 પેનની?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","₹575"],["સ્વમૂલ્યાંકન : 'y = 8x (સમપ્રમાણ), x = 5 – y?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","40"],["સ્વમૂલ્યાંકન : '4 પેનની કિંમત ₹500 – 4 પેનની?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","₹500"],["સ્વમૂલ્યાંકન : 'y = 9x (સમપ્રમાણ), x = 4 – y?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","36"],["ચિંતન : 'પ્રમાણ' માં મને સૌથી સહેલું શું લાગ્યું? (રસોડામાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : 'પાઇપ વધે તો ટાંકી ભરાવાનો સમય?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","ઘટે"],["ચિંતન : 'પ્રમાણ' માં મારું સ્વમૂલ્યાંકન (1-5) અને કારણ? (રમતમાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : '4 પેનની કિંમત ₹320 – 4 પેનની?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","₹320"],["સ્વમૂલ્યાંકન : '40 કિમી/કલાકે 4 કલાક – 80 કિમી/કલાકે કેટલો સમય?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","2 કલાક"],["સ્વમૂલ્યાંકન : 'નકશામાં 1 સેમી = 20 કિમી – 9 સેમી?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","180 કિમી"],["ચિંતન : 'પ્રમાણ' માં હું આગળ શું સુધારીશ? (રસોડામાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : '40 કિમી/કલાકે 3 કલાક – 30 કિમી/કલાકે કેટલો સમય?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","4 કલાક"],["ચિંતન : 'પ્રમાણ' માં મને અઘરું શું લાગ્યું અને કેમ? (ઘરે)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : '5 મજૂર કામ 20 દિવસમાં કરે – 2 મજૂર કેટલા દિવસમાં?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","50"],["ચિંતન : 'પ્રમાણ' માં મને સૌથી સહેલું શું લાગ્યું? (બજારમાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : 'નકશામાં 1 સેમી = 80 કિમી – 4 સેમી?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","320 કિમી"],["ચિંતન : 'પ્રમાણ' માં મને અઘરું શું લાગ્યું અને કેમ? (શાળામાં)","સ્વ-ઉત્તર"],["સ્વમૂલ્યાંકન : '7 પેનની કિંમત ₹350 – 13 પેનની?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","₹650"],["સ્વમૂલ્યાંકન : 'મજૂર વધે તો કામના દિવસ?' જાતે ઉકેલો, પછી મિત્ર સાથે સરખાવો.","ઘટે"],["ચિંતન : 'પ્રમાણ' માં હું આગળ શું સુધારીશ? (ઘરે)","સ્વ-ઉત્તર"]]}],"tp":[[0,3],[0,10],[1,4],[1,7],[2,12],[2,21],[3,1],[3,12],[4,11],[4,14],[5,7],[5,25],[6,7],[6,22],[7,1],[7,9],[8,3],[8,9],[9,0],[9,21],[10,6],[10,21],[11,6],[11,13],[12,9],[12,25],[13,4],[13,23],[14,8],[14,27]],"pr":[[1,4],[5,7],[8,10],[11,13],[14,16],[17,19],[20,22],[23,25],[26,28],[29,32],[33,35],[36,38],[39,41],[42,44],[45,47]],"p":["🔢➕➖📐⭐","ગણિત એટલે મજા"]},{"no":"12","t":"અવયવીકરણ","q":[]},{"no":"13","t":"આલેખનો પરિચય","q":[]}]},"crit":{"બહુવિકલ્પી/બહુ-પસંદગી MCQ":"વિચારના વિવિધ સ્તરોનું સંતુલન.","વિધાન-કારણ પ્રશ્ન":"વિધાન અને કારણ વચ્ચેનો તર્ક સમજવો.","ખોટું નિવેદન સુધારો":"ભૂલ ઓળખ અને ખ્યાલની સ્પષ્ટતા.","ટૂંકા જવાબ/વ્યાખ્યા સાથે ઉદાહરણ":"ચોક્કસ વ્યાખ્યા અને યોગ્ય ઉદાહરણ.","વિસ્તૃત/વિશ્લેષણાત્મક જવાબ":"તથ્ય આધારિત, ક્રમબદ્ધ અને સંતુલિત રજૂઆત.","તુલનાત્મક મૂલ્યાંકન":"યોગ્ય માપદંડ અને ઉદાહરણ.","ગણિતીય તર્ક/સાબિતી/બહુ-પગથિયાં":"દરેક પગલું, તર્ક અને અંતિમ ચકાસણી.","કેસ સ્ટડી/પરિસ્થિતિ વિશ્લેષણ":"સમસ્યા સમજ, ઉપયોગી ઉકેલ અને પુરાવા.","સ્ત્રોત આધારિત પ્રશ્ન":"સ્ત્રોતની માહિતી અને પોતાનો અનુમાન અલગ રાખવો.","ગ્રાફ/ડેટા વિશ્લેષણ":"ગણતરીની ચોકસાઈ અને પુરાવા આધારિત નિષ્કર્ષ.","નકશો/આકૃતિ/મોડેલ":"વિગતો, લેબલ અને સ્પષ્ટતા.","પરિકલ્પના-પ્રયોગ-તારણ":"ચકાસણીયોગ્યતા, ફેરફારોનું નિયંત્રણ અને સુરક્ષા.","સંશોધન/પ્રોજેક્ટ/સર્વે":"માહિતીનો સ્રોત, ગોપનીયતા, વિશ્લેષણ અને રજૂઆત.","સર્જનાત્મક લેખન/વિવાદ/મંતવ્ય":"દલીલનું બળ, પુરાવા, રચના અને ભાષા.","સ્વમૂલ્યાંકન/સહપાઠી મૂલ્યાંકન":"રચનાત્મક પ્રતિસાદ અને આત્મચિંતન."}};</script>
+<script>
+/* ===== ધોરણ અને વિષયની માહિતી ===== */
+const STDS=[
+ {k:'bv',n:'બાલવાટિકા',s:'બા',c:'#db2777'},{k:'1',n:'ધોરણ 1',s:'1',c:'#ea580c'},{k:'2',n:'ધોરણ 2',s:'2',c:'#ca8a04'},
+ {k:'3',n:'ધોરણ 3',s:'3',c:'#16a34a'},{k:'4',n:'ધોરણ 4',s:'4',c:'#0d9488'},{k:'5',n:'ધોરણ 5',s:'5',c:'#0284c7'},
+ {k:'6',n:'ધોરણ 6',s:'6',c:'#4f46e5'},{k:'7',n:'ધોરણ 7',s:'7',c:'#7c3aed'},{k:'8',n:'ધોરણ 8',s:'8',c:'#be123c'}];
+const SUBJ={guj:['ગુજરાતી','#2563eb','📚'],mat:['ગણિત','#ea580c','🔢'],env:['પર્યાવરણ','#16a34a','🌳'],sci:['વિજ્ઞાન','#0d9488','🔬'],ss:['સામાજિક વિજ્ઞાન','#7c3aed','🌏'],eng:['અંગ્રેજી','#0284c7','🔤'],hin:['હિન્દી','#db2777','📖'],san:['સંસ્કૃત','#b45309','🕉️']};
+const READY=window.READY||{}; /* કયા ધોરણની માહિતી તૈયાર છે */
+const IDX=window.IDX||{};     /* ડાબા મેનુ માટે પાઠની યાદી */
+const SITE='https://sanju13787-boop.github.io/prernapushp/quiz/';
+const DATA={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=['ક','ખ','ગ','ઘ'];
+const pad=n=>String(n).padStart(2,'0');
+const WAI='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>';
+const SIGN='\n— Created By સંજય કતબા';
+
+/* ===== શાળાનું નામ (ઉપકરણમાં સાચવાય) ===== */
+let SCHOOL='';try{SCHOOL=localStorage.getItem('qz_school')||''}catch(e){}
+
+/* ===== WhatsApp પર લખાણ/લિંક મોકલવી ===== */
+function share(text){
+ const whatsappUrl="https://wa.me/?text="+encodeURIComponent(text);
+ const w=window.open(whatsappUrl,"_blank","noopener,noreferrer");
+ if(!w) location.href=whatsappUrl; /* popup બંધ હોય તો એ જ ટૅબમાં ખોલો */
+}
+/* ===== WhatsApp પર સીધી PDF ફાઇલ મોકલવી =====
+ મોબાઇલમાં ફોનનું "Share" ખૂલે છે, તેમાં WhatsApp પસંદ કરતાં PDF ફાઇલ જ જાય છે.
+ પ્રકારની PDF : પાઠની "બધા પ્રશ્નો" PDF માંથી તે પ્રકારનાં પાન બ્રાઉઝરમાં જ કાઢીને (pdf-lib) બનાવાય છે.
+ જે ઉપકરણ ફાઇલ શેર ન કરી શકે (કમ્પ્યુટર), ત્યાં WhatsApp માં PDF ની લિંક જાય છે. */
+const absUrl=u=>/^https?:/.test(u)?u:(location.protocol==='file:'?SITE+u:new URL(u,location.href).href);
+const BUF={};
+async function pdfBuf(url){if(!BUF[url]){const r=await fetch(absUrl(url));if(!r.ok)throw new Error('fetch');BUF[url]=await r.arrayBuffer()}return BUF[url]}
+function loadLib(){return window.PDFLib?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'||window.SOLO?SITE:'')+'js/pdf-lib.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function pdfBlob(url,range){
+ const buf=await pdfBuf(url);
+ if(!range) return new Blob([buf],{type:'application/pdf'});
+ await loadLib();
+ const src=await PDFLib.PDFDocument.load(buf),out=await PDFLib.PDFDocument.create(),idx=[];
+ for(let p=range[0];p<=range[1];p++)idx.push(p-1);
+ (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+ return new Blob([await out.save()],{type:'application/pdf'});
+}
+let READYFILE=null; /* શેર માટે તૈયાર ફાઇલ (ફોન બીજી વાર દબાવવાનું કહે ત્યારે) */
+async function sharePdf(btn,url,name,caption,range){
+ const old=btn.dataset.old||btn.innerHTML;btn.dataset.old=old;
+ if(READYFILE&&READYFILE.btn===btn){const f=READYFILE.file;READYFILE=null;btn.innerHTML=old;
+  try{await navigator.share({files:[f],title:name,text:caption})}catch(e){}return}
+ btn.innerHTML='⏳ PDF તૈયાર થાય છે…';btn.disabled=true;
+ const linkText=caption+'\n\n📄 PDF : '+absUrl(url)+(range?`\n(પાન ${range[0]} થી ${range[1]})`:'')+SIGN;
+ try{
+  if(navigator.canShare&&navigator.share){
+   const f=new File([await pdfBlob(url,range)],name,{type:'application/pdf'});
+   if(navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:name,text:caption});btn.innerHTML=old}
+    catch(e){ if(e.name==='NotAllowedError'){READYFILE={btn,file:f};btn.innerHTML='📤 PDF તૈયાર – ફરી દબાવો'} else btn.innerHTML=old }
+    return;
+   }
+  }
+  btn.innerHTML=old;share(linkText);
+ }catch(e){btn.innerHTML=old;share(linkText)}
+ finally{btn.disabled=false}
+}
+async function viewPdf(url,range){
+ if(!range){window.open(absUrl(url),'_blank');return}
+ const w=window.open('','_blank');if(w)w.document.write('<p style="font:20px sans-serif;padding:20px">⏳ PDF તૈયાર થાય છે…</p>');
+ try{const u=URL.createObjectURL(await pdfBlob(url,range));if(w)w.location.href=u;else location.href=u}catch(e){if(w)w.location.href=absUrl(url)}
+}
+
+/* ===== ધોરણની માહિતી લોડ કરવી (data/<std>.js) ===== */
+function loadStd(k){
+ return new Promise((res,rej)=>{
+  if(DATA[k]) return res(DATA[k]);
+  if(window['QZ_'+k]){DATA[k]=window['QZ_'+k];return res(DATA[k])} /* એક-પાઠ ફાઇલમાં માહિતી અંદર જ છે */
+  const s=document.createElement('script');s.src='data/'+k+'.js?v='+(window.VER||1);
+  s.onload=()=>{DATA[k]=window['QZ_'+k];res(DATA[k])};
+  s.onerror=()=>rej();document.head.appendChild(s);
+ });
+}
+
+/* ===== નિશ્ચિત ક્રમે મિશ્રણ ===== */
+function seeded(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function shuffled(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== ડાબી બાજુનું મેનુ : ધોરણ → વિષય → પાઠ ===== */
+function sideMenu(cur){
+ let h=`<a class="sh ${!cur.k?'on':''}" href="#/">🏠 હોમ</a>`;
+ STDS.forEach(s=>{
+  const ix=IDX[s.k];
+  if(!ix){h+=`<div class="ss off"><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}<small>ટૂંક સમયમાં</small></div>`;return}
+  h+=`<details class="ss" ${cur.k===s.k?'open':''}><summary><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}</summary>`;
+  Object.entries(ix).forEach(([sk,ls])=>{
+   h+=`<div class="sb" style="color:${SUBJ[sk][1]}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</div>`;
+   ls.forEach(([no,t,ok],i)=>{
+    const on=cur.k===s.k&&cur.sk===sk&&cur.i===i;
+    h+=ok?`<a class="sl ${on?'on':''}" href="#/l/${s.k}/${sk}/${i}">${no?no+'. ':''}${esc(t)}</a>`:`<span class="sl off">${no?no+'. ':''}${esc(t)}</span>`;
+   });
+  });
+  h+='</details>';
+ });
+ $('#side').innerHTML=h;
+ const on=$('#side .sl.on');if(on&&innerWidth>900)on.scrollIntoView({block:'nearest'});
+}
+function closeSide(){document.body.classList.remove('sideopen')}
+$('#mbtn').onclick=()=>document.body.classList.toggle('sideopen');
+$('#shade').onclick=closeSide;
+$('#bshare').onclick=()=>{const u=SITE,t='પ્રેરણાપુષ્પ – ગૃહકાર્ય, MCQ ક્વિઝ અને એકમ કસોટી\n'+u;if(navigator.share)navigator.share({title:'પ્રેરણાપુષ્પ',text:t,url:u}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
+
+/* ===== રૂટ ===== */
+window.addEventListener('hashchange',route);
+function route(){
+ if(window.SOLO&&!/^#\/[lq]\//.test(location.hash)){location.hash=window.SOLO;return}
+ const p=location.hash.replace(/^#\/?/,'').split('/');
+ window.scrollTo(0,0);closeSide();
+ document.body.classList.toggle('kid',p[0]==='q');
+ if(p[0]==='s'&&p[1]){sideMenu({k:p[1]});return stdPage(p[1])}
+ if(p[0]==='l'&&p[3]){sideMenu({k:p[1],sk:p[2],i:+p[3]});return lessonPage(p[1],p[2],+p[3],p[4]||'')}
+ if(p[0]==='q'&&p[3]) return kidQuiz(p[1],p[2],+p[3]);
+ sideMenu({});home(/gradeSection/.test(location.hash)?'std':/studySection/.test(location.hash)?'study':'');
+}
+
+let HS={k:null,sk:null};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2400)}
+function navOn(n){document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('active',a.dataset.n===n))}
+function home(goto){
+ const ready=STDS.filter(s=>IDX[s.k]);
+ if(!HS.k||!IDX[HS.k]) HS.k=(ready[0]||STDS[0]).k;
+ const tot=Object.values(READY).reduce((a,b)=>a+b,0);
+ let h=`<section class="hero"><div class="eyebrow">✨ શૈક્ષણિક વર્ષ 2026-27 · દ્વિતીય સત્ર</div>
+ <h2>ચાલો રમતાં રમતાં શીખીએ!</h2>
+ <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), 30 MCQ ઓનલાઇન ક્વિઝ અને 30 ગુણની એકમ કસોટી.</p>
+ <a class="hero-btn" href="#/#gradeSection">મારું ધોરણ પસંદ કરો →</a></section>
+ <div class="search"><span>⌕</span><input id="searchBox" placeholder="પાઠ, વિષય કે ધોરણ શોધો..."><button id="sbtn">શોધો</button></div>
+ <section class="stats">
+  <div class="stat"><div class="i">🎒</div><div><strong>${ready.length}</strong><small>ધોરણો તૈયાર</small></div></div>
+  <div class="stat"><div class="i">📖</div><div><strong>${tot}</strong><small>અભ્યાસ પાઠ</small></div></div>
+  <div class="stat"><div class="i">🎯</div><div><strong>30</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
+  <div class="stat"><div class="i">📝</div><div><strong>30</strong><small>ગુણની કસોટી</small></div></div>
+ </section>
+ <section class="section" id="gradeSection"><div class="section-head"><h2>📚 ધોરણ પસંદ કરો</h2><small>ધોરણ પર ટચ કરો</small></div><div class="grades">`;
+ STDS.forEach(s=>{const r=READY[s.k];
+  h+=`<button class="grade ${HS.k===s.k?'active':''} ${r?'':'off'}" data-k="${s.k}" style="--c:${s.c}"><span class="gnum">${s.s}</span><span class="gname"><b>${s.n}</b><small>${r?r+' પાઠ':'ટૂંક સમયમાં'}</small></span><span class="arrow">›</span></button>`});
+ h+=`</div></section><section class="section" id="studySection"><div class="section-head"><h2 id="studyTitle"></h2><small>પસંદગી કરો</small></div>
+ <div class="panel"><div class="subjects" id="subjects"></div><div class="lesson-list" id="lessonList"></div></div></section>
+ <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 30 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
+ $('#view').innerHTML=h;navOn(goto==='study'?'study':goto==='std'?'std':'home');
+ document.querySelectorAll('.grade').forEach(b=>b.onclick=()=>{if(!IDX[b.dataset.k]){toast('આ ધોરણની સામગ્રી ટૂંક સમયમાં ઉમેરાશે.');return}
+  HS.k=b.dataset.k;HS.sk=null;document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===b));renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'})});
+ const doS=()=>searchItems($('#searchBox').value);$('#sbtn').onclick=doS;$('#searchBox').onkeydown=e=>{if(e.key==='Enter')doS()};
+ renderStudy();
+ if(goto) setTimeout(()=>$(goto==='std'?'#gradeSection':'#studySection').scrollIntoView({behavior:'smooth'}),60);
+}
+function renderStudy(q){
+ const st=STDS.find(s=>s.k===HS.k),ix=IDX[HS.k]||{},sks=Object.keys(ix);
+ if(!HS.sk||!ix[HS.sk]) HS.sk=sks[0];
+ $('#studyTitle').textContent='📘 '+st.n+' – વિષય';
+ $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</button>`).join('');
+ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{HS.sk=b.dataset.sk;renderStudy()});
+ lessonCards(HS.k,HS.sk,ix[HS.sk]||[]);
+}
+function lessonCards(k,sk,ls,label){
+ const st=STDS.find(s=>s.k===k);
+ let h='';
+ ls.forEach((x,j)=>{const [no,t,ok]=x,i=x[3]!==undefined?x[3]:j,kk=x[4]||k,s2=x[5]||sk,st2=STDS.find(s=>s.k===kk);
+  if(!ok){h+=`<article class="lesson wait"><div class="lesson-head"><span class="lnum">${esc(no||i+1)}</span><span class="ltitle"><b>${esc(t)}</b><small>ટૂંક સમયમાં ઉમેરાશે</small></span></div></article>`;return}
+  const base=`#/l/${kk}/${s2}/${i}`;
+  h+=`<article class="lesson"><a class="lesson-head" href="${base}"><span class="lnum">${esc(String(no||i+1).padStart(2,'0'))}</span><span class="ltitle"><b>${esc(t)}</b><small>${st2.n} · ${SUBJ[s2][0]}</small></span><span class="lem">${SUBJ[s2][2]}</span></a>
+  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 30 MCQ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
+ $('#lessonList').innerHTML=h||'<div class="note">આ વિષયના પાઠ ટૂંક સમયમાં ઉમેરાશે.</div>';
+}
+function searchItems(q){q=(q||'').trim();if(!q)return;
+ const si=STDS.findIndex(s=>s.n.includes(q)||s.s===q);
+ if(si>=0&&IDX[STDS[si].k]){HS.k=STDS[si].k;HS.sk=null;home('study');return}
+ for(const [sk,v] of Object.entries(SUBJ)) if(v[0].includes(q)&&IDX[HS.k]&&IDX[HS.k][sk]){HS.sk=sk;renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'});return}
+ const res=[];STDS.forEach(s=>Object.entries(IDX[s.k]||{}).forEach(([sk,ls])=>ls.forEach((x,i)=>{if(x[1].includes(q))res.push([x[0],x[1],x[2],i,s.k,sk])})));
+ if(!res.length){toast('શોધ માટે પરિણામ મળ્યું નથી.');return}
+ $('#studyTitle').textContent='🔎 "'+q+'" – '+res.length+' પાઠ';$('#subjects').innerHTML='';lessonCards(HS.k,HS.sk,res.slice(0,40));$('#studySection').scrollIntoView({behavior:'smooth'});
+}
+async function stdPage(k){HS.k=k;HS.sk=null;home('study')}
+
+/* ===== પાઠનું પોસ્ટર : વિષયનો ખ્યાલ આપે તેવાં ચિત્રો ===== */
+function posterHtml(info){
+ const p=info.l.p||['⭐🌈⭐',''],em=[...new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(p[0])].map(x=>x.segment);
+ return `<div class="poster" style="--pc:${SUBJ[info.sk][1]}">
+  <div class="pe">${em.map((e,j)=>`<span style="animation-delay:${j*.25}s">${e}</span>`).join('')}</div>
+  <div class="pt"><small>${info.std} · ${SUBJ[info.sk][2]} ${info.sub}</small><b>${esc(info.unit)}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</div></div>`;
+}
+
+/* ===== પાઠ પાનું ===== */
+let ST={};
+function lessonInfo(D,k,sk,i){const st=STDS.find(s=>s.k===k),l=D.les[sk][i];
+ return l&&{k,sk,i,std:st.n,sub:SUBJ[sk][0],unit:(l.no?l.no+'. ':'')+l.t,l,crit:D.crit||{},pb:(location.protocol==='file:'||window.SOLO?SITE:'')+`pdf/${k}-${sk}-${i+1}`}}
+async function lessonPage(k,sk,i,tab){
+ let D;try{D=await loadStd(k)}catch(e){return home()}
+ const info=lessonInfo(D,k,sk,i);
+ if(!info||!info.l.q||!info.l.q.length) return stdPage(k);
+ const l=info.l,key=k+'/'+sk+'/'+i;
+ if(!tab) tab=l.b?'bank':'hw';
+ if(ST.key!==key) ST={key,hw:{},ts:{},done:false,chk:{}};
+ let h=`<p class="crumb"><a href="#/">હોમ</a> › <a href="#/s/${k}">${info.std}</a> › ${info.sub}</p>
+ ${posterHtml(info)}
+ <div class="head">
+ <div class="meta"><span>ધોરણ : <b>${info.std}</b></span><span>વિષય : <b>${info.sub}</b></span><span>સત્ર : <b>દ્વિતીય, 2026-27</b></span></div>
+ <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (સંદેશમાં આવશે)" value="${esc(SCHOOL)}"></div>
+ <div class="tabs">
+  ${l.b?`<button data-t="bank">📚 પ્રકારવાર પ્રશ્નો</button>`:''}
+  <button data-t="hw">🎯 30 MCQ ઓનલાઇન ક્વિઝ</button>
+  <button data-t="ts">📝 30 ગુણની એકમ કસોટી</button>
+  <button data-t="key">🔑 શિક્ષક : જવાબ કુંજી</button>
+ </div>
+ ${l.lo&&l.lo.length?`<details class="lo noprint"><summary>🎯 અધ્યયન નિષ્પત્તિ (${l.lo.length})</summary>${l.lo.map(([c,t])=>`<div><b>${esc(c)}</b> ${esc(t)}</div>`).join('')}</details>`:''}
+ </div><div id="body"></div>`;
+ $('#view').innerHTML=h;
+ $('#sch').addEventListener('change',e=>{SCHOOL=e.target.value.trim();try{localStorage.setItem('qz_school',SCHOOL)}catch(_){}});
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.onclick=()=>{location.hash=`#/l/${k}/${sk}/${i}/${b.dataset.t}`}});
+ if(tab==='ts') (l.b?bankTestView(info):testView(info)); else if(tab==='key') keyView(info); else if(tab==='bank'&&l.b) bankView(info); else hwView(info);
+}
+function headText(info,title){
+ return (SCHOOL?`🏫 ${SCHOOL}\n`:'')+`${title}\nધોરણ : ${info.std} | વિષય : ${info.sub}\nએકમ : ${info.unit}`;
+}
+const fname=(info,part)=>`${info.std}_${info.sub}_${info.l.t}_${part}.pdf`.replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_');
+const quizLink=info=>(location.protocol==='file:'||window.SOLO?SITE:location.href.split('#')[0])+`#/q/${info.k}/${info.sk}/${info.i}`;
+
+/* ===== MCQ પ્રશ્ન કાર્ડ ===== */
+function optsHtml(q,qi){
+ const big=q.o.every(o=>[...o].length<=12&&/\p{Extended_Pictographic}/u.test(o));
+ return `<div class="opts ${big?'big':''}">`+q.o.map((o,j)=>`<button class="opt" data-q="${qi}" data-o="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')+'</div>';
+}
+function qHtml(q){const [a,b]=q.t.split('||');return esc(a)+(b?`<span class="em">${esc(b)}</span>`:'')}
+
+/* ===== 30 MCQ ઓનલાઇન ક્વિઝ =====
+ શિક્ષક "ક્વિઝની લિંક" WhatsApp પર મોકલે; બાળક લિંક ખોલી નામ લખી ક્વિઝ રમે અને પરિણામ શિક્ષકને મોકલે. */
+function quizCards(info,box,score,onDone){
+ const l=info.l,n=l.q.length;let h='';
+ l.q.forEach((q,qi)=>{h+=`<div class="card" id="c${qi}"><div class="ctop"><span class="id">${qi+1} / ${n}</span><span class="tag">${esc(q.y||'MCQ')}</span><span class="mk">1 ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,qi)}<div class="fbx"></div></div>`});
+ box.innerHTML=h;
+ const upd=()=>{const a=Object.keys(ST.hw).length,c=Object.entries(ST.hw).filter(([qi,o])=>l.q[qi].a===o).length;
+  score.innerHTML=`જવાબ આપ્યા : <b>${a}/${n}</b> · સાચા ⭐ <b>${c}</b> · ખોટા <b>${a-c}</b>`;if(a===n)onDone(c,n)};
+ const paint=qi=>{const card=$('#c'+qi),o=ST.hw[qi],q=l.q[qi];if(o===undefined)return;
+  card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+  card.querySelector('.fbx').innerHTML=o===q.a?`<div class="fb ok">સાચો જવાબ! ${esc(q.e||'')}</div>`:`<div class="fb bad">સાચો જવાબ : (${L[q.a]}) ${esc(q.o[q.a])}. ${esc(q.e||'')}</div>`;};
+ Object.keys(ST.hw).forEach(paint);upd();
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(ST.hw[qi]!==undefined)return;ST.hw[qi]=+b.dataset.o;paint(qi);upd();
+  const nx=$('#c'+(qi+1));if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),700)});
+}
+function resultHtml(c,n){return `<div class="result"><div class="big">${c} / ${n}</div><div style="font-size:30px">${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}</div><div>${c>=27?'🏆 ઉત્તમ! શાબાશ!':c>=21?'👏 ખૂબ સરસ!':c>=15?'🙂 સારું! થોડું ફરી શીખીએ.':'📖 ફરી પ્રયત્ન કરીએ!'}</div></div>`}
+function hwView(info){
+ const link=quizLink(info);
+ let h=`<div class="linkbox noprint"><b>🔗 બાળકો માટે ઓનલાઇન ક્વિઝની લિંક</b>
+ <div class="lk">${esc(link)}</div>
+ <div class="bar"><button class="btn wa" id="shL">${WAI} ક્વિઝની લિંક WhatsApp પર મોકલો</button><button class="btn" id="cpL">📋 લિંક કૉપી કરો</button><a class="btn pr" style="text-decoration:none" href="${esc(link)}" target="_blank">▶️ ક્વિઝ ખોલો</a></div>
+ <small>બાળક લિંક ખોલી પોતાનું નામ લખે, 30 પ્રશ્નો રમે અને છેલ્લે પરિણામ WhatsApp પર શિક્ષકને મોકલે.</small></div>
+ <div class="score noprint" id="sc"></div><div class="bar noprint"><button class="btn" id="reset">↺ ફરીથી શરૂ કરો</button></div><div id="qz"></div><div id="res"></div>`;
+ $('#body').innerHTML=h;
+ $('#shL').onclick=()=>share((SCHOOL?`🏫 ${SCHOOL}\n`:'')+`🎯 આજની ઓનલાઇન ક્વિઝ (30 પ્રશ્નો)\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\n\n👇 લિંક ખોલો, નામ લખો અને ક્વિઝ રમો :\n${link}`+SIGN);
+ $('#cpL').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('#cpL').textContent='✔ કૉપી થઈ'};
+ $('#reset').onclick=()=>{ST.hw={};hwView(info)};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{$('#res').innerHTML=resultHtml(c,n)});
+}
+/* બાળકનું ક્વિઝ પાનું (લિંક દ્વારા) : ફક્ત ક્વિઝ, શિક્ષક ટૅબ વગર */
+async function kidQuiz(k,sk,i){
+ let D;try{D=await loadStd(k)}catch(e){$('#view').innerHTML='<p class="warn">ક્વિઝ લોડ ન થઈ. ઇન્ટરનેટ તપાસી ફરી ખોલો.</p>';return}
+ const info=lessonInfo(D,k,sk,i);if(!info)return home();
+ const key='q'+k+sk+i;if(ST.key!==key)ST={key,hw:{}};
+ let nm='';try{nm=localStorage.getItem('qz_name')||''}catch(e){}
+ $('#view').innerHTML=`${posterHtml(info)}
+ <div class="head"><div class="school"><span>🧒 તારું નામ :</span><input id="knm" placeholder="અહીં તારું નામ લખ" value="${esc(nm)}"></div>
+ ${k==='bv'||k==='1'||k==='2'?'<div class="note">👩‍🏫 વાલી પ્રશ્ન વાંચી સંભળાવે, બાળક સાચો જવાબ દબાવે.</div>':''}</div>
+ <div class="score" id="sc"></div><div id="qz"></div><div id="res"></div>`;
+ $('#knm').onchange=e=>{try{localStorage.setItem('qz_name',e.target.value.trim())}catch(_){}};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{
+  $('#res').innerHTML=resultHtml(c,n)+`<div class="bar" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ શિક્ષકને WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>{const wrong=info.l.q.map((q,qi)=>ST.hw[qi]===q.a?null:qi+1).filter(Boolean);
+   share(`🎯 ઓનલાઇન ક્વિઝ – પરિણામ\nનામ : ${$('#knm').value.trim()||'—'}\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\nગુણ : ${c} / ${n} ${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}\n${wrong.length?'ખોટા પ્રશ્ન નંબર : '+wrong.join(', '):'બધા જવાબ સાચા! 🏆'}`+SIGN)};
+  setTimeout(()=>$('#res').scrollIntoView({behavior:'smooth'}),800)});
+}
+
+/* ===== 30 ગુણની MCQ કસોટી (પ્રશ્નબેંક ન હોય તેવા પાઠ માટે) =====
+ બાલવાટિકા, ધોરણ 1-2 : 30 × 1 ; ધોરણ 3-8 : 10 × 1 + 10 × 2 = 30 */
+function testPlan(info){
+ const l=info.l,seed=info.k+info.sk+info.i,n=l.q.length,idx=l.q.map((_,i)=>i);
+ if(['bv','1','2'].includes(info.k)) return {order:shuffled(idx,seed),marks:idx.map(()=>1)};
+ const h=Math.ceil(n/2);
+ const A=shuffled(idx.slice(0,h),seed+'A').slice(0,10).sort((x,y)=>x-y);
+ const B=shuffled(idx.slice(h),seed+'B').slice(0,10).sort((x,y)=>x-y);
+ return {order:A.concat(B),marks:A.map(()=>1).concat(B.map(()=>2))};
+}
+function testView(info){
+ const l=info.l,{order,marks}=testPlan(info),total=marks.reduce((a,b)=>a+b,0);
+ let h=`<div class="bar"><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF તરીકે સાચવો</button><button class="btn" id="rst">↺ નવી કસોટી</button></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : કસોટીના ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid">${SCHOOL?`<label>શાળા : <b>${esc(SCHOOL)}</b></label>`:''}<label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label>
+ <label>સમય : <b>${['bv','1','2'].includes(info.k)?'30 મિનિટ':'45 મિનિટ'}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>તારીખ : <input id="sdt"></label></div></div><div id="res"></div>`;
+ order.forEach((qi,ti)=>{const q=l.q[qi];
+  h+=`<div class="card" id="t${ti}"><div class="ctop"><span class="id">${ti+1}</span><span class="tag">મૂળ ID : અ-${pad(qi+1)}</span><span class="mk">${marks[ti]} ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,ti)}<div class="fbx"></div></div>`;});
+ h+=`<div class="bar noprint" style="justify-content:center"><button class="btn pr" id="sub">✅ કસોટી પૂર્ણ કરો અને ગુણ જુઓ</button></div>`;
+ $('#body').innerHTML=h;
+ const paintSel=()=>order.forEach((qi,ti)=>$('#t'+ti).querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',ST.ts[ti]===j)));
+ const showRes=()=>{let c=0;order.forEach((qi,ti)=>{const q=l.q[qi],o=ST.ts[ti],card=$('#t'+ti);
+   card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.remove('sel');b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+   if(o===q.a)c+=marks[ti];});
+  $('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN);
+  $('#res').scrollIntoView({behavior:'smooth'});};
+ if(ST.done) showRes(); else paintSel();
+ $('#body').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ST.done)return;ST.ts[+b.dataset.q]=+b.dataset.o;paintSel()});
+ $('#sub').onclick=()=>{if(ST.done)return;const left=order.length-Object.keys(ST.ts).length;
+  if(left&&!$('#sub').dataset.ask){$('#sub').dataset.ask=1;$('#sub').textContent=`⚠ ${left} પ્રશ્ન બાકી છે – છતાં પૂર્ણ કરવા ફરી દબાવો`;return}
+  ST.done=true;showRes()};
+ $('#rst').onclick=()=>{ST.ts={};ST.done=false;testView(info)};
+}
+
+/* ===== પ્રકારવાર પ્રશ્નો =====
+ દરેક પ્રશ્નપ્રકારના 30 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
+ WhatsApp પર સીધી PDF : દરેક પ્રકારની PDF અને પાઠના બધા પ્રશ્નોની PDF (pdfgen.py બનાવે છે). */
+const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
+function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
+function bankView(info){
+ const l=info.l,pb=info.pb,tot=l.b.reduce((a,s)=>a+s.q.length,0);
+ let h=`<div class="allpdf noprint"><div><b>📚 આ પાઠના બધા પ્રશ્નો</b><small>${l.b.length} પ્રકાર · ${tot} પ્રશ્નો</small></div>
+  <div class="bar"><button class="btn wa" data-pdf="all">${WAI} બધા પ્રશ્નોની PDF WhatsApp પર</button>
+  <a class="btn pr" style="text-decoration:none" href="${pb}-all.pdf" target="_blank">📄 PDF જુઓ</a>
+  <a class="btn gold" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">🔑 જવાબ સાથેની PDF (શિક્ષક)</a></div></div>
+ <div class="bar noprint"><button class="btn" id="ans">👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)</button></div>
+ ${info.k==='bv'?'<div class="note">👩‍🏫 બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.</div>':''}`;
+ l.b.forEach((sec,si)=>{
+  h+=`<details class="sec"><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
+  <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
+  <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
+  ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
+  ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div></div>`}).join('')}
+  </div></details>`;});
+ $('#body').innerHTML=h;
+ $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
+ $('#body').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{const v=b.dataset.pdf;
+  if(v==='all') sharePdf(b,`${pb}-all.pdf`,fname(info,'બધા_પ્રશ્નો'),headText(info,'📚 ગૃહકાર્ય – બધા પ્રકારવાર પ્રશ્નો'));
+  else {const si=+v;sharePdf(b,`${pb}-all.pdf`,fname(info,`પ્રકાર${si+1}`),headText(info,`📚 ગૃહકાર્ય – ${l.b[si].y} (${l.b[si].q.length} પ્રશ્નો)`),(l.pr||[])[si])}});
+ $('#body').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewPdf(`${pb}-all.pdf`,(l.pr||[])[+b.dataset.view]));
+ pdfBuf(`${pb}-all.pdf`).catch(()=>{}); /* પહેલેથી લાવી રાખો, જેથી શેર ઝડપી થાય */
+}
+
+/* ===== 30 ગુણની એકમ કસોટી : પ્રકારવાર પ્રશ્નોમાંથી (build વખતે નક્કી થયેલા l.tp) ===== */
+function bankTestView(info){
+ const l=info.l,pick=l.tp,pb=info.pb,total=pick.length;
+ let h=`<div class="allpdf noprint"><div><b>📝 એકમ કસોટી (30 ગુણ)</b><small>${total} પ્રશ્ન × 1 ગુણ · દરેક પ્રકારમાંથી</small></div>
+ <div class="bar"><button class="btn wa" id="shT">${WAI} કસોટીની PDF WhatsApp પર</button>
+ <a class="btn pr" style="text-decoration:none" href="${pb}-test.pdf" target="_blank">📄 કસોટી PDF જુઓ</a>
+ <a class="btn gold" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">🔑 કસોટીની જવાબ કુંજી PDF</a></div></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid"><label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>મેળવેલ ગુણ : <b id="got">—</b></label></div>
+ <p style="font-size:15px;color:var(--muted);margin:10px 0 0">${info.k==='bv'?'👩‍🏫 શિક્ષક દરેક પ્રવૃત્તિ બાળક પાસે કરાવે/પૂછે અને ✓ (1 ગુણ) કે ✗ (0 ગુણ) દબાવે. કુલ ગુણ આપોઆપ ગણાશે.':'શિક્ષક ✓/✗ દબાવી ગુણ આપી શકે.'}</p></div><div class="card">`;
+ let last=-1;
+ pick.forEach(([si,qi],ti)=>{const q=l.b[si].q[qi],[a,b]=q[0].split('||');
+  if(si!==last){h+=`<div class="tsec">${esc(l.b[si].y)}</div>`;last=si}
+  h+=`<div class="bq"><span class="id">${ti+1}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div style="font-size:13px;color:var(--muted)">મૂળ ID : ${bid(si,qi)} · 1 ગુણ</div></div>
+  <span class="chk noprint"><button data-c="${ti}:1" class="${ST.chk[ti]===1?'y':''}">✓</button><button data-c="${ti}:0" class="${ST.chk[ti]===0?'x':''}">✗</button></span></div>`;});
+ h+='</div><div id="res"></div>';
+ $('#body').innerHTML=h;
+ const upd=()=>{const v=Object.values(ST.chk),c=v.reduce((a,b)=>a+b,0);$('#got').textContent=v.length?`${c} / ${total} (${v.length} તપાસ્યા)`:'—';
+  if(v.length===total){$('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ વાલીને WhatsApp પર મોકલો</button></div>`;
+   $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN)}};
+ upd();
+ $('#body').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [ti,v]=b.dataset.c.split(':').map(Number);ST.chk[ti]=v;
+  b.parentNode.children[0].className=v===1?'y':'';b.parentNode.children[1].className=v===0?'x':'';upd()});
+ $('#shT').onclick=()=>sharePdf($('#shT'),`${pb}-test.pdf`,fname(info,'એકમ_કસોટી'),headText(info,'📝 એકમ કસોટી (30 ગુણ)'));
+}
+
+/* ===== શિક્ષક વિભાગ : જવાબ કુંજી (ડિફોલ્ટ છુપાયેલી) ===== */
+function dlHtml(info){return window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ</b> <a class="btn pr" style="display:inline-block;text-decoration:none;margin-left:8px" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>ડાઉનલોડ કરો</a>
+ <p style="font-size:14px;color:var(--muted);margin:8px 0 0">ફાઇલ સેવ થયા પછી તેના પર ટૅપ/ડબલ-ક્લિક કરો; બ્રાઉઝરમાં ખૂલશે. WhatsApp અને PDF માટે ઇન્ટરનેટ જોઈએ.</p></div>`}
+function keyView(info){
+ const l=info.l,pb=info.pb;
+ let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે.</div>
+ <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+ ${l.b?`<a class="btn" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">📄 પ્રકારવાર પ્રશ્નો + જવાબ PDF</a><a class="btn" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">📄 કસોટી જવાબ કુંજી PDF</a>`:''}</div><div id="kk" class="hide">`;
+ if(l.b){
+  h+=`<div class="card"><b>એકમ કસોટીની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>પ્રશ્ન</th><th>અપેક્ષિત જવાબ / ચકાસણી</th><th>ગુણ</th></tr>
+  ${l.tp.map(([si,qi],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>1</td></tr>`).join('')}
+  <tr><th colspan="4">કુલ</th><th>${l.tp.length}</th></tr></table></div>
+  <div class="card"><b>પ્રકારવાર પ્રશ્નો : મૂલ્યાંકન માપદંડ</b><table class="key"><tr><th>પ્રકાર</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.b.map(sec=>`<tr><td>${esc(sec.y)}</td><td>${esc(info.crit[sec.y]||'')}</td></tr>`).join('')}</table></div>`;
+ } else {
+  const {order,marks}=testPlan(info);
+  h+=`<div class="card"><b>એકમ કસોટી : કસોટી ક્રમ પ્રમાણે</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>જવાબ</th><th>ગુણ</th></tr>
+  ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>${marks[ti]}</td></tr>`).join('')}
+  <tr><th colspan="3">કુલ ગુણ</th><th>${marks.reduce((a,b)=>a+b,0)}</th></tr></table></div>`;
+ }
+ h+=`<div class="card"><b>30 MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>${qi+1}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div></div>`+dlHtml(info);
+ $('#body').innerHTML=h;
+ $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
+}
+route();
+</script>
+</body>
+</html>
