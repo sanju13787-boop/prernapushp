@@ -3,169 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#7c3aed">
 <title>ગૃહકાર્ય અને એકમ કસોટી – દ્વિતીય સત્ર 2026-27</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-/* ===== રંગ અને મૂળ ગોઠવણ ===== */
+/* ===== બાળમૈત્રી થીમ : તેજસ્વી રંગો, ગોળ ખૂણા, Baloo Bhai 2 ફૉન્ટ ===== */
+@font-face{font-family:BB;font-weight:400;src:url(fonts/bb-gu-400.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:600;src:url(fonts/bb-gu-600.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:800;src:url(fonts/bb-gu-800.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:400;src:url(fonts/bb-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:600;src:url(fonts/bb-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:800;src:url(fonts/bb-la-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
 :root{
- --bg:#f3f6fc;--panel:#fff;--ink:#0f172a;--muted:#5b6478;--line:#dbe3f1;
- --brand:#1d4ed8;--deep:#1e3a8a;--soft:#eff6ff;--gold:#d97706;--goldbg:#fff7e6;
- --ok:#15803d;--okbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdecec;--wa:#25d366;--wad:#128c4a;
- --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(29,78,216,.10);
+ --bg:#fff8e7;--panel:#fff;--ink:#2b2350;--muted:#6b6490;--line:#f0e3c4;
+ --brand:#7c3aed;--deep:#4c1d95;--soft:#f3e8ff;--gold:#f59e0b;--goldbg:#fff4d6;
+ --ok:#16a34a;--okbg:#dcfce7;--bad:#e11d48;--badbg:#ffe4e6;--wa:#22c55e;--wad:#15803d;
+ --sky:#38bdf8;--pink:#f472b6;--orange:#fb923c;--green:#4ade80;--yellow:#facc15;
+ --shadow:0 4px 0 rgba(76,29,149,.10),0 10px 24px rgba(124,58,237,.10);
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:'Hind Vadodara','Noto Sans Gujarati','Nirmala UI','Shruti',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{background:var(--bg);background-image:radial-gradient(#ffe2a8 1.6px,transparent 1.6px);background-size:22px 22px;color:var(--ink);
+ font-family:BB,'Noto Sans Gujarati','Nirmala UI','Shruti',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
 button{font:inherit;cursor:pointer}
 .hide{display:none!important}
 .wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
 
-/* ===== ઉપરની પટ્ટી ===== */
-header.top{background:linear-gradient(135deg,#0b2a6f,#1d4ed8);color:#fff;padding:14px 0 18px}
+/* ===== ઉપરની પટ્ટી : મેઘધનુષ્ય ===== */
+header.top{background:linear-gradient(120deg,#7c3aed,#ec4899 45%,#fb923c 75%,#facc15);color:#fff;padding:14px 0 26px;position:relative;
+ border-radius:0 0 34px 34px;box-shadow:0 6px 0 #f59e0b33}
+header.top::after{content:"☁️ ⭐ 🌈 ⭐ ☁️";position:absolute;right:18px;bottom:4px;font-size:18px;opacity:.9;letter-spacing:6px}
 header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header.top a.home{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;flex:1}
-header.top .logo{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:24px;font-weight:700;flex:0 0 46px}
-header.top h1{font-size:19px;margin:0;line-height:1.3}
-header.top small{display:block;opacity:.85;font-size:13.5px;font-weight:400}
-.crumb{font-size:14.5px;margin:14px 0 4px;color:var(--muted)}
-.crumb a{color:var(--brand);text-decoration:none}
+header.top a.home{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;flex:1}
+header.top .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;flex:0 0 54px;box-shadow:0 4px 0 #0002;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+header.top h1{font-size:22px;margin:0;line-height:1.25;font-weight:800;text-shadow:0 2px 0 #0002}
+header.top small{display:block;opacity:.95;font-size:14px;font-weight:600}
+.crumb{font-size:15px;margin:14px 0 4px;color:var(--muted)}
+.crumb a{color:var(--brand);text-decoration:none;font-weight:600}
 
-/* ===== હોમ: ધોરણનાં ગોળ ચિહ્નો ===== */
-.hero{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-top:16px}
-.hero h2{margin:0 0 4px;font-size:20px;color:var(--deep)}
-.hero p{margin:0;color:var(--muted);font-size:15px}
-.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;margin-top:18px}
-.std{background:var(--panel);border:0;border-radius:16px;box-shadow:var(--shadow);padding:14px 6px 12px;text-align:center;color:var(--ink);text-decoration:none;display:block}
-.std .c{width:66px;height:66px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}
-.std b{display:block;font-size:15.5px}
-.std span{font-size:12.5px;color:var(--muted)}
-.std.off{opacity:.5;pointer-events:none}
+/* ===== હોમ ===== */
+.hero{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-top:16px;border:3px dashed #fcd34d}
+.hero h2{margin:0 0 4px;font-size:22px;color:var(--deep);font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px;margin-top:20px}
+.std{background:var(--panel);border:0;border-radius:24px;box-shadow:var(--shadow);padding:14px 6px 12px;text-align:center;color:var(--ink);text-decoration:none;display:block;transition:transform .15s}
+.std:hover{transform:translateY(-4px) rotate(-1deg)}
+.std .c{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;border:4px solid #fff;box-shadow:0 0 0 3px #0001,0 5px 0 #0002}
+.std b{display:block;font-size:17px;font-weight:800}
+.std span{font-size:13px;color:var(--muted)}
+.std.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
 
 /* ===== વિષય અને પાઠ યાદી ===== */
-.subj{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);margin-top:16px;overflow:hidden}
-.subj h3{margin:0;padding:12px 16px;font-size:18px;color:#fff}
-.les{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.les:hover{background:var(--soft)}
-.les .n{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 34px}
-.les .t{flex:1}
-.les .q{font-size:13px;color:var(--muted)}
+.subj{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+.subj h3{margin:0;padding:12px 18px;font-size:20px;color:#fff;font-weight:800}
+.les{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:2px dotted var(--line);color:var(--ink);text-decoration:none}
+.les:hover{background:#fffbeb}
+.les .n{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 38px;box-shadow:0 3px 0 #f59e0b}
+.les .t{flex:1;font-weight:600}
+.les .q{font-size:13.5px;color:var(--muted);font-weight:400}
 .les.wait{color:var(--muted)}
 .les.wait .q{color:var(--gold)}
 
 /* ===== પાઠ પાનું ===== */
-.head{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-top:8px}
-.head h2{margin:0;font-size:21px;color:var(--deep);line-height:1.35}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--muted);margin-top:6px}
-.meta b{color:var(--ink);font-weight:600}
-.school{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14.5px}
-.school input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:15px}
-.tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:15.5px;color:var(--deep)}
-.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.head{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:16px 18px;margin-top:8px;border-top:8px solid var(--pink)}
+.head h2{margin:0;font-size:24px;color:var(--deep);line-height:1.3;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink);font-weight:800}
+.school{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.school input{flex:1;min-width:200px;border:2px solid var(--line);border-radius:14px;padding:7px 12px;font:inherit;font-size:16px;background:#fffdf5}
+.tabs{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{border:0;background:#fef3c7;border-radius:999px;padding:9px 16px;font-size:16px;color:var(--deep);font-weight:700;box-shadow:0 3px 0 #f59e0b55}
+.tabs button:nth-child(2){background:#e0f2fe;box-shadow:0 3px 0 #38bdf855}
+.tabs button:nth-child(3){background:#fce7f3;box-shadow:0 3px 0 #f472b655}
+.tabs button:nth-child(4){background:#dcfce7;box-shadow:0 3px 0 #4ade8055}
+.tabs button.on{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-size:15px;background:var(--soft);color:var(--deep);font-weight:600}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.pr{background:var(--deep);color:#fff}
-.btn.gold{background:var(--goldbg);color:#92400e;border:1px solid #f5d08a}
-.note{background:var(--goldbg);border:1px solid #f5d08a;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:10px 0;color:#7c4a03}
-.warn{background:var(--badbg);border:1px solid #f3b4b4;color:var(--bad);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.btn{border:0;border-radius:16px;padding:10px 16px;font-size:16px;background:var(--soft);color:var(--deep);font-weight:700;box-shadow:0 3px 0 #0001}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 3px 0 var(--wad)}
+.btn.pr{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.btn.gold{background:var(--yellow);color:#713f12;box-shadow:0 3px 0 #ca8a04}
+.btn:active,.wab:active,.tabs button:active{transform:translateY(2px)}
+.note{background:#ecfeff;border:2px dashed #67e8f9;border-radius:18px;padding:10px 14px;font-size:15.5px;margin:10px 0;color:#155e75}
+.warn{background:var(--badbg);border:2px solid #fda4af;color:var(--bad);border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700}
 
 /* ===== પ્રશ્ન કાર્ડ ===== */
-.card{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin:12px 0;break-inside:avoid;page-break-inside:avoid}
-.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
-.id{background:var(--brand);color:#fff;border-radius:8px;padding:1px 9px;font-weight:700}
-.tag{background:var(--soft);color:var(--deep);border-radius:8px;padding:1px 9px}
-.mk{background:var(--goldbg);color:#92400e;border-radius:8px;padding:1px 9px;font-weight:600}
+.card{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid;border-left:8px solid var(--sky)}
+.card:nth-of-type(4n+1){border-left-color:var(--pink)}.card:nth-of-type(4n+2){border-left-color:var(--orange)}.card:nth-of-type(4n+3){border-left-color:var(--green)}
+.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.id{background:var(--brand);color:#fff;border-radius:12px;padding:1px 10px;font-weight:800}
+.tag{background:#e0f2fe;color:#075985;border-radius:12px;padding:1px 10px;font-weight:600}
+.mk{background:var(--goldbg);color:#92400e;border-radius:12px;padding:1px 10px;font-weight:700}
 .ctop .sp{flex:1}
-.wab{border:0;background:var(--wa);color:#fff;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.wab{border:0;background:var(--wa);color:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--wad)}
 .wab svg,.btn svg{width:16px;height:16px;fill:#fff}
-.qt{font-size:18.5px;font-weight:600;margin:10px 0 8px;user-select:text}
-.qt .em{font-size:34px;letter-spacing:4px;line-height:1.4;display:block;margin-top:4px}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.qt{font-size:20px;font-weight:700;margin:10px 0 8px;user-select:text}
+.qt .em{font-size:38px;letter-spacing:4px;line-height:1.4;display:block;margin-top:4px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .opts.big{grid-template-columns:repeat(3,1fr)}
-.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;text-align:left;font-size:17px;display:flex;gap:10px;align-items:center;color:var(--ink);user-select:text}
+.opt{border:3px solid #e9e3fb;background:#fff;border-radius:18px;padding:10px 12px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--ink);user-select:text;font-weight:600;transition:transform .1s}
+.opt:hover{transform:scale(1.03);border-color:#c4b5fd}
 .opts.big .opt{flex-direction:column;justify-content:center;text-align:center;font-size:30px;padding:10px 4px;line-height:1.25}
 .opts.big .opt .l{font-size:13px}
-.opt .l{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:14px;font-weight:700;flex:0 0 26px}
-.opt:hover{border-color:#93b4f5}
+.opt .l{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-size:14px;font-weight:800;flex:0 0 28px}
 .opt.sel{border-color:var(--brand);background:var(--soft)}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}
-.opt.bad{border-color:var(--bad);background:var(--badbg)}
-.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:7px 11px}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .3s}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:16px;border-radius:14px;padding:7px 12px;font-weight:600}
 .fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.ok::before{content:"🎉 "}
 .fb.bad{background:var(--badbg);color:var(--bad)}
-.score{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-radius:0 0 14px 14px;padding:8px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.fb.bad::before{content:"💡 "}
+.score{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-radius:0 0 20px 20px;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:16px;font-weight:600}
 .score b{color:#fde68a}
 
 /* ===== કસોટી પત્રક ===== */
-.paper{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-top:12px;border-top:6px solid var(--gold)}
-.paper h3{text-align:center;margin:0 0 6px;color:var(--deep);font-size:20px}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;font-size:15px}
+.paper{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin-top:12px;border:3px solid #fcd34d}
+.paper h3{text-align:center;margin:0 0 6px;color:var(--deep);font-size:22px;font-weight:800}
+.paper h3::before{content:"⭐ "}.paper h3::after{content:" ⭐"}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;font-size:16px}
 .pgrid label{display:flex;gap:6px;align-items:center}
-.pgrid input{flex:1;border:0;border-bottom:1.5px dashed #94a3b8;font:inherit;font-size:15px;padding:2px 4px;background:transparent}
-.result{background:var(--okbg);border:2px solid var(--ok);border-radius:16px;padding:16px;text-align:center;margin:14px 0}
-.result .big{font-size:40px;font-weight:700;color:var(--ok)}
+.pgrid input{flex:1;border:0;border-bottom:2px dashed #c4b5fd;font:inherit;font-size:16px;padding:2px 4px;background:transparent}
+.result{background:var(--okbg);border:3px solid var(--ok);border-radius:24px;padding:16px;text-align:center;margin:14px 0}
+.result .big{font-size:46px;font-weight:800;color:var(--ok)}
 
 /* ===== શિક્ષક જવાબ કુંજી ===== */
 .key{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px;margin-top:8px}
 .key th,.key td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.key th{background:var(--soft);color:var(--deep)}
+.key th{background:#fef3c7;color:var(--deep)}
 
-footer{margin-top:28px;text-align:center;font-size:14px;color:var(--muted)}
-footer .card{display:inline-block;padding:12px 18px}
+footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+footer .card{display:inline-block;padding:12px 20px;border-left:0;border-top:6px solid var(--yellow)}
 footer b{color:var(--deep)}
 footer a{color:var(--brand);text-decoration:none}
-
-.lo{margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:6px 12px}
-.lo summary{cursor:pointer;color:var(--deep);font-weight:600}
+.lo{margin-top:10px;font-size:15px;background:#f0fdf4;border-radius:14px;padding:6px 12px;border:2px dashed #86efac}
+.lo summary{cursor:pointer;color:#166534;font-weight:700}
 .lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
-.sec{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
-.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ===== પ્રકારવાર પ્રશ્નો ===== */
+.sec{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden;border:3px solid #fde68a}
+.sec:nth-of-type(5n+2){border-color:#bae6fd}.sec:nth-of-type(5n+3){border-color:#fbcfe8}.sec:nth-of-type(5n+4){border-color:#bbf7d0}.sec:nth-of-type(5n){border-color:#ddd6fe}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:800;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px}
 .sec>summary::-webkit-details-marker{display:none}
-.sec>summary .n{background:var(--brand);color:#fff;border-radius:8px;padding:1px 9px;font-size:14px}
-.sec>summary small{color:var(--muted);font-weight:400}
+.sec>summary::after{content:"👇";margin-left:auto}
+.sec[open]>summary::after{content:"👆"}
+.sec>summary .n{background:var(--orange);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;box-shadow:0 3px 0 #c2410c}
+.sec>summary small{color:var(--muted);font-weight:600}
 .sec .in{padding:0 14px 12px}
-.days{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.crit{font-size:14px;color:#7c4a03;background:var(--goldbg);border-radius:10px;padding:6px 10px;margin-bottom:8px}
-.bq{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;align-items:flex-start}
-.bq .id{flex:0 0 auto;margin-top:2px}
-.bq .tx{flex:1;user-select:text}
-.bq .tx .em{font-size:28px;letter-spacing:3px;display:block}
-.bq .an{display:none;color:var(--ok);font-size:14.5px;margin-top:3px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.crit{font-size:14.5px;color:#7c4a03;background:var(--goldbg);border-radius:14px;padding:6px 12px;margin-bottom:8px}
+.bq{border-top:2px dotted var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.bq .id{flex:0 0 auto;margin-top:3px;background:var(--sky)}
+.bq .tx{flex:1;user-select:text;font-weight:600}
+.bq .tx .em{font-size:32px;letter-spacing:3px;display:block}
+.bq .an{display:none;color:var(--ok);font-size:15px;margin-top:3px}
 .showans .bq .an{display:block}
-.chk{display:flex;gap:4px}.chk button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:15px}
+.chk{display:flex;gap:4px}.chk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 11px;font-size:16px;font-weight:800}
 .chk button.y{background:var(--okbg);border-color:var(--ok)}.chk button.x{background:var(--badbg);border-color:var(--bad)}
+
 @media (max-width:560px){
- body{font-size:16px}
- .std .c{width:56px;height:56px;font-size:20px}
+ body{font-size:17px}
+ header.top::after{display:none}
+ .std .c{width:60px;height:60px;font-size:23px}
  .stds{grid-template-columns:repeat(3,1fr);gap:10px}
  .opts.big .opt{font-size:26px}
- .qt{font-size:17.5px}
+ .qt{font-size:18.5px}
 }
-/* ===== પ્રિન્ટ: બટનો અને નેવિગેશન છુપાવો ===== */
+/* ===== પ્રિન્ટ : બટનો અને નેવિગેશન છુપાવો ===== */
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff;font-size:13pt}
  header.top,.crumb,.tabs,.bar,.wab,.school input,.score,.noprint,footer .soc{display:none!important}
- .card,.head,.paper{box-shadow:none;border:1px solid #cbd5e1}
+ .card,.head,.paper,.sec{box-shadow:none}
  .opt{border-width:1px;padding:4px 8px}
  .fb{display:none}
- .printkey .ans{display:inline}
 }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="home" href="#/"><span class="logo">📝</span><h1>ગૃહકાર્ય અને એકમ કસોટી (MCQ)<small>બાલવાટિકાથી ધોરણ 8 · દ્વિતીય સત્ર 2026-27</small></h1></a>
+ <a class="home" href="#/"><span class="logo">🦉</span><h1>ગૃહકાર્ય, ક્વિઝ અને એકમ કસોટી<small>બાલવાટિકાથી ધોરણ 8 · દ્વિતીય સત્ર 2026-27</small></h1></a>
 </div></header>
 <main class="wrap" id="view"></main>
 <footer class="wrap"><div class="card">Created By <b>સંજય કતબા</b><br>
  <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
 
-<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="95612";</script>
+<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="55260";</script>
 <script>
 /* ===== ધોરણ અને વિષયની માહિતી ===== */
 const STDS=[
@@ -219,8 +246,8 @@ function route(){
 }
 
 function home(){
- let h=`<div class="hero"><h2>બાળકો માટે પાઠવાર MCQ ગૃહકાર્ય અને 30 ગુણની એકમ કસોટી</h2>
- <p>ધોરણ પસંદ કરો → વિષય → પાઠ. દરેક પાઠમાં 30 બહુવિકલ્પી પ્રશ્નોનું ગૃહકાર્ય અને એ જ પ્રશ્નોમાંથી 30 ગુણની કસોટી છે. દરેક પ્રશ્ન WhatsApp પર અલગ શેર થઈ શકે છે.</p></div><div class="stds">`;
+ let h=`<div class="hero"><h2>🌈 ચાલો રમતાં રમતાં શીખીએ!</h2>
+ <p>ધોરણ પસંદ કરો → વિષય → પાઠ. દરેક પાઠમાં 📚 પ્રકારવાર પ્રશ્નો (PDF સાથે), 🎯 30 MCQ ક્વિઝ અને 📝 30 ગુણની એકમ કસોટી છે. દરેક પ્રશ્ન WhatsApp પર મોકલી શકાય છે.</p></div><div class="stds">`;
  STDS.forEach(s=>{const r=READY[s.k];
   h+=`<a class="std ${r?'':'off'}" href="#/s/${s.k}"><div class="c" style="background:${s.c}">${s.s}</div><b>${s.n}</b><span>${r?r+' પાઠ':'ટૂંક સમયમાં'}</span></a>`});
  $('#view').innerHTML=h+'</div>';
