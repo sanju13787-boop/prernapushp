@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<title>ગૃહકાર્ય અને એકમ કસોટી – દ્વિતીય સત્ર 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* ===== બાળમૈત્રી થીમ : તેજસ્વી રંગો, ગોળ ખૂણા, Baloo Bhai 2 ફૉન્ટ ===== */
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-400.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-600.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-800.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+:root{
+ --bg:#fff8e7;--panel:#fff;--ink:#2b2350;--muted:#6b6490;--line:#f0e3c4;
+ --brand:#7c3aed;--deep:#4c1d95;--soft:#f3e8ff;--gold:#f59e0b;--goldbg:#fff4d6;
+ --ok:#16a34a;--okbg:#dcfce7;--bad:#e11d48;--badbg:#ffe4e6;--wa:#22c55e;--wad:#15803d;
+ --sky:#38bdf8;--pink:#f472b6;--orange:#fb923c;--green:#4ade80;--yellow:#facc15;
+ --shadow:0 4px 0 rgba(76,29,149,.10),0 10px 24px rgba(124,58,237,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(#ffe2a8 1.6px,transparent 1.6px);background-size:22px 22px;color:var(--ink);
+ font-family:BB,'Noto Sans Gujarati','Nirmala UI','Shruti',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+
+/* ===== ઉપરની પટ્ટી : મેઘધનુષ્ય ===== */
+header.top{background:linear-gradient(120deg,#7c3aed,#ec4899 45%,#fb923c 75%,#facc15);color:#fff;padding:14px 0 26px;position:relative;
+ border-radius:0 0 34px 34px;box-shadow:0 6px 0 #f59e0b33}
+header.top::after{content:"☁️ ⭐ 🌈 ⭐ ☁️";position:absolute;right:18px;bottom:4px;font-size:18px;opacity:.9;letter-spacing:6px}
+header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px}
+header.top a.home{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;flex:1}
+header.top .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;flex:0 0 54px;box-shadow:0 4px 0 #0002;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+header.top h1{font-size:22px;margin:0;line-height:1.25;font-weight:800;text-shadow:0 2px 0 #0002}
+header.top small{display:block;opacity:.95;font-size:14px;font-weight:600}
+.crumb{font-size:15px;margin:14px 0 4px;color:var(--muted)}
+.crumb a{color:var(--brand);text-decoration:none;font-weight:600}
+
+/* ===== હોમ ===== */
+.hero{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-top:16px;border:3px dashed #fcd34d}
+.hero h2{margin:0 0 4px;font-size:22px;color:var(--deep);font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px;margin-top:20px}
+.std{background:var(--panel);border:0;border-radius:24px;box-shadow:var(--shadow);padding:14px 6px 12px;text-align:center;color:var(--ink);text-decoration:none;display:block;transition:transform .15s}
+.std:hover{transform:translateY(-4px) rotate(-1deg)}
+.std .c{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;border:4px solid #fff;box-shadow:0 0 0 3px #0001,0 5px 0 #0002}
+.std b{display:block;font-size:17px;font-weight:800}
+.std span{font-size:13px;color:var(--muted)}
+.std.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+
+/* ===== વિષય અને પાઠ યાદી ===== */
+.subj{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+.subj h3{margin:0;padding:12px 18px;font-size:20px;color:#fff;font-weight:800}
+.les{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:2px dotted var(--line);color:var(--ink);text-decoration:none}
+.les:hover{background:#fffbeb}
+.les .n{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 38px;box-shadow:0 3px 0 #f59e0b}
+.les .t{flex:1;font-weight:600}
+.les .q{font-size:13.5px;color:var(--muted);font-weight:400}
+.les.wait{color:var(--muted)}
+.les.wait .q{color:var(--gold)}
+
+/* ===== પાઠ પાનું ===== */
+.head{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:16px 18px;margin-top:8px;border-top:8px solid var(--pink)}
+.head h2{margin:0;font-size:24px;color:var(--deep);line-height:1.3;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink);font-weight:800}
+.school{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.school input{flex:1;min-width:200px;border:2px solid var(--line);border-radius:14px;padding:7px 12px;font:inherit;font-size:16px;background:#fffdf5}
+.tabs{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{border:0;background:#fef3c7;border-radius:999px;padding:9px 16px;font-size:16px;color:var(--deep);font-weight:700;box-shadow:0 3px 0 #f59e0b55}
+.tabs button:nth-child(2){background:#e0f2fe;box-shadow:0 3px 0 #38bdf855}
+.tabs button:nth-child(3){background:#fce7f3;box-shadow:0 3px 0 #f472b655}
+.tabs button:nth-child(4){background:#dcfce7;box-shadow:0 3px 0 #4ade8055}
+.tabs button.on{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{border:0;border-radius:16px;padding:10px 16px;font-size:16px;background:var(--soft);color:var(--deep);font-weight:700;box-shadow:0 3px 0 #0001}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 3px 0 var(--wad)}
+.btn.pr{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.btn.gold{background:var(--yellow);color:#713f12;box-shadow:0 3px 0 #ca8a04}
+.btn:active,.wab:active,.tabs button:active{transform:translateY(2px)}
+.note{background:#ecfeff;border:2px dashed #67e8f9;border-radius:18px;padding:10px 14px;font-size:15.5px;margin:10px 0;color:#155e75}
+.warn{background:var(--badbg);border:2px solid #fda4af;color:var(--bad);border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700}
+
+/* ===== પ્રશ્ન કાર્ડ ===== */
+.card{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid;border-left:8px solid var(--sky)}
+.card:nth-of-type(4n+1){border-left-color:var(--pink)}.card:nth-of-type(4n+2){border-left-color:var(--orange)}.card:nth-of-type(4n+3){border-left-color:var(--green)}
+.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.id{background:var(--brand);color:#fff;border-radius:12px;padding:1px 10px;font-weight:800}
+.tag{background:#e0f2fe;color:#075985;border-radius:12px;padding:1px 10px;font-weight:600}
+.mk{background:var(--goldbg);color:#92400e;border-radius:12px;padding:1px 10px;font-weight:700}
+.ctop .sp{flex:1}
+.wab{border:0;background:var(--wa);color:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--wad)}
+.wab svg,.btn svg{width:16px;height:16px;fill:#fff}
+.qt{font-size:20px;font-weight:700;margin:10px 0 8px;user-select:text}
+.qt .em{font-size:38px;letter-spacing:4px;line-height:1.4;display:block;margin-top:4px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opts.big{grid-template-columns:repeat(3,1fr)}
+.opt{border:3px solid #e9e3fb;background:#fff;border-radius:18px;padding:10px 12px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--ink);user-select:text;font-weight:600;transition:transform .1s}
+.opt:hover{transform:scale(1.03);border-color:#c4b5fd}
+.opts.big .opt{flex-direction:column;justify-content:center;text-align:center;font-size:30px;padding:10px 4px;line-height:1.25}
+.opts.big .opt .l{font-size:13px}
+.opt .l{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-size:14px;font-weight:800;flex:0 0 28px}
+.opt.sel{border-color:var(--brand);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .3s}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:16px;border-radius:14px;padding:7px 12px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.ok::before{content:"🎉 "}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.bad::before{content:"💡 "}
+.score{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-radius:0 0 20px 20px;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:16px;font-weight:600}
+.score b{color:#fde68a}
+
+/* ===== કસોટી પત્રક ===== */
+.paper{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin-top:12px;border:3px solid #fcd34d}
+.paper h3{text-align:center;margin:0 0 6px;color:var(--deep);font-size:22px;font-weight:800}
+.paper h3::before{content:"⭐ "}.paper h3::after{content:" ⭐"}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;font-size:16px}
+.pgrid label{display:flex;gap:6px;align-items:center}
+.pgrid input{flex:1;border:0;border-bottom:2px dashed #c4b5fd;font:inherit;font-size:16px;padding:2px 4px;background:transparent}
+.result{background:var(--okbg);border:3px solid var(--ok);border-radius:24px;padding:16px;text-align:center;margin:14px 0}
+.result .big{font-size:46px;font-weight:800;color:var(--ok)}
+
+/* ===== શિક્ષક જવાબ કુંજી ===== */
+.key{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px;margin-top:8px}
+.key th,.key td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.key th{background:#fef3c7;color:var(--deep)}
+
+footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+footer .card{display:inline-block;padding:12px 20px;border-left:0;border-top:6px solid var(--yellow)}
+footer b{color:var(--deep)}
+footer a{color:var(--brand);text-decoration:none}
+.lo{margin-top:10px;font-size:15px;background:#f0fdf4;border-radius:14px;padding:6px 12px;border:2px dashed #86efac}
+.lo summary{cursor:pointer;color:#166534;font-weight:700}
+.lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
+
+/* ===== પ્રકારવાર પ્રશ્નો ===== */
+.sec{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden;border:3px solid #fde68a}
+.sec:nth-of-type(5n+2){border-color:#bae6fd}.sec:nth-of-type(5n+3){border-color:#fbcfe8}.sec:nth-of-type(5n+4){border-color:#bbf7d0}.sec:nth-of-type(5n){border-color:#ddd6fe}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:800;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"👇";margin-left:auto}
+.sec[open]>summary::after{content:"👆"}
+.sec>summary .n{background:var(--orange);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;box-shadow:0 3px 0 #c2410c}
+.sec>summary small{color:var(--muted);font-weight:600}
+.sec .in{padding:0 14px 12px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.crit{font-size:14.5px;color:#7c4a03;background:var(--goldbg);border-radius:14px;padding:6px 12px;margin-bottom:8px}
+.bq{border-top:2px dotted var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.bq .id{flex:0 0 auto;margin-top:3px;background:var(--sky)}
+.bq .tx{flex:1;user-select:text;font-weight:600}
+.bq .tx .em{font-size:32px;letter-spacing:3px;display:block}
+.bq .an{display:none;color:var(--ok);font-size:15px;margin-top:3px}
+.showans .bq .an{display:block}
+.chk{display:flex;gap:4px}.chk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 11px;font-size:16px;font-weight:800}
+.chk button.y{background:var(--okbg);border-color:var(--ok)}.chk button.x{background:var(--badbg);border-color:var(--bad)}
+
+/* ===== ડાબું મેનુ ===== */
+.layout{display:flex;gap:18px;max-width:1240px;margin:0 auto;padding:0 14px}
+#view{flex:1;min-width:0;padding-bottom:30px}
+#side{flex:0 0 270px;position:sticky;top:10px;align-self:flex-start;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:10px;margin-top:16px;border:3px solid #fde68a}
+#side .sh{display:block;padding:8px 12px;border-radius:14px;color:var(--deep);text-decoration:none;font-weight:800}
+#side .ss{margin:4px 0}
+#side .ss>summary{list-style:none;cursor:pointer;padding:6px 8px;border-radius:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+#side .ss>summary::-webkit-details-marker{display:none}
+#side .ss>summary:hover,#side .sh:hover,#side .sh.on{background:#fef3c7}
+#side .ss.off{padding:6px 8px;display:flex;align-items:center;gap:8px;color:#a8a3c4;font-weight:700}
+#side .ss.off small{margin-left:auto;font-size:11.5px}
+#side .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:0 0 30px}
+#side .sb{font-size:14px;font-weight:800;margin:8px 0 2px 12px}
+#side .sl{display:block;font-size:14.5px;padding:5px 10px 5px 22px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
+#side .sl:hover{background:var(--soft)}
+#side .sl.on{background:var(--brand);color:#fff}
+#side .sl.off{color:#b5b0cf}
+header.top .menu{display:none;border:0;background:#fff3;color:#fff;font-size:26px;border-radius:14px;width:46px;height:46px}
+.shade{display:none}
+@media (max-width:900px){
+ header.top .menu{display:block}
+ #side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s}
+ body.sideopen #side{transform:none}
+ body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+ .layout{display:block}
+}
+body.kid #side,body.kid header.top .menu{display:none}
+body.kid .layout{max-width:900px}
+
+/* ===== પાઠનું પોસ્ટર ===== */
+.poster{margin-top:8px;border-radius:28px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,var(--pc),#ec4899 55%,#fb923c);box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff2}
+.poster::after{content:"";position:absolute;left:30%;bottom:-60px;width:140px;height:140px;border-radius:50%;background:#fff1}
+.poster .pe{display:flex;flex-wrap:wrap;gap:4px;font-size:40px;background:#fff;border-radius:22px;padding:6px 10px;box-shadow:0 5px 0 #0002;max-width:100%}
+.poster .pe span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.poster .pt{flex:1;min-width:200px;z-index:1}
+.poster .pt small{display:block;font-weight:700;opacity:.95;font-size:15px}
+.poster .pt b{display:block;font-size:28px;line-height:1.2;font-weight:800;text-shadow:0 2px 0 #0003}
+.poster .pt i{display:inline-block;font-style:normal;background:#fff;color:var(--deep);border-radius:999px;padding:2px 14px;margin-top:6px;font-weight:700;font-size:16px}
+.les .pe{font-size:24px;letter-spacing:2px}
+.allpdf{background:linear-gradient(90deg,#fef3c7,#fce7f3,#e0f2fe);border-radius:24px;padding:12px 16px;margin:12px 0;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.allpdf b{font-size:19px;color:var(--deep);display:block}.allpdf small{color:var(--muted)}
+.allpdf .bar{margin:4px 0}
+.linkbox{background:#ecfeff;border:3px dashed #67e8f9;border-radius:24px;padding:12px 16px;margin:12px 0}
+.linkbox .lk{background:#fff;border-radius:12px;padding:6px 10px;font-size:13.5px;word-break:break-all;margin:6px 0;color:#0e7490;font-family:monospace}
+.linkbox small{color:#155e75}
+.tsec{font-weight:800;color:#fff;background:var(--orange);border-radius:999px;display:inline-block;padding:2px 14px;margin:12px 0 2px}
+@media (max-width:560px){.poster .pe{font-size:30px}.poster .pt b{font-size:23px}}
+
+@media (max-width:560px){
+ body{font-size:17px}
+ header.top::after{display:none}
+ .std .c{width:60px;height:60px;font-size:23px}
+ .stds{grid-template-columns:repeat(3,1fr);gap:10px}
+ .opts.big .opt{font-size:26px}
+ .qt{font-size:18.5px}
+}
+/* ===== પ્રિન્ટ : બટનો અને નેવિગેશન છુપાવો ===== */
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:13pt}
+ header.top,.crumb,.tabs,.bar,.wab,.school input,.score,.noprint,footer .soc,#side,.linkbox,.allpdf{display:none!important}
+ .layout{display:block}
+ .card,.head,.paper,.sec{box-shadow:none}
+ .opt{border-width:1px;padding:4px 8px}
+ .fb{display:none}
+}
+
+/* ===== નવી ડિઝાઇન : પ્રેરણાપુષ્પ મોબાઇલ વ્યૂ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+:root{--navy:#173b72;--navy2:#102c59;--blue:#2878d0;--ink:#1d2b45;--muted:#718098;--line:#e7edf5;--bg:#f4f7fc;--purple:#7658d8;
+ --brand:#2878d0;--deep:#173b72;--soft:#eaf3ff;--panel:#fff;--shadow:0 4px 14px #18365a0d}
+body{background:#eaf0f8;background-image:none;font-family:'Noto Sans Gujarati',BB,'Nirmala UI',sans-serif;font-size:15px;color:var(--ink);padding-bottom:84px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 35px #1725541a}
+header.top{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;border-radius:0;box-shadow:none;color:var(--ink)}
+header.top::after{display:none}
+header.top a.home{display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;color:inherit}
+header.top .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2878d0,#7658d8);display:grid;place-items:center;color:#fff;font-size:22px;flex:none;box-shadow:none;animation:none}
+header.top .brand b{display:block;font-size:17px;color:var(--navy);line-height:1.4}
+header.top .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+header.top .menu{display:block!important;border:0;background:#eef4fc;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:18px}
+.layout{display:block;max-width:none;padding:0}
+main#view{padding:14px 13px 22px}
+#side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s;border:0;box-shadow:0 0 30px #0003}
+body.sideopen #side{transform:none}
+body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+#side .sl.on{background:var(--navy)}
+.crumb{font-size:12px;margin:2px 0 8px}.crumb a{color:var(--blue)}
+.hero{background:linear-gradient(130deg,#173b72,#286bb5 62%,#7658d8);color:#fff;padding:20px 17px;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 9px 20px #173b7222;border:0;margin:0}
+.hero:after{content:"📚";position:absolute;right:12px;bottom:4px;font-size:60px;opacity:.24;transform:rotate(-10deg)}
+.hero .eyebrow{font-size:11px;color:#dcecff;margin-bottom:7px}
+.hero h2{font-size:22px;line-height:1.5;margin:0 0 7px;max-width:320px;color:#fff}
+.hero p{font-size:12.5px;line-height:1.8;color:#e8f1ff;margin:0;max-width:330px}
+.hero-btn{margin-top:13px;border:0;background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-size:12px;font-weight:800;display:inline-block;text-decoration:none}
+.search{margin:13px 0;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;box-shadow:0 3px 12px #18365a08}
+.search span{color:var(--muted);font-size:18px;padding-left:3px}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:13px;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px}
+.stat .i{width:36px;height:36px;background:#eaf3ff;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;color:var(--navy);font-size:18px;line-height:1.2}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.section{margin-top:20px;scroll-margin-top:78px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 1px 11px}
+.section-head h2{font-size:17px;color:var(--navy);margin:0}.section-head small{font-size:11px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grade{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 9px;color:var(--ink);box-shadow:0 3px 10px #18365a07}
+.grade.active{border:2px solid var(--blue);background:#f2f8ff;padding:10px 8px}
+.grade.off{opacity:.55}
+.gnum{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.gname{flex:1}.gname b{font-size:13px;display:block;white-space:nowrap}.gname small{font-size:11px;display:block;color:var(--muted);margin-top:2px;white-space:nowrap}
+.arrow{font-size:18px;color:var(--c);flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #18365a09}
+.subjects{display:flex;overflow-x:auto;gap:7px;padding:1px 1px 9px;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subject{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subject.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lesson-list{display:grid;gap:9px;margin-top:10px}
+.lesson{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfdff}
+.lesson-head{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.lnum{width:32px;height:32px;border-radius:9px;background:#fff1d7;color:#9a6e0c;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ltitle{flex:1}.ltitle b{font-size:13px;display:block}.ltitle small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.lem{font-size:20px;flex:none}
+.lesson-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.action{border:0;border-radius:8px;background:#eaf3ff;color:#2464a5;padding:8px 3px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.action.mcq{background:#f0edff;color:#684cc0}.action.test{background:#eaf8f0;color:#198251}
+.lesson.wait{opacity:.6}
+.note{background:#f6f9fd;border:1px dashed #cbd9ea;border-radius:12px;padding:15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.info{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.info b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+footer.wrap{padding:8px 13px 18px;max-width:none}
+footer .card{display:block;background:transparent;box-shadow:none;border:0;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--navy)}footer a{color:var(--blue)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);height:67px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18365a0d}
+.bottomnav a,.bottomnav button{border:0;background:transparent;color:#77839a;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;text-decoration:none}
+.bottomnav span{font-size:19px;line-height:1}.bottomnav .active{background:#eff5ff;color:var(--blue);font-weight:800}
+.head{border-top:0;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.tabs button{font-size:13px;padding:8px 12px}
+.card{border-radius:14px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;z-index:60;max-width:90%;text-align:center}
+body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
+@media print{.bottomnav,.toast{display:none!important}body{padding:0;background:#fff}.app{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top noprint">
+ <a class="home" href="#/"><span class="logo">🦉</span><span class="brand"><b>પ્રેરણાપુષ્પ</b><small>ગૃહકાર્ય, ક્રિયાકલાપ અને એકમ કસોટી</small></span></a>
+ <button class="menu" id="mbtn" aria-label="મેનુ">☰</button>
+</header>
+<div class="layout">
+ <aside id="side" class="noprint"></aside>
+ <div class="shade" id="shade"></div>
+ <main id="view"></main>
+</div>
+<footer class="wrap"><div class="card">Created with ❤️ by <b>સંજય કતબા</b> · પ્રેરણાપુષ્પ · શૈક્ષણિક વર્ષ 2026-27<br>
+ <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
+<nav class="bottomnav noprint" id="bnav">
+ <a href="#/" data-n="home"><span>🏠</span>હોમ</a>
+ <a href="#/#gradeSection" data-n="std"><span>🎒</span>ધોરણો</a>
+ <a href="#/#studySection" data-n="study"><span>📚</span>અભ્યાસ</a>
+ <button id="bshare"><span>📲</span>શેર</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.READY={"6": 1};window.SOLO="#/l/6/san/1";window.QZ_6={"subs":["san"],"les":{"san":[{"no":"1","t":"मम अङ्गानि","q":[]},{"no":"2","t":"दक्षिणपादम्","q":[{"t":"\"दक्षिणपादं पुरस्कुरु\" એટલે?","o":["પાછળ જાઓ","જમણો પગ આગળ કરો","ડાબો પગ આગળ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"दक्षिण\" એટલે?","o":["જમણું","ઉપર","ડાબું"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"वाम\" એટલે?","o":["નીચે","જમણું","ડાબું"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"पुरस्कुरु\" એટલે?","o":["આગળ કરો","બંધ કરો","પાછળ કરો"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"मन्दं मन्दं\" એટલે?","o":["ધીમે ધીમે","જોરથી","ઝડપથી"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"भ्रामय\" એટલે?","o":["ફેરવો","ફેંકો","તોડો"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"गोलाकारं\" એટલે?","o":["ગોળ","ચોરસ","સીધું"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"हस्तद्वयं\" એટલે?","o":["બંને હાથ","એક હાથ","બંને પગ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"सर्वाङ्गं\" એટલે?","o":["પગ","માથું","આખું શરીર"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"सर्वे मिलित्वा खेलामः\" એટલે?","o":["બધા ખાઈએ","બધા સૂઈએ","બધા સાથે મળીને રમીએ છીએ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"सर्वे मिलित्वा खादामः\" એટલે?","o":["બધા સાથે મળીને ખાઈએ છીએ","બધા રમીએ","બધા ગાઈએ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે?","o":["ભોજન","પ્રવાસ","વ્યાયામ/અભિનય ગીત"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"दक्षिणहस्तं\" એટલે?","o":["જમણો હાથ","ડાબો હાથ","જમણો પગ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"वामं पादं\" એટલે?","o":["ડાબો હાથ","જમણો પગ","ડાબો પગ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"खेलामः\" – બહુવચન કે એકવચન?","o":["દ્વિવચન","બહુવચન (અમે)","એકવચન"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"सर्वे\" એટલે?","o":["એક","બધા","કોઈ નહીં"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"मिलित्वा\" એટલે?","o":["છૂટા પડીને","લડીને","મળીને"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગીત ગાતાં ગાતાં શું કરવાનું?","o":["અભિનય","વાંચન","ઊંઘ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વ્યાયામ કેવી રીતે કરવો?","o":["ધીમે ધીમે","ઝડપથી ઝટકા મારીને","બેઠાં બેઠાં"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"पादम्\" એટલે?","o":["માથું","પગ","હાથ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"हस्तम्\" એટલે?","o":["આંખ","હાથ","પગ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"दक्षिण\" નો વિરોધી?","o":["मन्द","वाम","पुरः"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વ્યાયામથી શું મળે?","o":["આળસ","તંદુરસ્તી","બીમારી"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"तम्\" એટલે?","o":["તેને","અમને","મને"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"खादामः\" ક્રિયાપદનો ધાતુ?","o":["खाद्","गम्","खेल्"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"खेलामः\" નો ગુજરાતી?","o":["અમે રમીએ છીએ","તમે રમો છો","તે રમે છે"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"દિશા 'દક્ષિણ' નો બીજો અર્થ પણ?","o":["ઉત્તર","પૂર્વ","જમણું"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અભિનય ગીત સમૂહમાં ગાવાથી?","o":["ઝઘડો","થાક","એકતા અને આનંદ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"पुरः\" એટલે?","o":["આગળ","પાછળ","નીચે"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"गोलाकारं भ्रामय\" – શું કરવું?","o":["ઊંચું કરો","ગોળ ફેરવો","સ્થિર રાખો"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"}],"lo":[["Sn603","સાદાં વાક્યો સાંભળીને સમજે છે."],["Sn611","સરળ સાદાં શબ્દો અને વાક્યોનું શુદ્ધ ઉચ્ચારણ સાથે પઠન કરે છે અને સમજે છે."],["Sn617","સરળ વાક્યોનું અનુલેખન કરે છે."]],"b":[{"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)","q":[["આમાંથી अङ्गानि કયું? (ક) वामपादः (ખ) खादामः (ગ) पुरस्कुरु","(ક) वामपादः"],["➡️ – આ શું/કોણ છે? (क्रियाः) (ક) पुरस्कुरु (ખ) खादामः (ગ) वामपादः","(ક) पुरस्कुरु"],["\"हस्तद्वयं\" એટલે? (ક) એક હાથ (ખ) બંને પગ (ગ) બંને હાથ","(ગ) બંને હાથ"],["આમાંથી क्रियाः કયું? (ક) दक्षिणहस्तः (ખ) दक्षिणपादः (ગ) पुरस्कुरु","(ગ) पुरस्कुरु"],["\"गोलाकारं भ्रामय\" – શું કરવું? (ક) ગોળ ફેરવો (ખ) સ્થિર રાખો (ગ) ઊંચું કરો","(ક) ગોળ ફેરવો"],["વ્યાયામ કેવી રીતે કરવો? (ક) ધીમે ધીમે (ખ) ઝડપથી ઝટકા મારીને (ગ) બેઠાં બેઠાં","(ક) ધીમે ધીમે"],["🦶 – આ શું/કોણ છે? (अङ्गानि) (ક) वामपादः (ખ) खेलामः (ગ) वामहस्तः","(ક) वामपादः"],["⚽ – આ શું/કોણ છે? (क्रियाः) (ક) दक्षिणपादः (ખ) खेलामः (ગ) सर्वाङ्गम्","(ખ) खेलामः"],["✋ – આ શું/કોણ છે? (अङ्गानि) (ક) दक्षिणहस्तः (ખ) खादामः (ગ) सर्वाङ्गम्","(ક) दक्षिणहस्तः"],["\"हस्तम्\" એટલે? (ક) હાથ (ખ) પગ (ગ) આંખ","(ક) હાથ"],["🍽️ – આ શું/કોણ છે? (क्रियाः) (ક) पुरस्कुरु (ખ) खादामः (ગ) दक्षिणहस्तः","(ખ) खादामः"],["\"दक्षिण\" એટલે? (ક) ડાબું (ખ) જમણું (ગ) ઉપર","(ખ) જમણું"],["🔄 – આ શું/કોણ છે? (क्रियाः) (ક) भ्रामय (ખ) दक्षिणहस्तः (ગ) खेलामः","(ક) भ्रामय"],["\"सर्वाङ्गं\" એટલે? (ક) પગ (ખ) માથું (ગ) આખું શરીર","(ગ) આખું શરીર"],["\"सर्वे\" એટલે? (ક) બધા (ખ) કોઈ નહીં (ગ) એક","(ક) બધા"],["\"पुरस्कुरु\" એટલે? (ક) પાછળ કરો (ખ) આગળ કરો (ગ) બંધ કરો","(ખ) આગળ કરો"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (ક) ડાબો પગ આગળ (ખ) પાછળ જાઓ (ગ) જમણો પગ આગળ કરો","(ગ) જમણો પગ આગળ કરો"],["\"वाम\" એટલે? (ક) ડાબું (ખ) નીચે (ગ) જમણું","(ક) ડાબું"],["\"गोलाकारं\" એટલે? (ક) ચોરસ (ખ) સીધું (ગ) ગોળ","(ગ) ગોળ"],["\"दक्षिण\" નો વિરોધી? (ક) वाम (ખ) पुरः (ગ) मन्द","(ક) वाम"],["\"खेलामः\" – બહુવચન કે એકવચન? (ક) દ્વિવચન (ખ) બહુવચન (અમે) (ગ) એકવચન","(ખ) બહુવચન (અમે)"],["અભિનય ગીત સમૂહમાં ગાવાથી? (ક) ઝઘડો (ખ) એકતા અને આનંદ (ગ) થાક","(ખ) એકતા અને આનંદ"],["\"दक्षिणहस्तं\" એટલે? (ક) જમણો હાથ (ખ) ડાબો હાથ (ગ) જમણો પગ","(ક) જમણો હાથ"],["🤚 – આ શું/કોણ છે? (अङ्गानि) (ક) वामहस्तः (ખ) दक्षिणहस्तः (ગ) दक्षिणपादः","(ક) वामहस्तः"],["🧍 – આ શું/કોણ છે? (अङ्गानि) (ક) सर्वाङ्गम् (ખ) भ्रामय (ગ) खादामः","(ક) सर्वाङ्गम्"],["\"मन्दं मन्दं\" એટલે? (ક) ઝડપથી (ખ) ધીમે ધીમે (ગ) જોરથી","(ખ) ધીમે ધીમે"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (ક) પ્રવાસ (ખ) વ્યાયામ/અભિનય ગીત (ગ) ભોજન","(ખ) વ્યાયામ/અભિનય ગીત"],["\"मिलित्वा\" એટલે? (ક) છૂટા પડીને (ખ) લડીને (ગ) મળીને","(ગ) મળીને"],["\"सर्वे मिलित्वा खेलामः\" એટલે? (ક) બધા ખાઈએ (ખ) બધા સૂઈએ (ગ) બધા સાથે મળીને રમીએ છીએ","(ગ) બધા સાથે મળીને રમીએ છીએ"],["વ્યાયામથી શું મળે? (ક) આળસ (ખ) તંદુરસ્તી (ગ) બીમારી","(ખ) તંદુરસ્તી"]]},{"y":"બહુ-પસંદગી પ્રશ્ન","q":[["\"दक्षिण\" નો વિરોધી? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : पुरः, मन्द, वाम","वाम"],["બધા સાચા વિકલ્પ પસંદ કરો – अङ्गानि કયાં? : पुरस्कुरु, वामपादः, वामहस्तः, सर्वाङ्गम्, खेलामः","सर्वाङ्गम्, वामहस्तः, वामपादः"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : वामपादः, खादामः, भ्रामय, पुरस्कुरु, सर्वाङ्गम्","खादामः, भ्रामय, पुरस्कुरु"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : वामहस्तः, पुरस्कुरु, भ्रामय, वामपादः, खेलामः","खेलामः, पुरस्कुरु, भ्रामय"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : पुरस्कुरु, खेलामः, सर्वाङ्गम्, वामपादः","खेलामः, पुरस्कुरु"],["\"मन्दं मन्दं\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : જોરથી, ઝડપથી, ધીમે ધીમે","ધીમે ધીમે"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : दक्षिणपादः, दक्षिणहस्तः, भ्रामय, खादामः","खादामः, भ्रामय"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : पुरस्कुरु, दक्षिणहस्तः, सर्वाङ्गम्, भ्रामय","पुरस्कुरु, भ्रामय"],["બધા સાચા વિકલ્પ પસંદ કરો – अङ्गानि કયાં? : दक्षिणपादः, खादामः, पुरस्कुरु, वामहस्तः","दक्षिणपादः, वामहस्तः"],["અભિનય ગીત સમૂહમાં ગાવાથી? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : એકતા અને આનંદ, ઝઘડો, થાક","એકતા અને આનંદ"],["\"गोलाकारं भ्रामय\" – શું કરવું? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : ઊંચું કરો, ગોળ ફેરવો, સ્થિર રાખો","ગોળ ફેરવો"],["વ્યાયામથી શું મળે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : આળસ, તંદુરસ્તી, બીમારી","તંદુરસ્તી"],["ગીત ગાતાં ગાતાં શું કરવાનું? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : અભિનય, ઊંઘ, વાંચન","અભિનય"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : दक्षिणपादः, वामहस्तः, खेलामः, भ्रामय, पुरस्कुरु","भ्रामय, पुरस्कुरु, खेलामः"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : भ्रामय, दक्षिणपादः, सर्वाङ्गम्, खेलामः, खादामः","खेलामः, खादामः, भ्रामय"],["\"हस्तद्वयं\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : એક હાથ, બંને પગ, બંને હાથ","બંને હાથ"],["બધા સાચા વિકલ્પ પસંદ કરો – अङ्गानि કયાં? : वामहस्तः, पुरस्कुरु, भ्रामय, दक्षिणपादः, दक्षिणहस्तः","दक्षिणहस्तः, वामहस्तः, दक्षिणपादः"],["વ્યાયામ કેવી રીતે કરવો? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : ઝડપથી ઝટકા મારીને, ધીમે ધીમે, બેઠાં બેઠાં","ધીમે ધીમે"],["\"तम्\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : અમને, તેને, મને","તેને"],["\"सर्वे मिलित्वा खेलामः\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : બધા ખાઈએ, બધા સાથે મળીને રમીએ છીએ, બધા સૂઈએ","બધા સાથે મળીને રમીએ છીએ"],["\"सर्वाङ्गं\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : આખું શરીર, પગ, માથું","આખું શરીર"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : खेलामः, सर्वाङ्गम्, पुरस्कुरु, दक्षिणहस्तः, खादामः","खेलामः, पुरस्कुरु, खादामः"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : दक्षिणपादः, पुरस्कुरु, वामहस्तः, खादामः","खादामः, पुरस्कुरु"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : भ्रामय, वामहस्तः, पुरस्कुरु, सर्वाङ्गम्","पुरस्कुरु, भ्रामय"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : જમણો પગ આગળ કરો, ડાબો પગ આગળ, પાછળ જાઓ","જમણો પગ આગળ કરો"],["\"वाम\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : જમણું, ડાબું, નીચે","ડાબું"],["બધા સાચા વિકલ્પ પસંદ કરો – अङ्गानि કયાં? : सर्वाङ्गम्, खादामः, पुरस्कुरु, दक्षिणपादः","दक्षिणपादः, सर्वाङ्गम्"],["\"सर्वे\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : એક, કોઈ નહીં, બધા","બધા"],["બધા સાચા વિકલ્પ પસંદ કરો – क्रियाः કયાં? : खेलामः, दक्षिणहस्तः, सर्वाङ्गम्, पुरस्कुरु, भ्रामय","भ्रामय, पुरस्कुरु, खेलामः"],["\"सर्वे मिलित्वा खादामः\" એટલે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : બધા ગાઈએ, બધા રમીએ, બધા સાથે મળીને ખાઈએ છીએ","બધા સાથે મળીને ખાઈએ છીએ"]]},{"y":"ખાલી જગ્યા/પરિભાષા","q":[["\"मिलित्वा\" એટલે? (શબ્દ બેંક : છૂટા પડીને, મળીને, લડીને)","મળીને"],["\"भ्रामय\" એટલે? (શબ્દ બેંક : ફેંકો, તોડો, ફેરવો)","ફેરવો"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (શબ્દ બેંક : વ્યાયામ/અભિનય ગીત, પ્રવાસ, ભોજન)","વ્યાયામ/અભિનય ગીત"],["\"सर्वे मिलित्वा खेलामः\" એટલે? (શબ્દ બેંક : બધા સૂઈએ, બધા ખાઈએ, બધા સાથે મળીને રમીએ છીએ)","બધા સાથે મળીને રમીએ છીએ"],["ગીત ગાતાં ગાતાં શું કરવાનું? (શબ્દ બેંક : વાંચન, ઊંઘ, અભિનય)","અભિનય"],["અભિનય ગીત સમૂહમાં ગાવાથી? (શબ્દ બેંક : થાક, એકતા અને આનંદ, ઝઘડો)","એકતા અને આનંદ"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (શબ્દ બેંક : જમણું, ઉત્તર, પૂર્વ)","જમણું"],["\"तम्\" એટલે? (શબ્દ બેંક : મને, અમને, તેને)","તેને"],["વ્યાયામથી શું મળે? (શબ્દ બેંક : બીમારી, આળસ, તંદુરસ્તી)","તંદુરસ્તી"],["\"मिलित्वा\" એટલે? (શબ્દ બેંક : મળીને, લડીને, છૂટા પડીને)","મળીને"],["\"हस्तम्\" એટલે? (શબ્દ બેંક : હાથ, આંખ, પગ)","હાથ"],["\"खेलामः\" – બહુવચન કે એકવચન? (શબ્દ બેંક : એકવચન, દ્વિવચન, બહુવચન (અમે))","બહુવચન (અમે)"],["\"सर्वे मिलित्वा खादामः\" એટલે? (શબ્દ બેંક : બધા રમીએ, બધા ગાઈએ, બધા સાથે મળીને ખાઈએ છીએ)","બધા સાથે મળીને ખાઈએ છીએ"],["ગીત ગાતાં ગાતાં શું કરવાનું? (શબ્દ બેંક : ઊંઘ, અભિનય, વાંચન)","અભિનય"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (શબ્દ બેંક : પાછળ જાઓ, ડાબો પગ આગળ, જમણો પગ આગળ કરો)","જમણો પગ આગળ કરો"],["\"सर्वे\" એટલે? (શબ્દ બેંક : એક, કોઈ નહીં, બધા)","બધા"],["\"दक्षिण\" એટલે? (શબ્દ બેંક : ઉપર, જમણું, ડાબું)","જમણું"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (શબ્દ બેંક : પૂર્વ, ઉત્તર, જમણું)","જમણું"],["\"दक्षिण\" નો વિરોધી? (શબ્દ બેંક : वाम, मन्द, पुरः)","वाम"],["\"मन्दं मन्दं\" એટલે? (શબ્દ બેંક : ઝડપથી, જોરથી, ધીમે ધીમે)","ધીમે ધીમે"],["\"पुरस्कुरु\" એટલે? (શબ્દ બેંક : બંધ કરો, પાછળ કરો, આગળ કરો)","આગળ કરો"],["\"हस्तम्\" એટલે? (શબ્દ બેંક : પગ, આંખ, હાથ)","હાથ"],["\"गोलाकारं\" એટલે? (શબ્દ બેંક : ચોરસ, સીધું, ગોળ)","ગોળ"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (શબ્દ બેંક : ઉત્તર, જમણું, પૂર્વ)","જમણું"],["\"गोलाकारं\" એટલે? (શબ્દ બેંક : ગોળ, ચોરસ, સીધું)","ગોળ"],["\"सर्वे मिलित्वा खेलामः\" એટલે? (શબ્દ બેંક : બધા સૂઈએ, બધા સાથે મળીને રમીએ છીએ, બધા ખાઈએ)","બધા સાથે મળીને રમીએ છીએ"],["\"खेलामः\" નો ગુજરાતી? (શબ્દ બેંક : અમે રમીએ છીએ, તમે રમો છો, તે રમે છે)","અમે રમીએ છીએ"],["\"पुरस्कुरु\" એટલે? (શબ્દ બેંક : બંધ કરો, આગળ કરો, પાછળ કરો)","આગળ કરો"],["\"मन्दं मन्दं\" એટલે? (શબ્દ બેંક : ધીમે ધીમે, ઝડપથી, જોરથી)","ધીમે ધીમે"],["વ્યાયામથી શું મળે? (શબ્દ બેંક : બીમારી, તંદુરસ્તી, આળસ)","તંદુરસ્તી"]]},{"y":"નિવેદન તપાસો અને સુધારો","q":[["दक्षिणहस्तः अङ्गानिના જૂથમાં આવે.","સાચું"],["\"वाम\" એટલે? – ડાબું","સાચું"],["भ्रामय अङ्गानिના જૂથમાં આવે.","ખોટું – સાચું : भ्रामय क्रियाःના જૂથમાં આવે"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? – ઉત્તર","ખોટું – સાચું : જમણું"],["सर्वाङ्गम् अङ्गानिના જૂથમાં આવે.","સાચું"],["\"पुरस्कुरु\" એટલે? – આગળ કરો","સાચું"],["दक्षिणपादः अङ्गानिના જૂથમાં આવે.","સાચું"],["\"खेलामः\" નો ગુજરાતી? – તે રમે છે","ખોટું – સાચું : અમે રમીએ છીએ"],["\"पुरः\" એટલે? – આગળ","સાચું"],["\"मन्दं मन्दं\" એટલે? – ધીમે ધીમે","સાચું"],["वामहस्तः क्रियाःના જૂથમાં આવે.","ખોટું – સાચું : वामहस्तः अङ्गानिના જૂથમાં આવે"],["\"हस्तम्\" એટલે? – હાથ","સાચું"],["\"गोलाकारं भ्रामय\" – શું કરવું? – ઊંચું કરો","ખોટું – સાચું : ગોળ ફેરવો"],["\"भ्रामय\" એટલે? – ફેરવો","સાચું"],["\"पादम्\" એટલે? – પગ","સાચું"],["वामपादः अङ्गानिના જૂથમાં આવે.","સાચું"],["खेलामः क्रियाःના જૂથમાં આવે.","સાચું"],["\"पुरस्कुरु\" એટલે? – પાછળ કરો","ખોટું – સાચું : આગળ કરો"],["વ્યાયામથી શું મળે? – તંદુરસ્તી","સાચું"],["\"खादामः\" ક્રિયાપદનો ધાતુ? – खाद्","સાચું"],["\"मन्दं मन्दं\" એટલે? – ઝડપથી","ખોટું – સાચું : ધીમે ધીમે"],["सर्वाङ्गम् क्रियाःના જૂથમાં આવે.","ખોટું – સાચું : सर्वाङ्गम् अङ्गानिના જૂથમાં આવે"],["वामहस्तः अङ्गानिના જૂથમાં આવે.","સાચું"],["दक्षिणपादः क्रियाःના જૂથમાં આવે.","ખોટું – સાચું : दक्षिणपादः अङ्गानिના જૂથમાં આવે"],["भ्रामय क्रियाःના જૂથમાં આવે.","સાચું"],["वामपादः क्रियाःના જૂથમાં આવે.","ખોટું – સાચું : वामपादः अङ्गानिના જૂથમાં આવે"],["खादामः क्रियाःના જૂથમાં આવે.","સાચું"],["\"दक्षिणहस्तं\" એટલે? – ડાબો હાથ","ખોટું – સાચું : જમણો હાથ"],["\"हस्तद्वयं\" એટલે? – બંને હાથ","સાચું"],["\"मिलित्वा\" એટલે? – છૂટા પડીને","ખોટું – સાચું : મળીને"]]},{"y":"ટૂંકા જવાબ (3-5 વાક્ય)","q":[["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (જવાબ કારણ સાથે લખો)","વ્યાયામ/અભિનય ગીત"],["વ્યાયામ કેવી રીતે કરવો? (જવાબ કારણ સાથે લખો)","ધીમે ધીમે"],["\"वामं पादं\" એટલે?","ડાબો પગ"],["સાથે રમવાથી શું?","એકતા અને આનંદ."],["વ્યાયામ ધીમે કેમ?","ઈજા ન થાય."],["\"सर्वे\" એટલે? (જવાબ કારણ સાથે લખો)","બધા"],["\"पुरस्कुरु\" એટલે? (જવાબ કારણ સાથે લખો)","આગળ કરો"],["\"पुरस्कुरु\" એટલે?","આગળ કરો"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ?","જમણું"],["\"भ्रामय\" એટલે? (જવાબ કારણ સાથે લખો)","ફેરવો"],["\"गोलाकारं\" એટલે? (જવાબ કારણ સાથે લખો)","ગોળ"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (જવાબ કારણ સાથે લખો)","જમણું"],["\"मिलित्वा\" એટલે?","મળીને"],["\"पादम्\" એટલે?","પગ"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (જવાબ કારણ સાથે લખો)","જમણો પગ આગળ કરો"],["\"दक्षिणहस्तं\" એટલે?","જમણો હાથ"],["અભિનય ગીત કેમ?","શબ્દો સહેલાઈથી યાદ રહે."],["અભિનય ગીત સમૂહમાં ગાવાથી? (જવાબ કારણ સાથે લખો)","એકતા અને આનંદ"],["વ્યાયામથી શું મળે?","તંદુરસ્તી"],["\"खादामः\" ક્રિયાપદનો ધાતુ? (જવાબ કારણ સાથે લખો)","खाद्"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે?","વ્યાયામ/અભિનય ગીત"],["ગીત ગાતાં ગાતાં શું કરવાનું?","અભિનય"],["વ્યાયામથી શું મળે? (જવાબ કારણ સાથે લખો)","તંદુરસ્તી"],["\"हस्तम्\" એટલે? (જવાબ કારણ સાથે લખો)","હાથ"],["\"खादामः\" ક્રિયાપદનો ધાતુ?","खाद्"],["\"सर्वे\" એટલે?","બધા"],["\"खेलामः\" નો ગુજરાતી?","અમે રમીએ છીએ"],["\"खेलामः\" – બહુવચન કે એકવચન?","બહુવચન (અમે)"],["\"हस्तम्\" એટલે?","હાથ"],["\"हस्तद्वयं\" એટલે?","બંને હાથ"]]},{"y":"વિસ્તૃત/રચનાત્મક જવાબ","q":[["\"खेलामः\" નો ગુજરાતી? (જવાબ કારણ સાથે લખો)","અમે રમીએ છીએ"],["\"हस्तद्वयं\" એટલે? (જવાબ કારણ સાથે લખો)","બંને હાથ"],["અભિનય ગીત કેમ? – વિગતે સમજાવો.","શબ્દો સહેલાઈથી યાદ રહે."],["સાથે રમવાથી શું? – વિગતે સમજાવો.","એકતા અને આનંદ."],["વ્યાયામ ધીમે કેમ? – વિગતે સમજાવો.","ઈજા ન થાય."],["खेलामः નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","खेलामः – क्रियाः; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["दक्षिणहस्तः વિશે 4-5 વાક્યમાં વર્ણન લખો.","दक्षिणहस्तः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["भ्रामय વિશે 4-5 વાક્યમાં વર્ણન લખો.","भ्रामय – क्रियाः; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["वामपादः વિશે 4-5 વાક્યમાં વર્ણન લખો.","वामपादः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["सर्वाङ्गम् નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","सर्वाङ्गम् – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"तम्\" એટલે? (જવાબ કારણ સાથે લખો)","તેને"],["खादामः નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","खादामः – क्रियाः; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["दक्षिणहस्तः નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","दक्षिणहस्तः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"खेलामः\" – બહુવચન કે એકવચન? (જવાબ કારણ સાથે લખો)","બહુવચન (અમે)"],["वामहस्तः વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","वामहस्तः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["वामपादः નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","वामपादः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"खादामः\" ક્રિયાપદનો ધાતુ? (જવાબ કારણ સાથે લખો)","खाद्"],["खेलामः વિશે 4-5 વાક્યમાં વર્ણન લખો.","खेलामः – क्रियाः; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"गोलाकारं भ्रामय\" – શું કરવું? (જવાબ કારણ સાથે લખો)","ગોળ ફેરવો"],["\"भ्रामय\" એટલે? (જવાબ કારણ સાથે લખો)","ફેરવો"],["भ्रामय વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","भ्रामय – क्रियाः; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["दक्षिणहस्तः વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","दक्षिणहस्तः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"सर्वाङ्गं\" એટલે? (જવાબ કારણ સાથે લખો)","આખું શરીર"],["\"वामं पादं\" એટલે? (જવાબ કારણ સાથે લખો)","ડાબો પગ"],["વ્યાયામ કેવી રીતે કરવો? (જવાબ કારણ સાથે લખો)","ધીમે ધીમે"],["\"गोलाकारं\" એટલે? (જવાબ કારણ સાથે લખો)","ગોળ"],["\"वाम\" એટલે? (જવાબ કારણ સાથે લખો)","ડાબું"],["वामहस्तः નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","वामहस्तः – अङ्गानि; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (જવાબ કારણ સાથે લખો)","જમણો પગ આગળ કરો"],["\"दक्षिणहस्तं\" એટલે? (જવાબ કારણ સાથે લખો)","જમણો હાથ"]]},{"y":"કારણ-પરિણામ અને તારણ","q":[["પરિણામ : જમણો પગ આગળ થાય → કારણ?","दक्षिणपादं पुरस्कुरु"],["કારણ : શબ્દો સહેલાઈથી યાદ રહે → કયા પ્રશ્નનો જવાબ? / શું થાય?","અભિનય ગીત કેમ"],["કારણ : ઈજા ન થાય → કયા પ્રશ્નનો જવાબ? / શું થાય?","વ્યાયામ ધીમે કેમ"],["કારણ : दक्षिणपादं पुरस्कुरु → પરિણામ?","જમણો પગ આગળ થાય"],["કારણ-પરિણામ જોડો : मन्दं भ्रामय – (ક) આનંદ વધે (ખ) સરળ વ્યાયામ","(ખ) સરળ વ્યાયામ"],["કારણ : सर्वे मिलित्वा खेलामः → પરિણામ?","આનંદ વધે"],["કારણ : मन्दं भ्रामय → પરિણામ?","સરળ વ્યાયામ"],["\"गोलाकारं\" એટલે? (જવાબ કારણ સાથે લખો)","ગોળ"],["કારણ : એકતા અને આનંદ → કયા પ્રશ્નનો જવાબ? / શું થાય?","સાથે રમવાથી શું"],["\"वामं पादं\" એટલે? (જવાબ કારણ સાથે લખો)","ડાબો પગ"],["\"पादम्\" એટલે? (જવાબ કારણ સાથે લખો)","પગ"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (જવાબ કારણ સાથે લખો)","જમણું"],["\"तम्\" એટલે? (જવાબ કારણ સાથે લખો)","તેને"],["\"हस्तद्वयं\" એટલે? (જવાબ કારણ સાથે લખો)","બંને હાથ"],["પરિણામ : આનંદ વધે → કારણ?","सर्वे मिलित्वा खेलामः"],["કારણ-પરિણામ જોડો : दक्षिणपादं पुरस्कुरु – (ક) આનંદ વધે (ખ) જમણો પગ આગળ થાય","(ખ) જમણો પગ આગળ થાય"],["પરિણામ : શરીર સ્વસ્થ → કારણ?","नियमितः व्यायामः"],["કારણ : नियमितः व्यायामः → પરિણામ?","શરીર સ્વસ્થ"],["\"खेलामः\" નો ગુજરાતી? (જવાબ કારણ સાથે લખો)","અમે રમીએ છીએ"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (જવાબ કારણ સાથે લખો)","વ્યાયામ/અભિનય ગીત"],["\"गोलाकारं भ्रामय\" – શું કરવું? (જવાબ કારણ સાથે લખો)","ગોળ ફેરવો"],["વ્યાયામ કેવી રીતે કરવો? (જવાબ કારણ સાથે લખો)","ધીમે ધીમે"],["કારણ-પરિણામ જોડો : नियमितः व्यायामः – (ક) શરીર સ્વસ્થ (ખ) આનંદ વધે","(ક) શરીર સ્વસ્થ"],["પરિણામ : સરળ વ્યાયામ → કારણ?","मन्दं भ्रामय"],["\"हस्तम्\" એટલે? (જવાબ કારણ સાથે લખો)","હાથ"],["\"दक्षिण\" નો વિરોધી? (જવાબ કારણ સાથે લખો)","वाम"],["કારણ-પરિણામ જોડો : सर्वे मिलित्वा खेलामः – (ક) જમણો પગ આગળ થાય (ખ) આનંદ વધે","(ખ) આનંદ વધે"],["\"मिलित्वा\" એટલે? (જવાબ કારણ સાથે લખો)","મળીને"],["\"वाम\" એટલે? (જવાબ કારણ સાથે લખો)","ડાબું"],["\"सर्वे मिलित्वा खादामः\" એટલે? (જવાબ કારણ સાથે લખો)","બધા સાથે મળીને ખાઈએ છીએ"]]},{"y":"તુલનાત્મક કોષ્ટક","q":[["\"हस्तम्\" એટલે? (જવાબ કારણ સાથે લખો)","હાથ"],["તુલના કરો : भ्रामय અને दक्षिणहस्तः","भ्रामय – क्रियाः; दक्षिणहस्तः – अङ्गानि"],["તુલના કરો : \"हस्तद्वयम्\" અને \"બંને હાથ\" (અર્થ)","हस्तद्वयम् ↔ બંને હાથ : અર્થ"],["તુલના કરો : खेलामः અને सर्वाङ्गम्","खेलामः – क्रियाः; सर्वाङ्गम् – अङ्गानि"],["તુલના કરો : भ्रामय અને वामपादः","भ्रामय – क्रियाः; वामपादः – अङ्गानि"],["તુલના કરો : सर्वाङ्गम् અને भ्रामय","सर्वाङ्गम् – अङ्गानि; भ्रामय – क्रियाः"],["અભિનય ગીત સમૂહમાં ગાવાથી? (જવાબ કારણ સાથે લખો)","એકતા અને આનંદ"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (જવાબ કારણ સાથે લખો)","જમણું"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (જવાબ કારણ સાથે લખો)","વ્યાયામ/અભિનય ગીત"],["\"दक्षिण\" નો વિરોધી? (જવાબ કારણ સાથે લખો)","वाम"],["તુલના કરો : वामपादः અને खादामः","वामपादः – अङ्गानि; खादामः – क्रियाः"],["તુલના કરો : खेलामः અને दक्षिणपादः","खेलामः – क्रियाः; दक्षिणपादः – अङ्गानि"],["તુલના કરો : \"दक्षिण\" અને \"वाम\" (વિરોધી)","दक्षिण ↔ वाम : વિરોધી"],["વ્યાયામ કેવી રીતે કરવો? (જવાબ કારણ સાથે લખો)","ધીમે ધીમે"],["તુલના કરો : \"पुरस्कुरु\" અને \"આગળ કરો\" (અર્થ)","पुरस्कुरु ↔ આગળ કરો : અર્થ"],["તુલના કરો : \"गोलाकारम्\" અને \"ગોળ\" (અર્થ)","गोलाकारम् ↔ ગોળ : અર્થ"],["તુલના કરો : \"मिलित्वा\" અને \"મળીને\" (અર્થ)","मिलित्वा ↔ મળીને : અર્થ"],["તુલના કરો : वामपादः અને पुरस्कुरु","वामपादः – अङ्गानि; पुरस्कुरु – क्रियाः"],["તુલના કરો : दक्षिणहस्तः અને पुरस्कुरु","दक्षिणहस्तः – अङ्गानि; पुरस्कुरु – क्रियाः"],["\"गोलाकारं भ्रामय\" – શું કરવું? (જવાબ કારણ સાથે લખો)","ગોળ ફેરવો"],["\"पुरस्कुरु\" એટલે? (જવાબ કારણ સાથે લખો)","આગળ કરો"],["તુલના કરો : खेलामः અને वामहस्तः","खेलामः – क्रियाः; वामहस्तः – अङ्गानि"],["તુલના કરો : खादामः અને दक्षिणहस्तः","खादामः – क्रियाः; दक्षिणहस्तः – अङ्गानि"],["તુલના કરો : दक्षिणपादः અને खेलामः","दक्षिणपादः – अङ्गानि; खेलामः – क्रियाः"],["તુલના કરો : \"भ्रामय\" અને \"ફેરવો\" (અર્થ)","भ्रामय ↔ ફેરવો : અર્થ"],["તુલના કરો : \"मन्दं मन्दं\" અને \"ધીમે ધીમે\" (અર્થ)","मन्दं मन्दं ↔ ધીમે ધીમે : અર્થ"],["\"दक्षिणपादं पुरस्कुरु\" એટલે? (જવાબ કારણ સાથે લખો)","જમણો પગ આગળ કરો"],["તુલના કરો : दक्षिणपादः અને भ्रामय","दक्षिणपादः – अङ्गानि; भ्रामय – क्रियाः"],["તુલના કરો : वामहस्तः અને खादामः","वामहस्तः – अङ्गानि; खादामः – क्रियाः"],["તુલના કરો : दक्षिणपादः અને पुरस्कुरु","दक्षिणपादः – अङ्गानि; पुरस्कुरु – क्रियाः"]]},{"y":"ગણિતીય/જીવન આધારિત સમસ્યા","q":[["'वामपादः' વિષય પર 2 જૂથ, દરેક જૂથમાં 3 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","2"],["પ્રદર્શનમાં 'भ्रामय' ના 19 ચાર્ટ અને 'वामपादः' ના 12 ચાર્ટ હતા, 'भ्रामय' ના 2 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","29"],["પ્રદર્શનમાં 'दक्षिणहस्तः' ના 13 ચાર્ટ અને 'पुरस्कुरु' ના 9 ચાર્ટ હતા, 'दक्षिणहस्तः' ના 2 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","20"],["પ્રદર્શનમાં 'खेलामः' ના 10 ચાર્ટ અને 'खादामः' ના 14 ચાર્ટ હતા, 'खेलामः' ના 1 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","23"],["પ્રદર્શનમાં 'भ्रामय' ના 16 ચાર્ટ અને 'पुरस्कुरु' ના 18 ચાર્ટ હતા, 'भ्रामय' ના 13 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","21"],["પ્રદર્શનમાં 'खेलामः' ના 18 ચાર્ટ અને 'वामहस्तः' ના 7 ચાર્ટ હતા, 'खेलामः' ના 2 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","23"],["પ્રદર્શનમાં 'सर्वाङ्गम्' ના 18 ચાર્ટ અને 'खादामः' ના 7 ચાર્ટ હતા, 'सर्वाङ्गम्' ના 5 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","20"],["'पुरस्कुरु' વિષય પર 5 જૂથ, દરેક જૂથમાં 5 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","20"],["'वामपादः' વિષય પર 4 જૂથ, દરેક જૂથમાં 6 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","16"],["પ્રદર્શનમાં 'भ्रामय' ના 16 ચાર્ટ અને 'दक्षिणपादः' ના 15 ચાર્ટ હતા, 'भ्रामय' ના 1 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","30"],["'वामपादः' વિષય પર 4 જૂથ, દરેક જૂથમાં 7 વિદ્યાર્થી; દરેક જૂથમાંથી 5 ગેરહાજર – હાજર કુલ?","8"],["'वामपादः' વિષય પર 3 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 4 ગેરહાજર – હાજર કુલ?","0"],["'वामहस्तः' વિષય પર 4 જૂથ, દરેક જૂથમાં 9 વિદ્યાર્થી; દરેક જૂથમાંથી 6 ગેરહાજર – હાજર કુલ?","12"],["પ્રદર્શનમાં 'भ्रामय' ના 16 ચાર્ટ અને 'पुरस्कुरु' ના 12 ચાર્ટ હતા, 'भ्रामय' ના 3 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","25"],["પ્રદર્શનમાં 'पुरस्कुरु' ના 10 ચાર્ટ અને 'दक्षिणहस्तः' ના 7 ચાર્ટ હતા, 'पुरस्कुरु' ના 1 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","16"],["'पुरस्कुरु' વિષય પર 3 જૂથ, દરેક જૂથમાં 6 વિદ્યાર્થી; દરેક જૂથમાંથી 4 ગેરહાજર – હાજર કુલ?","6"],["પ્રદર્શનમાં 'भ्रामय' ના 9 ચાર્ટ અને 'खादामः' ના 15 ચાર્ટ હતા, 'भ्रामय' ના 7 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","17"],["'खेलामः' વિષય પર 6 જૂથ, દરેક જૂથમાં 8 વિદ્યાર્થી; દરેક જૂથમાંથી 6 ગેરહાજર – હાજર કુલ?","12"],["'दक्षिणपादः' વિષય પર 3 જૂથ, દરેક જૂથમાં 7 વિદ્યાર્થી; દરેક જૂથમાંથી 5 ગેરહાજર – હાજર કુલ?","6"],["'दक्षिणहस्तः' વિષય પર 6 જૂથ, દરેક જૂથમાં 9 વિદ્યાર્થી; દરેક જૂથમાંથી 7 ગેરહાજર – હાજર કુલ?","12"],["'सर्वाङ्गम्' વિષય પર 6 જૂથ, દરેક જૂથમાં 7 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","24"],["પ્રદર્શનમાં 'सर्वाङ्गम्' ના 5 ચાર્ટ અને 'दक्षिणहस्तः' ના 19 ચાર્ટ હતા, 'सर्वाङ्गम्' ના 3 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","21"],["'पुरस्कुरु' વિષય પર 6 જૂથ, દરેક જૂથમાં 8 વિદ્યાર્થી; દરેક જૂથમાંથી 5 ગેરહાજર – હાજર કુલ?","18"],["પ્રદર્શનમાં 'दक्षिणपादः' ના 9 ચાર્ટ અને 'दक्षिणहस्तः' ના 7 ચાર્ટ હતા, 'दक्षिणपादः' ના 4 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","12"],["'सर्वाङ्गम्' વિષય પર 6 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 4 ગેરહાજર – હાજર કુલ?","0"],["પ્રદર્શનમાં 'सर्वाङ्गम्' ના 15 ચાર્ટ અને 'वामपादः' ના 6 ચાર્ટ હતા, 'सर्वाङ्गम्' ના 5 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","16"],["પ્રદર્શનમાં 'दक्षिणहस्तः' ના 10 ચાર્ટ અને 'पुरस्कुरु' ના 15 ચાર્ટ હતા, 'दक्षिणहस्तः' ના 7 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","18"],["'खेलामः' વિષય પર 2 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","6"],["પ્રદર્શનમાં 'वामहस्तः' ના 15 ચાર્ટ અને 'वामपादः' ના 19 ચાર્ટ હતા, 'वामहस्तः' ના 14 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","20"],["'सर्वाङ्गम्' વિષય પર 2 જૂથ, દરેક જૂથમાં 3 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","2"]]},{"y":"આકૃતિ દોરો અને લેબલ કરો","q":[["खेलामः ⚽ ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","खेलामः"],["पुरस्कुरु ➡️ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","पुरस्कुरु"],["खेलामः ⚽ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","खेलामः"],["वामपादः 🦶 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","वामपादः"],["दक्षिणहस्तः ✋ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","दक्षिणहस्तः"],["भ्रामय 🔄 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","भ्रामय"],["ચિત્ર જુઓ : 🦶 – આ કોણ/શું છે?","दक्षिणपादः"],["सर्वाङ्गम् 🧍 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","सर्वाङ्गम्"],["ચિત્ર જુઓ : 🦶 – કયા જૂથનું?","अङ्गानि"],["सर्वाङ्गम् 🧍 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","सर्वाङ्गम्"],["ચિત્ર જુઓ : ➡️ – આ કોણ/શું છે?","पुरस्कुरु"],["ચિત્ર જુઓ : ✋ – આ કોણ/શું છે?","दक्षिणहस्तः"],["भ्रामय 🔄 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","भ्रामय"],["दक्षिणहस्तः ✋ ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","दक्षिणहस्तः"],["भ्रामय 🔄 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","भ्रामय"],["खादामः 🍽️ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","खादामः"],["दक्षिणपादः 🦶 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","दक्षिणपादः"],["वामहस्तः 🤚 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","वामहस्तः"],["दक्षिणपादः 🦶 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","दक्षिणपादः"],["ચિત્ર જુઓ : 🤚 – આ કોણ/શું છે?","वामहस्तः"],["पुरस्कुरु ➡️ ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","पुरस्कुरु"],["ચિત્ર જુઓ : 🔄 – આ કોણ/શું છે?","भ्रामय"],["ચિત્ર જુઓ : 🔄 – કયા જૂથનું?","क्रियाः"],["पुरस्कुरु ➡️ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","पुरस्कुरु"],["वामपादः 🦶 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","वामपादः"],["सर्वाङ्गम् 🧍 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","सर्वाङ्गम्"],["ચિત્ર જુઓ : 🍽️ – આ કોણ/શું છે?","खादामः"],["ચિત્ર જુઓ : ⚽ – આ કોણ/શું છે?","खेलामः"],["ચિત્ર જુઓ : ➡️ – કયા જૂથનું?","क्रियाः"],["ચિત્ર જુઓ : 🍽️ – કયા જૂથનું?","क्रियाः"]]},{"y":"નકશો/સમયરેખા/સ્ત્રોત આધારિત","q":[["નકશો : વચ્ચે ઘર; ઉત્તરમાં બસ સ્ટૅન્ડ, પશ્ચિમમાં પંચાયત, દક્ષિણમાં મંદિર, પૂર્વમાં દવાખાનું. ઘરથી બસ સ્ટૅન્ડ કઈ દિશામાં?","ઉત્તર"],["સ્ત્રોત આધારે : \"पुरस्कुरु\" એટલે?","આગળ કરો"],["નકશો : દક્ષિણમાં બગીચો, પશ્ચિમમાં પંચાયત, પૂર્વમાં તળાવ, ઉત્તરમાં કૂવો. કૂવો ની સામેની દિશામાં શું?","બગીચો"],["નકશો : વચ્ચે ઘર; ઉત્તરમાં પોસ્ટ ઑફિસ, દક્ષિણમાં કૂવો, પૂર્વમાં પંચાયત, પશ્ચિમમાં બગીચો. ઘરથી પોસ્ટ ઑફિસ કઈ દિશામાં?","ઉત્તર"],["સ્ત્રોત આધારે : \"दक्षिण\" એટલે?","જમણું"],["નકશો : ઉત્તરમાં પંચાયત, દક્ષિણમાં શાળા, પૂર્વમાં મંદિર, પશ્ચિમમાં કૂવો. પંચાયત ની સામેની દિશામાં શું?","શાળા"],["નકશો : વચ્ચે ઘર; દક્ષિણમાં કૂવો, પૂર્વમાં તળાવ, ઉત્તરમાં બજાર, પશ્ચિમમાં બસ સ્ટૅન્ડ. ઘરથી બજાર કઈ દિશામાં?","ઉત્તર"],["નકશો : ઉત્તરમાં તળાવ, પૂર્વમાં શાળા, દક્ષિણમાં બગીચો, પશ્ચિમમાં બસ સ્ટૅન્ડ. બસ સ્ટૅન્ડ ની સામેની દિશામાં શું?","શાળા"],["નકશો : દક્ષિણમાં મંદિર, પૂર્વમાં બગીચો, ઉત્તરમાં બસ સ્ટૅન્ડ, પશ્ચિમમાં પંચાયત. પંચાયત ની સામેની દિશામાં શું?","બગીચો"],["નકશો : પશ્ચિમમાં દવાખાનું, પૂર્વમાં કૂવો, ઉત્તરમાં શાળા, દક્ષિણમાં પોસ્ટ ઑફિસ. કૂવો ની સામેની દિશામાં શું?","દવાખાનું"],["નકશો : દક્ષિણમાં કૂવો, ઉત્તરમાં પોસ્ટ ઑફિસ, પશ્ચિમમાં શાળા, પૂર્વમાં બસ સ્ટૅન્ડ. બસ સ્ટૅન્ડ ની સામેની દિશામાં શું?","શાળા"],["નકશો : વચ્ચે ઘર; પૂર્વમાં શાળા, ઉત્તરમાં પોસ્ટ ઑફિસ, પશ્ચિમમાં તળાવ, દક્ષિણમાં બજાર. ઘરથી તળાવ કઈ દિશામાં?","પશ્ચિમ"],["નકશો : વચ્ચે ઘર; ઉત્તરમાં દવાખાનું, પૂર્વમાં બગીચો, પશ્ચિમમાં કૂવો, દક્ષિણમાં બસ સ્ટૅન્ડ. ઘરથી દવાખાનું કઈ દિશામાં?","ઉત્તર"],["નકશો : દક્ષિણમાં દવાખાનું, પશ્ચિમમાં બસ સ્ટૅન્ડ, ઉત્તરમાં બગીચો, પૂર્વમાં તળાવ. બગીચો ની સામેની દિશામાં શું?","દવાખાનું"],["નકશો : ઉત્તરમાં મંદિર, પૂર્વમાં બસ સ્ટૅન્ડ, દક્ષિણમાં શાળા, પશ્ચિમમાં બગીચો. બગીચો ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["નકશો : પૂર્વમાં કૂવો, દક્ષિણમાં શાળા, ઉત્તરમાં મંદિર, પશ્ચિમમાં દવાખાનું. શાળા ની સામેની દિશામાં શું?","મંદિર"],["નકશો : પશ્ચિમમાં શાળા, પૂર્વમાં બસ સ્ટૅન્ડ, ઉત્તરમાં પોસ્ટ ઑફિસ, દક્ષિણમાં તળાવ. તળાવ ની સામેની દિશામાં શું?","પોસ્ટ ઑફિસ"],["નકશો : વચ્ચે ઘર; પૂર્વમાં બગીચો, ઉત્તરમાં શાળા, પશ્ચિમમાં પોસ્ટ ઑફિસ, દક્ષિણમાં પંચાયત. ઘરથી પોસ્ટ ઑફિસ કઈ દિશામાં?","પશ્ચિમ"],["નકશો : ઉત્તરમાં શાળા, પશ્ચિમમાં કૂવો, પૂર્વમાં બજાર, દક્ષિણમાં બગીચો. બજાર ની સામેની દિશામાં શું?","કૂવો"],["સ્ત્રોત આધારે : \"गोलाकारं\" એટલે?","ગોળ"],["નકશો : ઉત્તરમાં બસ સ્ટૅન્ડ, પૂર્વમાં કૂવો, પશ્ચિમમાં પોસ્ટ ઑફિસ, દક્ષિણમાં પંચાયત. પોસ્ટ ઑફિસ ની સામેની દિશામાં શું?","કૂવો"],["નકશો : વચ્ચે ઘર; પશ્ચિમમાં તળાવ, ઉત્તરમાં બજાર, દક્ષિણમાં મંદિર, પૂર્વમાં પોસ્ટ ઑફિસ. ઘરથી તળાવ કઈ દિશામાં?","પશ્ચિમ"],["સ્ત્રોત આધારે : \"खेलामः\" નો ગુજરાતી?","અમે રમીએ છીએ"],["નકશો : વચ્ચે ઘર; ઉત્તરમાં બગીચો, પશ્ચિમમાં કૂવો, દક્ષિણમાં પંચાયત, પૂર્વમાં બસ સ્ટૅન્ડ. ઘરથી પંચાયત કઈ દિશામાં?","દક્ષિણ"],["નકશો : પૂર્વમાં પંચાયત, ઉત્તરમાં બગીચો, પશ્ચિમમાં બસ સ્ટૅન્ડ, દક્ષિણમાં બજાર. પંચાયત ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["સ્ત્રોત આધારે : \"वाम\" એટલે?","ડાબું"],["નકશો : દક્ષિણમાં બસ સ્ટૅન્ડ, પશ્ચિમમાં બજાર, ઉત્તરમાં પંચાયત, પૂર્વમાં કૂવો. કૂવો ની સામેની દિશામાં શું?","બજાર"],["નકશો : પશ્ચિમમાં શાળા, ઉત્તરમાં કૂવો, દક્ષિણમાં દવાખાનું, પૂર્વમાં તળાવ. શાળા ની સામેની દિશામાં શું?","તળાવ"],["નકશો : પશ્ચિમમાં બગીચો, પૂર્વમાં બસ સ્ટૅન્ડ, દક્ષિણમાં દવાખાનું, ઉત્તરમાં પોસ્ટ ઑફિસ. દવાખાનું ની સામેની દિશામાં શું?","પોસ્ટ ઑફિસ"],["નકશો : દક્ષિણમાં બસ સ્ટૅન્ડ, ઉત્તરમાં મંદિર, પશ્ચિમમાં દવાખાનું, પૂર્વમાં પંચાયત. દવાખાનું ની સામેની દિશામાં શું?","પંચાયત"]]},{"y":"કોષ્ટક/ગ્રાફનું અર્થઘટન","q":[["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – खादामः 13, दक्षिणपादः 12, सर्वाङ्गम् 7 : સૌથી વધુ?","खादामः"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – वामहस्तः 51, खादामः 17, दक्षिणपादः 24 : સૌથી વધુ અને સૌથી ઓછું?","वामहस्तः, खादामः"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – वामपादः 4, खादामः 11, सर्वाङ्गम् 9 : કુલ?","24"],["કોષ્ટક : વર્ગ સર્વે – सर्वाङ्गम् – 9, पुरस्कुरु – 13. તફાવત કેટલો?","4"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – खादामः 51, भ्रामय 41, पुरस्कुरु 38 : સૌથી વધુ અને સૌથી ઓછું?","खादामः, पुरस्कुरु"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – पुरस्कुरु 33, वामहस्तः 59, दक्षिणपादः 13 : સૌથી વધુ અને સૌથી ઓછું?","वामहस्तः, दक्षिणपादः"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – वामपादः 29, वामहस्तः 34, सर्वाङ्गम् 18 : સૌથી વધુ અને સૌથી ઓછું?","वामहस्तः, सर्वाङ्गम्"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – खेलामः 9, सर्वाङ्गम् 30, पुरस्कुरु 44 : સૌથી વધુ અને સૌથી ઓછું?","पुरस्कुरु, खेलामः"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – वामहस्तः 4, खादामः 9, पुरस्कुरु 3 : સૌથી વધુ?","खादामः"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – खादामः 5, सर्वाङ्गम् 14, भ्रामय 2 : કુલ?","21"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – खेलामः 10, पुरस्कुरु 3, सर्वाङ्गम् 7 : સૌથી વધુ?","खेलामः"],["કોષ્ટક : વર્ગ સર્વે – दक्षिणपादः – 3, भ्रामय – 12. તફાવત કેટલો?","9"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – वामपादः 22, दक्षिणपादः 12, खादामः 20 : સૌથી વધુ અને સૌથી ઓછું?","वामपादः, दक्षिणपादः"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – दक्षिणपादः 47, खेलामः 35, वामहस्तः 15 : સૌથી વધુ અને સૌથી ઓછું?","दक्षिणपादः, वामहस्तः"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – वामहस्तः 6, दक्षिणहस्तः 11, वामपादः 3 : કુલ?","20"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – भ्रामय 26, सर्वाङ्गम् 32, वामपादः 12 : સૌથી વધુ અને સૌથી ઓછું?","सर्वाङ्गम्, वामपादः"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – दक्षिणपादः 28, पुरस्कुरु 58, वामहस्तः 19 : સૌથી વધુ અને સૌથી ઓછું?","पुरस्कुरु, वामहस्तः"],["કોષ્ટક : વર્ગ સર્વે – खेलामः – 19, पुरस्कुरु – 16. તફાવત કેટલો?","3"],["કોષ્ટક : વર્ગ સર્વે – दक्षिणहस्तः – 3, दक्षिणपादः – 17. તફાવત કેટલો?","14"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – पुरस्कुरु 37, दक्षिणपादः 49, भ्रामय 39 : સૌથી વધુ અને સૌથી ઓછું?","दक्षिणपादः, पुरस्कुरु"],["કોષ્ટક : વર્ગ સર્વે – वामपादः – 3, दक्षिणहस्तः – 15. તફાવત કેટલો?","12"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – सर्वाङ्गम् 42, वामपादः 54, भ्रामय 44 : સૌથી વધુ અને સૌથી ઓછું?","वामपादः, सर्वाङ्गम्"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – वामपादः 58, भ्रामय 20, दक्षिणहस्तः 43 : સૌથી વધુ અને સૌથી ઓછું?","वामपादः, भ्रामय"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – दक्षिणपादः 45, भ्रामय 17, पुरस्कुरु 59 : સૌથી વધુ અને સૌથી ઓછું?","पुरस्कुरु, भ्रामय"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – दक्षिणहस्तः 10, भ्रामय 6, सर्वाङ्गम् 13 : સૌથી ઓછાં?","भ्रामय"],["કોષ્ટક : વર્ગ સર્વે – भ्रामय – 15, पुरस्कुरु – 2. તફાવત કેટલો?","13"],["કોષ્ટક : વર્ગ સર્વે – सर्वाङ्गम् – 12, वामहस्तः – 3. તફાવત કેટલો?","9"],["કોષ્ટક : વર્ગ સર્વે – दक्षिणपादः – 16, वामहस्तः – 3. તફાવત કેટલો?","13"],["કોષ્ટક : વર્ગ સર્વે – दक्षिणपादः – 11, पुरस्कुरु – 12. તફાવત કેટલો?","1"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – पुरस्कुरु 8, खादामः 41, सर्वाङ्गम् 30 : સૌથી વધુ અને સૌથી ઓછું?","खादामः, पुरस्कुरु"]]},{"y":"કેસ/પરિસ્થિતિ આધારિત પ્રશ્ન","q":[["\"मन्दं मन्दं\" એટલે? (જવાબ કારણ સાથે લખો)","ધીમે ધીમે"],["પરિસ્થિતિ : नियमितः व्यायामः. શું પરિણામ આવે અને તમે શું કરશો?","શરીર સ્વસ્થ"],["પરિસ્થિતિ : मन्दं भ्रामय. શું પરિણામ આવે અને તમે શું કરશો?","સરળ વ્યાયામ"],["પરિસ્થિતિ : वामहस्तः વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : सर्वाङ्गम् વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : सर्वे मिलित्वा खेलामः. શું પરિણામ આવે અને તમે શું કરશો?","આનંદ વધે"],["\"हस्तम्\" એટલે? (જવાબ કારણ સાથે લખો)","હાથ"],["પરિસ્થિતિ : भ्रामय નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : भ्रामय તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : खादामः તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : दक्षिणपादः નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["\"तम्\" એટલે? (જવાબ કારણ સાથે લખો)","તેને"],["આ પાઠ કઈ પ્રવૃત્તિ સાથે જોડાયેલો છે? (જવાબ કારણ સાથે લખો)","વ્યાયામ/અભિનય ગીત"],["પરિસ્થિતિ : वामपादः નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : दक्षिणपादं पुरस्कुरु. શું પરિણામ આવે અને તમે શું કરશો?","જમણો પગ આગળ થાય"],["\"भ्रामय\" એટલે? (જવાબ કારણ સાથે લખો)","ફેરવો"],["\"हस्तद्वयं\" એટલે? (જવાબ કારણ સાથે લખો)","બંને હાથ"],["પરિસ્થિતિ : सर्वाङ्गम् નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : खादामः નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["દિશા 'દક્ષિણ' નો બીજો અર્થ પણ? (જવાબ કારણ સાથે લખો)","જમણું"],["\"गोलाकारं भ्रामय\" – શું કરવું? (જવાબ કારણ સાથે લખો)","ગોળ ફેરવો"],["પરિસ્થિતિ : दक्षिणपादः વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["\"पादम्\" એટલે? (જવાબ કારણ સાથે લખો)","પગ"],["પરિસ્થિતિ : वामपादः વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : दक्षिणहस्तः તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["\"सर्वे\" એટલે? (જવાબ કારણ સાથે લખો)","બધા"],["\"दक्षिण\" નો વિરોધી? (જવાબ કારણ સાથે લખો)","वाम"],["પરિસ્થિતિ : वामपादः તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["\"पुरः\" એટલે? (જવાબ કારણ સાથે લખો)","આગળ"],["\"खेलामः\" – બહુવચન કે એકવચન? (જવાબ કારણ સાથે લખો)","બહુવચન (અમે)"]]},{"y":"પ્રયોગ: અનુમાન-અવલોકન-તારણ","q":[["दक्षिणपादः વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["પ્રયોગ/અવલોકન : नियमितः व्यायामः – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : શરીર સ્વસ્થ"],["वामपादः ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["खेलामः વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["दक्षिणहस्तः નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["दक्षिणपादः વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["પ્રયોગ/અવલોકન : दक्षिणपादं पुरस्कुरु – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : જમણો પગ આગળ થાય"],["પ્રયોગ/અવલોકન : मन्दं भ्रामय – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : સરળ વ્યાયામ"],["खेलामः વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["दक्षिणहस्तः વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["પ્રયોગ/અવલોકન : सर्वे मिलित्वा खेलामः – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : આનંદ વધે"],["सर्वाङ्गम् વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["भ्रामय ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["वामहस्तः વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["खादामः નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["खेलामः વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["वामपादः વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["खेलामः ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["दक्षिणपादः નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["सर्वाङ्गम् નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["खादामः ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["सर्वाङ्गम् વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["दक्षिणहस्तः વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["दक्षिणपादः વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["पुरस्कुरु વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["वामहस्तः ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["वामहस्तः વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["वामपादः નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["भ्रामय નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["पुरस्कुरु વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"]]},{"y":"ચિંતન/સ્વમૂલ્યાંકન","q":[["ચિંતન : 'અભિનય ગીત કેમ?' – મેં શું સમજ્યું?","શબ્દો સહેલાઈથી યાદ રહે."],["ચિંતન : भ्रामय વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : 'વ્યાયામ ધીમે કેમ?' – મેં શું સમજ્યું?","ઈજા ન થાય."],["ચિંતન : सर्वाङ्गम् સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : पुरस्कुरु વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : सर्वाङ्गम् ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : 'સાથે રમવાથી શું?' – મેં શું સમજ્યું?","એકતા અને આનંદ."],["ચિંતન : भ्रामय ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : वामहस्तः સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणहस्तः ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : खेलामः વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : भ्रामय વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणहस्तः સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : खेलामः સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : खादामः ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : खेलामः ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : खादामः વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : सर्वाङ्गम् વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : वामपादः વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : वामहस्तः વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : पुरस्कुरु સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : वामपादः સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : खादामः સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : वामहस्तः ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणहस्तः વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणपादः ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणपादः વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : दक्षिणपादः વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : पुरस्कुरु વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : वामपादः વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"]]}],"tp":[[0,24],[0,26],[1,19],[1,23],[2,5],[2,22],[3,13],[3,21],[4,16],[4,21],[5,12],[5,17],[6,4],[6,7],[7,3],[7,24],[8,3],[8,21],[9,16],[9,25],[10,9],[10,11],[11,6],[11,24],[12,11],[12,20],[13,7],[13,14],[14,0],[14,13]],"pr":[[1,3],[4,6],[7,9],[10,12],[13,15],[16,18],[19,21],[22,24],[25,27],[28,30],[31,33],[34,36],[37,39],[40,42],[43,45]],"p":["🕉️📜🪔🎶⭐","संस्कृतं पठामः"]},{"no":"3","t":"करोमि","q":[]},{"no":"4","t":"प्रहेलिकाः","q":[]},{"no":"5","t":"मम विद्यालयः","q":[]},{"no":"6","t":"भवतु भारतम्","q":[]},{"no":"7","t":"सुभाषितानि","q":[]},{"no":"8","t":"जन्मदिनोत्सवः","q":[]},{"no":"9","t":"सूक्तयः","q":[]}]},"crit":{"બહુવિકલ્પી પ્રશ્ન (MCQ)":"અવધારણા સમજ અને ગેરસમજનું નિદાન.","બહુ-પસંદગી પ્રશ્ન":"એકથી વધુ જવાબની સૂચના સ્પષ્ટ.","ખાલી જગ્યા/પરિભાષા":"પરિભાષા અને એકમોની ચોકસાઈ.","નિવેદન તપાસો અને સુધારો":"સમજ અને ખોટી માન્યતા સુધારવાની ક્ષમતા.","ટૂંકા જવાબ (3-5 વાક્ય)":"વિષયની ચોકસાઈ અને યોગ્ય ઉદાહરણ.","વિસ્તૃત/રચનાત્મક જવાબ":"ક્રમ, પુરાવા/ઉદાહરણ અને સ્પષ્ટતા.","કારણ-પરિણામ અને તારણ":"તાર્કિક કડી અને સંતુલિત જવાબ.","તુલનાત્મક કોષ્ટક":"તુલનાના યોગ્ય માપદંડ.","ગણિતીય/જીવન આધારિત સમસ્યા":"પદ્ધતિ, ગણતરી, એકમ અને તાર્કિકતા.","આકૃતિ દોરો અને લેબલ કરો":"લેબલની ચોકસાઈ અને આવશ્યક ભાગો.","નકશો/સમયરેખા/સ્ત્રોત આધારિત":"સ્ત્રોતમાંથી સાચી માહિતી મેળવવી.","કોષ્ટક/ગ્રાફનું અર્થઘટન":"ડેટા સમજ અને યોગ્ય નિષ્કર્ષ.","કેસ/પરિસ્થિતિ આધારિત પ્રશ્ન":"જ્ઞાનનો નવી પરિસ્થિતિમાં ઉપયોગ.","પ્રયોગ: અનુમાન-અવલોકન-તારણ":"પ્રયોગની સલામતી અને પુરાવા આધારિત તારણ.","ચિંતન/સ્વમૂલ્યાંકન":"પ્રામાણિક ચિંતન અને આગળના શીખવાના લક્ષ્ય."}};</script>
+<script>
+/* ===== ધોરણ અને વિષયની માહિતી ===== */
+const STDS=[
+ {k:'bv',n:'બાલવાટિકા',s:'બા',c:'#db2777'},{k:'1',n:'ધોરણ 1',s:'1',c:'#ea580c'},{k:'2',n:'ધોરણ 2',s:'2',c:'#ca8a04'},
+ {k:'3',n:'ધોરણ 3',s:'3',c:'#16a34a'},{k:'4',n:'ધોરણ 4',s:'4',c:'#0d9488'},{k:'5',n:'ધોરણ 5',s:'5',c:'#0284c7'},
+ {k:'6',n:'ધોરણ 6',s:'6',c:'#4f46e5'},{k:'7',n:'ધોરણ 7',s:'7',c:'#7c3aed'},{k:'8',n:'ધોરણ 8',s:'8',c:'#be123c'}];
+const SUBJ={guj:['ગુજરાતી','#2563eb','📚'],mat:['ગણિત','#ea580c','🔢'],env:['પર્યાવરણ','#16a34a','🌳'],sci:['વિજ્ઞાન','#0d9488','🔬'],ss:['સામાજિક વિજ્ઞાન','#7c3aed','🌏'],eng:['અંગ્રેજી','#0284c7','🔤'],hin:['હિન્દી','#db2777','📖'],san:['સંસ્કૃત','#b45309','🕉️']};
+const READY=window.READY||{}; /* કયા ધોરણની માહિતી તૈયાર છે */
+const IDX=window.IDX||{};     /* ડાબા મેનુ માટે પાઠની યાદી */
+const SITE='https://sanju13787-boop.github.io/prernapushp/quiz/';
+const DATA={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=['ક','ખ','ગ','ઘ'];
+const pad=n=>String(n).padStart(2,'0');
+const WAI='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>';
+const SIGN='\n— Created By સંજય કતબા';
+
+/* ===== શાળાનું નામ (ઉપકરણમાં સાચવાય) ===== */
+let SCHOOL='';try{SCHOOL=localStorage.getItem('qz_school')||''}catch(e){}
+
+/* ===== WhatsApp પર લખાણ/લિંક મોકલવી ===== */
+function share(text){
+ const whatsappUrl="https://wa.me/?text="+encodeURIComponent(text);
+ const w=window.open(whatsappUrl,"_blank","noopener,noreferrer");
+ if(!w) location.href=whatsappUrl; /* popup બંધ હોય તો એ જ ટૅબમાં ખોલો */
+}
+/* ===== WhatsApp પર સીધી PDF ફાઇલ મોકલવી =====
+ મોબાઇલમાં ફોનનું "Share" ખૂલે છે, તેમાં WhatsApp પસંદ કરતાં PDF ફાઇલ જ જાય છે.
+ પ્રકારની PDF : પાઠની "બધા પ્રશ્નો" PDF માંથી તે પ્રકારનાં પાન બ્રાઉઝરમાં જ કાઢીને (pdf-lib) બનાવાય છે.
+ જે ઉપકરણ ફાઇલ શેર ન કરી શકે (કમ્પ્યુટર), ત્યાં WhatsApp માં PDF ની લિંક જાય છે. */
+const absUrl=u=>/^https?:/.test(u)?u:(location.protocol==='file:'?SITE+u:new URL(u,location.href).href);
+const BUF={};
+async function pdfBuf(url){if(!BUF[url]){const r=await fetch(absUrl(url));if(!r.ok)throw new Error('fetch');BUF[url]=await r.arrayBuffer()}return BUF[url]}
+function loadLib(){return window.PDFLib?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'||window.SOLO?SITE:'')+'js/pdf-lib.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function pdfBlob(url,range){
+ const buf=await pdfBuf(url);
+ if(!range) return new Blob([buf],{type:'application/pdf'});
+ await loadLib();
+ const src=await PDFLib.PDFDocument.load(buf),out=await PDFLib.PDFDocument.create(),idx=[];
+ for(let p=range[0];p<=range[1];p++)idx.push(p-1);
+ (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+ return new Blob([await out.save()],{type:'application/pdf'});
+}
+let READYFILE=null; /* શેર માટે તૈયાર ફાઇલ (ફોન બીજી વાર દબાવવાનું કહે ત્યારે) */
+async function sharePdf(btn,url,name,caption,range){
+ const old=btn.dataset.old||btn.innerHTML;btn.dataset.old=old;
+ if(READYFILE&&READYFILE.btn===btn){const f=READYFILE.file;READYFILE=null;btn.innerHTML=old;
+  try{await navigator.share({files:[f],title:name,text:caption})}catch(e){}return}
+ btn.innerHTML='⏳ PDF તૈયાર થાય છે…';btn.disabled=true;
+ const linkText=caption+'\n\n📄 PDF : '+absUrl(url)+(range?`\n(પાન ${range[0]} થી ${range[1]})`:'')+SIGN;
+ try{
+  if(navigator.canShare&&navigator.share){
+   const f=new File([await pdfBlob(url,range)],name,{type:'application/pdf'});
+   if(navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:name,text:caption});btn.innerHTML=old}
+    catch(e){ if(e.name==='NotAllowedError'){READYFILE={btn,file:f};btn.innerHTML='📤 PDF તૈયાર – ફરી દબાવો'} else btn.innerHTML=old }
+    return;
+   }
+  }
+  btn.innerHTML=old;share(linkText);
+ }catch(e){btn.innerHTML=old;share(linkText)}
+ finally{btn.disabled=false}
+}
+async function viewPdf(url,range){
+ if(!range){window.open(absUrl(url),'_blank');return}
+ const w=window.open('','_blank');if(w)w.document.write('<p style="font:20px sans-serif;padding:20px">⏳ PDF તૈયાર થાય છે…</p>');
+ try{const u=URL.createObjectURL(await pdfBlob(url,range));if(w)w.location.href=u;else location.href=u}catch(e){if(w)w.location.href=absUrl(url)}
+}
+
+/* ===== ધોરણની માહિતી લોડ કરવી (data/<std>.js) ===== */
+function loadStd(k){
+ return new Promise((res,rej)=>{
+  if(DATA[k]) return res(DATA[k]);
+  if(window['QZ_'+k]){DATA[k]=window['QZ_'+k];return res(DATA[k])} /* એક-પાઠ ફાઇલમાં માહિતી અંદર જ છે */
+  const s=document.createElement('script');s.src='data/'+k+'.js?v='+(window.VER||1);
+  s.onload=()=>{DATA[k]=window['QZ_'+k];res(DATA[k])};
+  s.onerror=()=>rej();document.head.appendChild(s);
+ });
+}
+
+/* ===== નિશ્ચિત ક્રમે મિશ્રણ ===== */
+function seeded(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function shuffled(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== ડાબી બાજુનું મેનુ : ધોરણ → વિષય → પાઠ ===== */
+function sideMenu(cur){
+ let h=`<a class="sh ${!cur.k?'on':''}" href="#/">🏠 હોમ</a>`;
+ STDS.forEach(s=>{
+  const ix=IDX[s.k];
+  if(!ix){h+=`<div class="ss off"><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}<small>ટૂંક સમયમાં</small></div>`;return}
+  h+=`<details class="ss" ${cur.k===s.k?'open':''}><summary><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}</summary>`;
+  Object.entries(ix).forEach(([sk,ls])=>{
+   h+=`<div class="sb" style="color:${SUBJ[sk][1]}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</div>`;
+   ls.forEach(([no,t,ok],i)=>{
+    const on=cur.k===s.k&&cur.sk===sk&&cur.i===i;
+    h+=ok?`<a class="sl ${on?'on':''}" href="#/l/${s.k}/${sk}/${i}">${no?no+'. ':''}${esc(t)}</a>`:`<span class="sl off">${no?no+'. ':''}${esc(t)}</span>`;
+   });
+  });
+  h+='</details>';
+ });
+ $('#side').innerHTML=h;
+ const on=$('#side .sl.on');if(on&&innerWidth>900)on.scrollIntoView({block:'nearest'});
+}
+function closeSide(){document.body.classList.remove('sideopen')}
+$('#mbtn').onclick=()=>document.body.classList.toggle('sideopen');
+$('#shade').onclick=closeSide;
+$('#bshare').onclick=()=>{const u=SITE,t='પ્રેરણાપુષ્પ – ગૃહકાર્ય, MCQ ક્વિઝ અને એકમ કસોટી\n'+u;if(navigator.share)navigator.share({title:'પ્રેરણાપુષ્પ',text:t,url:u}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
+
+/* ===== રૂટ ===== */
+window.addEventListener('hashchange',route);
+function route(){
+ if(window.SOLO&&!/^#\/[lq]\//.test(location.hash)){location.hash=window.SOLO;return}
+ const p=location.hash.replace(/^#\/?/,'').split('/');
+ window.scrollTo(0,0);closeSide();
+ document.body.classList.toggle('kid',p[0]==='q');
+ if(p[0]==='s'&&p[1]){sideMenu({k:p[1]});return stdPage(p[1])}
+ if(p[0]==='l'&&p[3]){sideMenu({k:p[1],sk:p[2],i:+p[3]});return lessonPage(p[1],p[2],+p[3],p[4]||'')}
+ if(p[0]==='q'&&p[3]) return kidQuiz(p[1],p[2],+p[3]);
+ sideMenu({});home(/gradeSection/.test(location.hash)?'std':/studySection/.test(location.hash)?'study':'');
+}
+
+let HS={k:null,sk:null};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2400)}
+function navOn(n){document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('active',a.dataset.n===n))}
+function home(goto){
+ const ready=STDS.filter(s=>IDX[s.k]);
+ if(!HS.k||!IDX[HS.k]) HS.k=(ready[0]||STDS[0]).k;
+ const tot=Object.values(READY).reduce((a,b)=>a+b,0);
+ let h=`<section class="hero"><div class="eyebrow">✨ શૈક્ષણિક વર્ષ 2026-27 · દ્વિતીય સત્ર</div>
+ <h2>ચાલો રમતાં રમતાં શીખીએ!</h2>
+ <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), 30 MCQ ઓનલાઇન ક્વિઝ અને 30 ગુણની એકમ કસોટી.</p>
+ <a class="hero-btn" href="#/#gradeSection">મારું ધોરણ પસંદ કરો →</a></section>
+ <div class="search"><span>⌕</span><input id="searchBox" placeholder="પાઠ, વિષય કે ધોરણ શોધો..."><button id="sbtn">શોધો</button></div>
+ <section class="stats">
+  <div class="stat"><div class="i">🎒</div><div><strong>${ready.length}</strong><small>ધોરણો તૈયાર</small></div></div>
+  <div class="stat"><div class="i">📖</div><div><strong>${tot}</strong><small>અભ્યાસ પાઠ</small></div></div>
+  <div class="stat"><div class="i">🎯</div><div><strong>30</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
+  <div class="stat"><div class="i">📝</div><div><strong>30</strong><small>ગુણની કસોટી</small></div></div>
+ </section>
+ <section class="section" id="gradeSection"><div class="section-head"><h2>📚 ધોરણ પસંદ કરો</h2><small>ધોરણ પર ટચ કરો</small></div><div class="grades">`;
+ STDS.forEach(s=>{const r=READY[s.k];
+  h+=`<button class="grade ${HS.k===s.k?'active':''} ${r?'':'off'}" data-k="${s.k}" style="--c:${s.c}"><span class="gnum">${s.s}</span><span class="gname"><b>${s.n}</b><small>${r?r+' પાઠ':'ટૂંક સમયમાં'}</small></span><span class="arrow">›</span></button>`});
+ h+=`</div></section><section class="section" id="studySection"><div class="section-head"><h2 id="studyTitle"></h2><small>પસંદગી કરો</small></div>
+ <div class="panel"><div class="subjects" id="subjects"></div><div class="lesson-list" id="lessonList"></div></div></section>
+ <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 30 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
+ $('#view').innerHTML=h;navOn(goto==='study'?'study':goto==='std'?'std':'home');
+ document.querySelectorAll('.grade').forEach(b=>b.onclick=()=>{if(!IDX[b.dataset.k]){toast('આ ધોરણની સામગ્રી ટૂંક સમયમાં ઉમેરાશે.');return}
+  HS.k=b.dataset.k;HS.sk=null;document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===b));renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'})});
+ const doS=()=>searchItems($('#searchBox').value);$('#sbtn').onclick=doS;$('#searchBox').onkeydown=e=>{if(e.key==='Enter')doS()};
+ renderStudy();
+ if(goto) setTimeout(()=>$(goto==='std'?'#gradeSection':'#studySection').scrollIntoView({behavior:'smooth'}),60);
+}
+function renderStudy(q){
+ const st=STDS.find(s=>s.k===HS.k),ix=IDX[HS.k]||{},sks=Object.keys(ix);
+ if(!HS.sk||!ix[HS.sk]) HS.sk=sks[0];
+ $('#studyTitle').textContent='📘 '+st.n+' – વિષય';
+ $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</button>`).join('');
+ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{HS.sk=b.dataset.sk;renderStudy()});
+ lessonCards(HS.k,HS.sk,ix[HS.sk]||[]);
+}
+function lessonCards(k,sk,ls,label){
+ const st=STDS.find(s=>s.k===k);
+ let h='';
+ ls.forEach((x,j)=>{const [no,t,ok]=x,i=x[3]!==undefined?x[3]:j,kk=x[4]||k,s2=x[5]||sk,st2=STDS.find(s=>s.k===kk);
+  if(!ok){h+=`<article class="lesson wait"><div class="lesson-head"><span class="lnum">${esc(no||i+1)}</span><span class="ltitle"><b>${esc(t)}</b><small>ટૂંક સમયમાં ઉમેરાશે</small></span></div></article>`;return}
+  const base=`#/l/${kk}/${s2}/${i}`;
+  h+=`<article class="lesson"><a class="lesson-head" href="${base}"><span class="lnum">${esc(String(no||i+1).padStart(2,'0'))}</span><span class="ltitle"><b>${esc(t)}</b><small>${st2.n} · ${SUBJ[s2][0]}</small></span><span class="lem">${SUBJ[s2][2]}</span></a>
+  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 30 MCQ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
+ $('#lessonList').innerHTML=h||'<div class="note">આ વિષયના પાઠ ટૂંક સમયમાં ઉમેરાશે.</div>';
+}
+function searchItems(q){q=(q||'').trim();if(!q)return;
+ const si=STDS.findIndex(s=>s.n.includes(q)||s.s===q);
+ if(si>=0&&IDX[STDS[si].k]){HS.k=STDS[si].k;HS.sk=null;home('study');return}
+ for(const [sk,v] of Object.entries(SUBJ)) if(v[0].includes(q)&&IDX[HS.k]&&IDX[HS.k][sk]){HS.sk=sk;renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'});return}
+ const res=[];STDS.forEach(s=>Object.entries(IDX[s.k]||{}).forEach(([sk,ls])=>ls.forEach((x,i)=>{if(x[1].includes(q))res.push([x[0],x[1],x[2],i,s.k,sk])})));
+ if(!res.length){toast('શોધ માટે પરિણામ મળ્યું નથી.');return}
+ $('#studyTitle').textContent='🔎 "'+q+'" – '+res.length+' પાઠ';$('#subjects').innerHTML='';lessonCards(HS.k,HS.sk,res.slice(0,40));$('#studySection').scrollIntoView({behavior:'smooth'});
+}
+async function stdPage(k){HS.k=k;HS.sk=null;home('study')}
+
+/* ===== પાઠનું પોસ્ટર : વિષયનો ખ્યાલ આપે તેવાં ચિત્રો ===== */
+function posterHtml(info){
+ const p=info.l.p||['⭐🌈⭐',''],em=[...new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(p[0])].map(x=>x.segment);
+ return `<div class="poster" style="--pc:${SUBJ[info.sk][1]}">
+  <div class="pe">${em.map((e,j)=>`<span style="animation-delay:${j*.25}s">${e}</span>`).join('')}</div>
+  <div class="pt"><small>${info.std} · ${SUBJ[info.sk][2]} ${info.sub}</small><b>${esc(info.unit)}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</div></div>`;
+}
+
+/* ===== પાઠ પાનું ===== */
+let ST={};
+function lessonInfo(D,k,sk,i){const st=STDS.find(s=>s.k===k),l=D.les[sk][i];
+ return l&&{k,sk,i,std:st.n,sub:SUBJ[sk][0],unit:(l.no?l.no+'. ':'')+l.t,l,crit:D.crit||{},pb:(location.protocol==='file:'||window.SOLO?SITE:'')+`pdf/${k}-${sk}-${i+1}`}}
+async function lessonPage(k,sk,i,tab){
+ let D;try{D=await loadStd(k)}catch(e){return home()}
+ const info=lessonInfo(D,k,sk,i);
+ if(!info||!info.l.q||!info.l.q.length) return stdPage(k);
+ const l=info.l,key=k+'/'+sk+'/'+i;
+ if(!tab) tab=l.b?'bank':'hw';
+ if(ST.key!==key) ST={key,hw:{},ts:{},done:false,chk:{}};
+ let h=`<p class="crumb"><a href="#/">હોમ</a> › <a href="#/s/${k}">${info.std}</a> › ${info.sub}</p>
+ ${posterHtml(info)}
+ <div class="head">
+ <div class="meta"><span>ધોરણ : <b>${info.std}</b></span><span>વિષય : <b>${info.sub}</b></span><span>સત્ર : <b>દ્વિતીય, 2026-27</b></span></div>
+ <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (સંદેશમાં આવશે)" value="${esc(SCHOOL)}"></div>
+ <div class="tabs">
+  ${l.b?`<button data-t="bank">📚 પ્રકારવાર પ્રશ્નો</button>`:''}
+  <button data-t="hw">🎯 30 MCQ ઓનલાઇન ક્વિઝ</button>
+  <button data-t="ts">📝 30 ગુણની એકમ કસોટી</button>
+  <button data-t="key">🔑 શિક્ષક : જવાબ કુંજી</button>
+ </div>
+ ${l.lo&&l.lo.length?`<details class="lo noprint"><summary>🎯 અધ્યયન નિષ્પત્તિ (${l.lo.length})</summary>${l.lo.map(([c,t])=>`<div><b>${esc(c)}</b> ${esc(t)}</div>`).join('')}</details>`:''}
+ </div><div id="body"></div>`;
+ $('#view').innerHTML=h;
+ $('#sch').addEventListener('change',e=>{SCHOOL=e.target.value.trim();try{localStorage.setItem('qz_school',SCHOOL)}catch(_){}});
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.onclick=()=>{location.hash=`#/l/${k}/${sk}/${i}/${b.dataset.t}`}});
+ if(tab==='ts') (l.b?bankTestView(info):testView(info)); else if(tab==='key') keyView(info); else if(tab==='bank'&&l.b) bankView(info); else hwView(info);
+}
+function headText(info,title){
+ return (SCHOOL?`🏫 ${SCHOOL}\n`:'')+`${title}\nધોરણ : ${info.std} | વિષય : ${info.sub}\nએકમ : ${info.unit}`;
+}
+const fname=(info,part)=>`${info.std}_${info.sub}_${info.l.t}_${part}.pdf`.replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_');
+const quizLink=info=>(location.protocol==='file:'||window.SOLO?SITE:location.href.split('#')[0])+`#/q/${info.k}/${info.sk}/${info.i}`;
+
+/* ===== MCQ પ્રશ્ન કાર્ડ ===== */
+function optsHtml(q,qi){
+ const big=q.o.every(o=>[...o].length<=12&&/\p{Extended_Pictographic}/u.test(o));
+ return `<div class="opts ${big?'big':''}">`+q.o.map((o,j)=>`<button class="opt" data-q="${qi}" data-o="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')+'</div>';
+}
+function qHtml(q){const [a,b]=q.t.split('||');return esc(a)+(b?`<span class="em">${esc(b)}</span>`:'')}
+
+/* ===== 30 MCQ ઓનલાઇન ક્વિઝ =====
+ શિક્ષક "ક્વિઝની લિંક" WhatsApp પર મોકલે; બાળક લિંક ખોલી નામ લખી ક્વિઝ રમે અને પરિણામ શિક્ષકને મોકલે. */
+function quizCards(info,box,score,onDone){
+ const l=info.l,n=l.q.length;let h='';
+ l.q.forEach((q,qi)=>{h+=`<div class="card" id="c${qi}"><div class="ctop"><span class="id">${qi+1} / ${n}</span><span class="tag">${esc(q.y||'MCQ')}</span><span class="mk">1 ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,qi)}<div class="fbx"></div></div>`});
+ box.innerHTML=h;
+ const upd=()=>{const a=Object.keys(ST.hw).length,c=Object.entries(ST.hw).filter(([qi,o])=>l.q[qi].a===o).length;
+  score.innerHTML=`જવાબ આપ્યા : <b>${a}/${n}</b> · સાચા ⭐ <b>${c}</b> · ખોટા <b>${a-c}</b>`;if(a===n)onDone(c,n)};
+ const paint=qi=>{const card=$('#c'+qi),o=ST.hw[qi],q=l.q[qi];if(o===undefined)return;
+  card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+  card.querySelector('.fbx').innerHTML=o===q.a?`<div class="fb ok">સાચો જવાબ! ${esc(q.e||'')}</div>`:`<div class="fb bad">સાચો જવાબ : (${L[q.a]}) ${esc(q.o[q.a])}. ${esc(q.e||'')}</div>`;};
+ Object.keys(ST.hw).forEach(paint);upd();
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(ST.hw[qi]!==undefined)return;ST.hw[qi]=+b.dataset.o;paint(qi);upd();
+  const nx=$('#c'+(qi+1));if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),700)});
+}
+function resultHtml(c,n){return `<div class="result"><div class="big">${c} / ${n}</div><div style="font-size:30px">${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}</div><div>${c>=27?'🏆 ઉત્તમ! શાબાશ!':c>=21?'👏 ખૂબ સરસ!':c>=15?'🙂 સારું! થોડું ફરી શીખીએ.':'📖 ફરી પ્રયત્ન કરીએ!'}</div></div>`}
+function hwView(info){
+ const link=quizLink(info);
+ let h=`<div class="linkbox noprint"><b>🔗 બાળકો માટે ઓનલાઇન ક્વિઝની લિંક</b>
+ <div class="lk">${esc(link)}</div>
+ <div class="bar"><button class="btn wa" id="shL">${WAI} ક્વિઝની લિંક WhatsApp પર મોકલો</button><button class="btn" id="cpL">📋 લિંક કૉપી કરો</button><a class="btn pr" style="text-decoration:none" href="${esc(link)}" target="_blank">▶️ ક્વિઝ ખોલો</a></div>
+ <small>બાળક લિંક ખોલી પોતાનું નામ લખે, 30 પ્રશ્નો રમે અને છેલ્લે પરિણામ WhatsApp પર શિક્ષકને મોકલે.</small></div>
+ <div class="score noprint" id="sc"></div><div class="bar noprint"><button class="btn" id="reset">↺ ફરીથી શરૂ કરો</button></div><div id="qz"></div><div id="res"></div>`;
+ $('#body').innerHTML=h;
+ $('#shL').onclick=()=>share((SCHOOL?`🏫 ${SCHOOL}\n`:'')+`🎯 આજની ઓનલાઇન ક્વિઝ (30 પ્રશ્નો)\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\n\n👇 લિંક ખોલો, નામ લખો અને ક્વિઝ રમો :\n${link}`+SIGN);
+ $('#cpL').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('#cpL').textContent='✔ કૉપી થઈ'};
+ $('#reset').onclick=()=>{ST.hw={};hwView(info)};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{$('#res').innerHTML=resultHtml(c,n)});
+}
+/* બાળકનું ક્વિઝ પાનું (લિંક દ્વારા) : ફક્ત ક્વિઝ, શિક્ષક ટૅબ વગર */
+async function kidQuiz(k,sk,i){
+ let D;try{D=await loadStd(k)}catch(e){$('#view').innerHTML='<p class="warn">ક્વિઝ લોડ ન થઈ. ઇન્ટરનેટ તપાસી ફરી ખોલો.</p>';return}
+ const info=lessonInfo(D,k,sk,i);if(!info)return home();
+ const key='q'+k+sk+i;if(ST.key!==key)ST={key,hw:{}};
+ let nm='';try{nm=localStorage.getItem('qz_name')||''}catch(e){}
+ $('#view').innerHTML=`${posterHtml(info)}
+ <div class="head"><div class="school"><span>🧒 તારું નામ :</span><input id="knm" placeholder="અહીં તારું નામ લખ" value="${esc(nm)}"></div>
+ ${k==='bv'||k==='1'||k==='2'?'<div class="note">👩‍🏫 વાલી પ્રશ્ન વાંચી સંભળાવે, બાળક સાચો જવાબ દબાવે.</div>':''}</div>
+ <div class="score" id="sc"></div><div id="qz"></div><div id="res"></div>`;
+ $('#knm').onchange=e=>{try{localStorage.setItem('qz_name',e.target.value.trim())}catch(_){}};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{
+  $('#res').innerHTML=resultHtml(c,n)+`<div class="bar" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ શિક્ષકને WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>{const wrong=info.l.q.map((q,qi)=>ST.hw[qi]===q.a?null:qi+1).filter(Boolean);
+   share(`🎯 ઓનલાઇન ક્વિઝ – પરિણામ\nનામ : ${$('#knm').value.trim()||'—'}\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\nગુણ : ${c} / ${n} ${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}\n${wrong.length?'ખોટા પ્રશ્ન નંબર : '+wrong.join(', '):'બધા જવાબ સાચા! 🏆'}`+SIGN)};
+  setTimeout(()=>$('#res').scrollIntoView({behavior:'smooth'}),800)});
+}
+
+/* ===== 30 ગુણની MCQ કસોટી (પ્રશ્નબેંક ન હોય તેવા પાઠ માટે) =====
+ બાલવાટિકા, ધોરણ 1-2 : 30 × 1 ; ધોરણ 3-8 : 10 × 1 + 10 × 2 = 30 */
+function testPlan(info){
+ const l=info.l,seed=info.k+info.sk+info.i,n=l.q.length,idx=l.q.map((_,i)=>i);
+ if(['bv','1','2'].includes(info.k)) return {order:shuffled(idx,seed),marks:idx.map(()=>1)};
+ const h=Math.ceil(n/2);
+ const A=shuffled(idx.slice(0,h),seed+'A').slice(0,10).sort((x,y)=>x-y);
+ const B=shuffled(idx.slice(h),seed+'B').slice(0,10).sort((x,y)=>x-y);
+ return {order:A.concat(B),marks:A.map(()=>1).concat(B.map(()=>2))};
+}
+function testView(info){
+ const l=info.l,{order,marks}=testPlan(info),total=marks.reduce((a,b)=>a+b,0);
+ let h=`<div class="bar"><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF તરીકે સાચવો</button><button class="btn" id="rst">↺ નવી કસોટી</button></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : કસોટીના ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid">${SCHOOL?`<label>શાળા : <b>${esc(SCHOOL)}</b></label>`:''}<label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label>
+ <label>સમય : <b>${['bv','1','2'].includes(info.k)?'30 મિનિટ':'45 મિનિટ'}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>તારીખ : <input id="sdt"></label></div></div><div id="res"></div>`;
+ order.forEach((qi,ti)=>{const q=l.q[qi];
+  h+=`<div class="card" id="t${ti}"><div class="ctop"><span class="id">${ti+1}</span><span class="tag">મૂળ ID : અ-${pad(qi+1)}</span><span class="mk">${marks[ti]} ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,ti)}<div class="fbx"></div></div>`;});
+ h+=`<div class="bar noprint" style="justify-content:center"><button class="btn pr" id="sub">✅ કસોટી પૂર્ણ કરો અને ગુણ જુઓ</button></div>`;
+ $('#body').innerHTML=h;
+ const paintSel=()=>order.forEach((qi,ti)=>$('#t'+ti).querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',ST.ts[ti]===j)));
+ const showRes=()=>{let c=0;order.forEach((qi,ti)=>{const q=l.q[qi],o=ST.ts[ti],card=$('#t'+ti);
+   card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.remove('sel');b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+   if(o===q.a)c+=marks[ti];});
+  $('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN);
+  $('#res').scrollIntoView({behavior:'smooth'});};
+ if(ST.done) showRes(); else paintSel();
+ $('#body').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ST.done)return;ST.ts[+b.dataset.q]=+b.dataset.o;paintSel()});
+ $('#sub').onclick=()=>{if(ST.done)return;const left=order.length-Object.keys(ST.ts).length;
+  if(left&&!$('#sub').dataset.ask){$('#sub').dataset.ask=1;$('#sub').textContent=`⚠ ${left} પ્રશ્ન બાકી છે – છતાં પૂર્ણ કરવા ફરી દબાવો`;return}
+  ST.done=true;showRes()};
+ $('#rst').onclick=()=>{ST.ts={};ST.done=false;testView(info)};
+}
+
+/* ===== પ્રકારવાર પ્રશ્નો =====
+ દરેક પ્રશ્નપ્રકારના 30 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
+ WhatsApp પર સીધી PDF : દરેક પ્રકારની PDF અને પાઠના બધા પ્રશ્નોની PDF (pdfgen.py બનાવે છે). */
+const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
+function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
+function bankView(info){
+ const l=info.l,pb=info.pb,tot=l.b.reduce((a,s)=>a+s.q.length,0);
+ let h=`<div class="allpdf noprint"><div><b>📚 આ પાઠના બધા પ્રશ્નો</b><small>${l.b.length} પ્રકાર · ${tot} પ્રશ્નો</small></div>
+  <div class="bar"><button class="btn wa" data-pdf="all">${WAI} બધા પ્રશ્નોની PDF WhatsApp પર</button>
+  <a class="btn pr" style="text-decoration:none" href="${pb}-all.pdf" target="_blank">📄 PDF જુઓ</a>
+  <a class="btn gold" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">🔑 જવાબ સાથેની PDF (શિક્ષક)</a></div></div>
+ <div class="bar noprint"><button class="btn" id="ans">👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)</button></div>
+ ${info.k==='bv'?'<div class="note">👩‍🏫 બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.</div>':''}`;
+ l.b.forEach((sec,si)=>{
+  h+=`<details class="sec"><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
+  <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
+  <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
+  ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
+  ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div></div>`}).join('')}
+  </div></details>`;});
+ $('#body').innerHTML=h;
+ $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
+ $('#body').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{const v=b.dataset.pdf;
+  if(v==='all') sharePdf(b,`${pb}-all.pdf`,fname(info,'બધા_પ્રશ્નો'),headText(info,'📚 ગૃહકાર્ય – બધા પ્રકારવાર પ્રશ્નો'));
+  else {const si=+v;sharePdf(b,`${pb}-all.pdf`,fname(info,`પ્રકાર${si+1}`),headText(info,`📚 ગૃહકાર્ય – ${l.b[si].y} (${l.b[si].q.length} પ્રશ્નો)`),(l.pr||[])[si])}});
+ $('#body').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewPdf(`${pb}-all.pdf`,(l.pr||[])[+b.dataset.view]));
+ pdfBuf(`${pb}-all.pdf`).catch(()=>{}); /* પહેલેથી લાવી રાખો, જેથી શેર ઝડપી થાય */
+}
+
+/* ===== 30 ગુણની એકમ કસોટી : પ્રકારવાર પ્રશ્નોમાંથી (build વખતે નક્કી થયેલા l.tp) ===== */
+function bankTestView(info){
+ const l=info.l,pick=l.tp,pb=info.pb,total=pick.length;
+ let h=`<div class="allpdf noprint"><div><b>📝 એકમ કસોટી (30 ગુણ)</b><small>${total} પ્રશ્ન × 1 ગુણ · દરેક પ્રકારમાંથી</small></div>
+ <div class="bar"><button class="btn wa" id="shT">${WAI} કસોટીની PDF WhatsApp પર</button>
+ <a class="btn pr" style="text-decoration:none" href="${pb}-test.pdf" target="_blank">📄 કસોટી PDF જુઓ</a>
+ <a class="btn gold" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">🔑 કસોટીની જવાબ કુંજી PDF</a></div></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid"><label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>મેળવેલ ગુણ : <b id="got">—</b></label></div>
+ <p style="font-size:15px;color:var(--muted);margin:10px 0 0">${info.k==='bv'?'👩‍🏫 શિક્ષક દરેક પ્રવૃત્તિ બાળક પાસે કરાવે/પૂછે અને ✓ (1 ગુણ) કે ✗ (0 ગુણ) દબાવે. કુલ ગુણ આપોઆપ ગણાશે.':'શિક્ષક ✓/✗ દબાવી ગુણ આપી શકે.'}</p></div><div class="card">`;
+ let last=-1;
+ pick.forEach(([si,qi],ti)=>{const q=l.b[si].q[qi],[a,b]=q[0].split('||');
+  if(si!==last){h+=`<div class="tsec">${esc(l.b[si].y)}</div>`;last=si}
+  h+=`<div class="bq"><span class="id">${ti+1}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div style="font-size:13px;color:var(--muted)">મૂળ ID : ${bid(si,qi)} · 1 ગુણ</div></div>
+  <span class="chk noprint"><button data-c="${ti}:1" class="${ST.chk[ti]===1?'y':''}">✓</button><button data-c="${ti}:0" class="${ST.chk[ti]===0?'x':''}">✗</button></span></div>`;});
+ h+='</div><div id="res"></div>';
+ $('#body').innerHTML=h;
+ const upd=()=>{const v=Object.values(ST.chk),c=v.reduce((a,b)=>a+b,0);$('#got').textContent=v.length?`${c} / ${total} (${v.length} તપાસ્યા)`:'—';
+  if(v.length===total){$('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ વાલીને WhatsApp પર મોકલો</button></div>`;
+   $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN)}};
+ upd();
+ $('#body').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [ti,v]=b.dataset.c.split(':').map(Number);ST.chk[ti]=v;
+  b.parentNode.children[0].className=v===1?'y':'';b.parentNode.children[1].className=v===0?'x':'';upd()});
+ $('#shT').onclick=()=>sharePdf($('#shT'),`${pb}-test.pdf`,fname(info,'એકમ_કસોટી'),headText(info,'📝 એકમ કસોટી (30 ગુણ)'));
+}
+
+/* ===== શિક્ષક વિભાગ : જવાબ કુંજી (ડિફોલ્ટ છુપાયેલી) ===== */
+function dlHtml(info){return window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ</b> <a class="btn pr" style="display:inline-block;text-decoration:none;margin-left:8px" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>ડાઉનલોડ કરો</a>
+ <p style="font-size:14px;color:var(--muted);margin:8px 0 0">ફાઇલ સેવ થયા પછી તેના પર ટૅપ/ડબલ-ક્લિક કરો; બ્રાઉઝરમાં ખૂલશે. WhatsApp અને PDF માટે ઇન્ટરનેટ જોઈએ.</p></div>`}
+function keyView(info){
+ const l=info.l,pb=info.pb;
+ let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે.</div>
+ <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+ ${l.b?`<a class="btn" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">📄 પ્રકારવાર પ્રશ્નો + જવાબ PDF</a><a class="btn" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">📄 કસોટી જવાબ કુંજી PDF</a>`:''}</div><div id="kk" class="hide">`;
+ if(l.b){
+  h+=`<div class="card"><b>એકમ કસોટીની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>પ્રશ્ન</th><th>અપેક્ષિત જવાબ / ચકાસણી</th><th>ગુણ</th></tr>
+  ${l.tp.map(([si,qi],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>1</td></tr>`).join('')}
+  <tr><th colspan="4">કુલ</th><th>${l.tp.length}</th></tr></table></div>
+  <div class="card"><b>પ્રકારવાર પ્રશ્નો : મૂલ્યાંકન માપદંડ</b><table class="key"><tr><th>પ્રકાર</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.b.map(sec=>`<tr><td>${esc(sec.y)}</td><td>${esc(info.crit[sec.y]||'')}</td></tr>`).join('')}</table></div>`;
+ } else {
+  const {order,marks}=testPlan(info);
+  h+=`<div class="card"><b>એકમ કસોટી : કસોટી ક્રમ પ્રમાણે</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>જવાબ</th><th>ગુણ</th></tr>
+  ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>${marks[ti]}</td></tr>`).join('')}
+  <tr><th colspan="3">કુલ ગુણ</th><th>${marks.reduce((a,b)=>a+b,0)}</th></tr></table></div>`;
+ }
+ h+=`<div class="card"><b>30 MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>${qi+1}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div></div>`+dlHtml(info);
+ $('#body').innerHTML=h;
+ $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
+}
+route();
+</script>
+</body>
+</html>
