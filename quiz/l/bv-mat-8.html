@@ -277,19 +277,45 @@ function share(text){
 }
 /* ===== WhatsApp પર સીધી PDF ફાઇલ મોકલવી =====
  મોબાઇલમાં ફોનનું "Share" ખૂલે છે, તેમાં WhatsApp પસંદ કરતાં PDF ફાઇલ જ જાય છે.
+ પ્રકારની PDF : પાઠની "બધા પ્રશ્નો" PDF માંથી તે પ્રકારનાં પાન બ્રાઉઝરમાં જ કાઢીને (pdf-lib) બનાવાય છે.
  જે ઉપકરણ ફાઇલ શેર ન કરી શકે (કમ્પ્યુટર), ત્યાં WhatsApp માં PDF ની લિંક જાય છે. */
 const absUrl=u=>/^https?:/.test(u)?u:(location.protocol==='file:'?SITE+u:new URL(u,location.href).href);
-async function sharePdf(btn,url,name,caption){
- const old=btn.innerHTML;btn.innerHTML='⏳ PDF તૈયાર થાય છે…';btn.disabled=true;
+const BUF={};
+async function pdfBuf(url){if(!BUF[url]){const r=await fetch(absUrl(url));if(!r.ok)throw new Error('fetch');BUF[url]=await r.arrayBuffer()}return BUF[url]}
+function loadLib(){return window.PDFLib?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'||window.SOLO?SITE:'')+'js/pdf-lib.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function pdfBlob(url,range){
+ const buf=await pdfBuf(url);
+ if(!range) return new Blob([buf],{type:'application/pdf'});
+ await loadLib();
+ const src=await PDFLib.PDFDocument.load(buf),out=await PDFLib.PDFDocument.create(),idx=[];
+ for(let p=range[0];p<=range[1];p++)idx.push(p-1);
+ (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+ return new Blob([await out.save()],{type:'application/pdf'});
+}
+let READYFILE=null; /* શેર માટે તૈયાર ફાઇલ (ફોન બીજી વાર દબાવવાનું કહે ત્યારે) */
+async function sharePdf(btn,url,name,caption,range){
+ const old=btn.dataset.old||btn.innerHTML;btn.dataset.old=old;
+ if(READYFILE&&READYFILE.btn===btn){const f=READYFILE.file;READYFILE=null;btn.innerHTML=old;
+  try{await navigator.share({files:[f],title:name,text:caption})}catch(e){}return}
+ btn.innerHTML='⏳ PDF તૈયાર થાય છે…';btn.disabled=true;
+ const linkText=caption+'\n\n📄 PDF : '+absUrl(url)+(range?`\n(પાન ${range[0]} થી ${range[1]})`:'')+SIGN;
  try{
   if(navigator.canShare&&navigator.share){
-   const r=await fetch(absUrl(url));if(!r.ok)throw new Error('fetch');
-   const f=new File([await r.blob()],name,{type:'application/pdf'});
-   if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name,text:caption});return}
+   const f=new File([await pdfBlob(url,range)],name,{type:'application/pdf'});
+   if(navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:name,text:caption});btn.innerHTML=old}
+    catch(e){ if(e.name==='NotAllowedError'){READYFILE={btn,file:f};btn.innerHTML='📤 PDF તૈયાર – ફરી દબાવો'} else btn.innerHTML=old }
+    return;
+   }
   }
-  share(caption+'\n\n📄 PDF : '+absUrl(url)+SIGN);
- }catch(e){ if(e&&e.name==='AbortError')return; share(caption+'\n\n📄 PDF : '+absUrl(url)+SIGN); }
- finally{btn.innerHTML=old;btn.disabled=false}
+  btn.innerHTML=old;share(linkText);
+ }catch(e){btn.innerHTML=old;share(linkText)}
+ finally{btn.disabled=false}
+}
+async function viewPdf(url,range){
+ if(!range){window.open(absUrl(url),'_blank');return}
+ const w=window.open('','_blank');if(w)w.document.write('<p style="font:20px sans-serif;padding:20px">⏳ PDF તૈયાર થાય છે…</p>');
+ try{const u=URL.createObjectURL(await pdfBlob(url,range));if(w)w.location.href=u;else location.href=u}catch(e){if(w)w.location.href=absUrl(url)}
 }
 
 /* ===== ધોરણની માહિતી લોડ કરવી (data/<std>.js) ===== */
@@ -519,7 +545,7 @@ function bankView(info){
  l.b.forEach((sec,si)=>{
   h+=`<details class="sec"><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
   <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
-  <a class="btn pr" style="text-decoration:none;padding:6px 12px;font-size:14px" href="${pb}-t${pad(si+1)}.pdf" target="_blank">📄 PDF જુઓ</a></div>
+  <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
   ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
   ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div></div>`}).join('')}
   </div></details>`;});
@@ -527,7 +553,9 @@ function bankView(info){
  $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
  $('#body').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{const v=b.dataset.pdf;
   if(v==='all') sharePdf(b,`${pb}-all.pdf`,fname(info,'બધા_પ્રશ્નો'),headText(info,'📚 ગૃહકાર્ય – બધા પ્રકારવાર પ્રશ્નો'));
-  else {const si=+v;sharePdf(b,`${pb}-t${pad(si+1)}.pdf`,fname(info,`પ્રકાર${si+1}`),headText(info,`📚 ગૃહકાર્ય – ${l.b[si].y} (${l.b[si].q.length} પ્રશ્નો)`))}});
+  else {const si=+v;sharePdf(b,`${pb}-all.pdf`,fname(info,`પ્રકાર${si+1}`),headText(info,`📚 ગૃહકાર્ય – ${l.b[si].y} (${l.b[si].q.length} પ્રશ્નો)`),(l.pr||[])[si])}});
+ $('#body').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewPdf(`${pb}-all.pdf`,(l.pr||[])[+b.dataset.view]));
+ pdfBuf(`${pb}-all.pdf`).catch(()=>{}); /* પહેલેથી લાવી રાખો, જેથી શેર ઝડપી થાય */
 }
 
 /* ===== 30 ગુણની એકમ કસોટી : પ્રકારવાર પ્રશ્નોમાંથી (build વખતે નક્કી થયેલા l.tp) ===== */
