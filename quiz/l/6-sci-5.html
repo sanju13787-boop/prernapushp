@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<title>ગૃહકાર્ય અને એકમ કસોટી – દ્વિતીય સત્ર 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* ===== બાળમૈત્રી થીમ : તેજસ્વી રંગો, ગોળ ખૂણા, Baloo Bhai 2 ફૉન્ટ ===== */
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-400.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-600.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-gu-800.woff2) format('woff2');unicode-range:U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:BB;font-weight:400;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:600;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+@font-face{font-family:BB;font-weight:800;src:url(https://sanju13787-boop.github.io/prernapushp/quiz/fonts/bb-la-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+:root{
+ --bg:#fff8e7;--panel:#fff;--ink:#2b2350;--muted:#6b6490;--line:#f0e3c4;
+ --brand:#7c3aed;--deep:#4c1d95;--soft:#f3e8ff;--gold:#f59e0b;--goldbg:#fff4d6;
+ --ok:#16a34a;--okbg:#dcfce7;--bad:#e11d48;--badbg:#ffe4e6;--wa:#22c55e;--wad:#15803d;
+ --sky:#38bdf8;--pink:#f472b6;--orange:#fb923c;--green:#4ade80;--yellow:#facc15;
+ --shadow:0 4px 0 rgba(76,29,149,.10),0 10px 24px rgba(124,58,237,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(#ffe2a8 1.6px,transparent 1.6px);background-size:22px 22px;color:var(--ink);
+ font-family:BB,'Noto Sans Gujarati','Nirmala UI','Shruti',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+
+/* ===== ઉપરની પટ્ટી : મેઘધનુષ્ય ===== */
+header.top{background:linear-gradient(120deg,#7c3aed,#ec4899 45%,#fb923c 75%,#facc15);color:#fff;padding:14px 0 26px;position:relative;
+ border-radius:0 0 34px 34px;box-shadow:0 6px 0 #f59e0b33}
+header.top::after{content:"☁️ ⭐ 🌈 ⭐ ☁️";position:absolute;right:18px;bottom:4px;font-size:18px;opacity:.9;letter-spacing:6px}
+header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px}
+header.top a.home{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;flex:1}
+header.top .logo{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;flex:0 0 54px;box-shadow:0 4px 0 #0002;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+header.top h1{font-size:22px;margin:0;line-height:1.25;font-weight:800;text-shadow:0 2px 0 #0002}
+header.top small{display:block;opacity:.95;font-size:14px;font-weight:600}
+.crumb{font-size:15px;margin:14px 0 4px;color:var(--muted)}
+.crumb a{color:var(--brand);text-decoration:none;font-weight:600}
+
+/* ===== હોમ ===== */
+.hero{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:18px 20px;margin-top:16px;border:3px dashed #fcd34d}
+.hero h2{margin:0 0 4px;font-size:22px;color:var(--deep);font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.stds{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px;margin-top:20px}
+.std{background:var(--panel);border:0;border-radius:24px;box-shadow:var(--shadow);padding:14px 6px 12px;text-align:center;color:var(--ink);text-decoration:none;display:block;transition:transform .15s}
+.std:hover{transform:translateY(-4px) rotate(-1deg)}
+.std .c{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#fff;border:4px solid #fff;box-shadow:0 0 0 3px #0001,0 5px 0 #0002}
+.std b{display:block;font-size:17px;font-weight:800}
+.std span{font-size:13px;color:var(--muted)}
+.std.off{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+
+/* ===== વિષય અને પાઠ યાદી ===== */
+.subj{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+.subj h3{margin:0;padding:12px 18px;font-size:20px;color:#fff;font-weight:800}
+.les{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:2px dotted var(--line);color:var(--ink);text-decoration:none}
+.les:hover{background:#fffbeb}
+.les .n{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 38px;box-shadow:0 3px 0 #f59e0b}
+.les .t{flex:1;font-weight:600}
+.les .q{font-size:13.5px;color:var(--muted);font-weight:400}
+.les.wait{color:var(--muted)}
+.les.wait .q{color:var(--gold)}
+
+/* ===== પાઠ પાનું ===== */
+.head{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:16px 18px;margin-top:8px;border-top:8px solid var(--pink)}
+.head h2{margin:0;font-size:24px;color:var(--deep);line-height:1.3;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink);font-weight:800}
+.school{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.school input{flex:1;min-width:200px;border:2px solid var(--line);border-radius:14px;padding:7px 12px;font:inherit;font-size:16px;background:#fffdf5}
+.tabs{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{border:0;background:#fef3c7;border-radius:999px;padding:9px 16px;font-size:16px;color:var(--deep);font-weight:700;box-shadow:0 3px 0 #f59e0b55}
+.tabs button:nth-child(2){background:#e0f2fe;box-shadow:0 3px 0 #38bdf855}
+.tabs button:nth-child(3){background:#fce7f3;box-shadow:0 3px 0 #f472b655}
+.tabs button:nth-child(4){background:#dcfce7;box-shadow:0 3px 0 #4ade8055}
+.tabs button.on{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{border:0;border-radius:16px;padding:10px 16px;font-size:16px;background:var(--soft);color:var(--deep);font-weight:700;box-shadow:0 3px 0 #0001}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 3px 0 var(--wad)}
+.btn.pr{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.btn.gold{background:var(--yellow);color:#713f12;box-shadow:0 3px 0 #ca8a04}
+.btn:active,.wab:active,.tabs button:active{transform:translateY(2px)}
+.note{background:#ecfeff;border:2px dashed #67e8f9;border-radius:18px;padding:10px 14px;font-size:15.5px;margin:10px 0;color:#155e75}
+.warn{background:var(--badbg);border:2px solid #fda4af;color:var(--bad);border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700}
+
+/* ===== પ્રશ્ન કાર્ડ ===== */
+.card{background:var(--panel);border-radius:22px;box-shadow:var(--shadow);padding:14px 16px;margin:14px 0;break-inside:avoid;page-break-inside:avoid;border-left:8px solid var(--sky)}
+.card:nth-of-type(4n+1){border-left-color:var(--pink)}.card:nth-of-type(4n+2){border-left-color:var(--orange)}.card:nth-of-type(4n+3){border-left-color:var(--green)}
+.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.id{background:var(--brand);color:#fff;border-radius:12px;padding:1px 10px;font-weight:800}
+.tag{background:#e0f2fe;color:#075985;border-radius:12px;padding:1px 10px;font-weight:600}
+.mk{background:var(--goldbg);color:#92400e;border-radius:12px;padding:1px 10px;font-weight:700}
+.ctop .sp{flex:1}
+.wab{border:0;background:var(--wa);color:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;box-shadow:0 3px 0 var(--wad)}
+.wab svg,.btn svg{width:16px;height:16px;fill:#fff}
+.qt{font-size:20px;font-weight:700;margin:10px 0 8px;user-select:text}
+.qt .em{font-size:38px;letter-spacing:4px;line-height:1.4;display:block;margin-top:4px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opts.big{grid-template-columns:repeat(3,1fr)}
+.opt{border:3px solid #e9e3fb;background:#fff;border-radius:18px;padding:10px 12px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--ink);user-select:text;font-weight:600;transition:transform .1s}
+.opt:hover{transform:scale(1.03);border-color:#c4b5fd}
+.opts.big .opt{flex-direction:column;justify-content:center;text-align:center;font-size:30px;padding:10px 4px;line-height:1.25}
+.opts.big .opt .l{font-size:13px}
+.opt .l{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--deep);display:grid;place-items:center;font-size:14px;font-weight:800;flex:0 0 28px}
+.opt.sel{border-color:var(--brand);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:pop .3s}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{margin-top:8px;font-size:16px;border-radius:14px;padding:7px 12px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.ok::before{content:"🎉 "}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.bad::before{content:"💡 "}
+.score{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-radius:0 0 20px 20px;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:16px;font-weight:600}
+.score b{color:#fde68a}
+
+/* ===== કસોટી પત્રક ===== */
+.paper{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:16px;margin-top:12px;border:3px solid #fcd34d}
+.paper h3{text-align:center;margin:0 0 6px;color:var(--deep);font-size:22px;font-weight:800}
+.paper h3::before{content:"⭐ "}.paper h3::after{content:" ⭐"}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;font-size:16px}
+.pgrid label{display:flex;gap:6px;align-items:center}
+.pgrid input{flex:1;border:0;border-bottom:2px dashed #c4b5fd;font:inherit;font-size:16px;padding:2px 4px;background:transparent}
+.result{background:var(--okbg);border:3px solid var(--ok);border-radius:24px;padding:16px;text-align:center;margin:14px 0}
+.result .big{font-size:46px;font-weight:800;color:var(--ok)}
+
+/* ===== શિક્ષક જવાબ કુંજી ===== */
+.key{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px;margin-top:8px}
+.key th,.key td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.key th{background:#fef3c7;color:var(--deep)}
+
+footer{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+footer .card{display:inline-block;padding:12px 20px;border-left:0;border-top:6px solid var(--yellow)}
+footer b{color:var(--deep)}
+footer a{color:var(--brand);text-decoration:none}
+.lo{margin-top:10px;font-size:15px;background:#f0fdf4;border-radius:14px;padding:6px 12px;border:2px dashed #86efac}
+.lo summary{cursor:pointer;color:#166534;font-weight:700}
+.lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
+
+/* ===== પ્રકારવાર પ્રશ્નો ===== */
+.sec{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden;border:3px solid #fde68a}
+.sec:nth-of-type(5n+2){border-color:#bae6fd}.sec:nth-of-type(5n+3){border-color:#fbcfe8}.sec:nth-of-type(5n+4){border-color:#bbf7d0}.sec:nth-of-type(5n){border-color:#ddd6fe}
+.sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:800;color:var(--deep);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"👇";margin-left:auto}
+.sec[open]>summary::after{content:"👆"}
+.sec>summary .n{background:var(--orange);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;box-shadow:0 3px 0 #c2410c}
+.sec>summary small{color:var(--muted);font-weight:600}
+.sec .in{padding:0 14px 12px}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.crit{font-size:14.5px;color:#7c4a03;background:var(--goldbg);border-radius:14px;padding:6px 12px;margin-bottom:8px}
+.bq{border-top:2px dotted var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.bq .id{flex:0 0 auto;margin-top:3px;background:var(--sky)}
+.bq .tx{flex:1;user-select:text;font-weight:600}
+.bq .tx .em{font-size:32px;letter-spacing:3px;display:block}
+.bq .an{display:none;color:var(--ok);font-size:15px;margin-top:3px}
+.showans .bq .an{display:block}
+.chk{display:flex;gap:4px}.chk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:3px 11px;font-size:16px;font-weight:800}
+.chk button.y{background:var(--okbg);border-color:var(--ok)}.chk button.x{background:var(--badbg);border-color:var(--bad)}
+
+/* ===== ડાબું મેનુ ===== */
+.layout{display:flex;gap:18px;max-width:1240px;margin:0 auto;padding:0 14px}
+#view{flex:1;min-width:0;padding-bottom:30px}
+#side{flex:0 0 270px;position:sticky;top:10px;align-self:flex-start;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:10px;margin-top:16px;border:3px solid #fde68a}
+#side .sh{display:block;padding:8px 12px;border-radius:14px;color:var(--deep);text-decoration:none;font-weight:800}
+#side .ss{margin:4px 0}
+#side .ss>summary{list-style:none;cursor:pointer;padding:6px 8px;border-radius:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+#side .ss>summary::-webkit-details-marker{display:none}
+#side .ss>summary:hover,#side .sh:hover,#side .sh.on{background:#fef3c7}
+#side .ss.off{padding:6px 8px;display:flex;align-items:center;gap:8px;color:#a8a3c4;font-weight:700}
+#side .ss.off small{margin-left:auto;font-size:11.5px}
+#side .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;flex:0 0 30px}
+#side .sb{font-size:14px;font-weight:800;margin:8px 0 2px 12px}
+#side .sl{display:block;font-size:14.5px;padding:5px 10px 5px 22px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.35}
+#side .sl:hover{background:var(--soft)}
+#side .sl.on{background:var(--brand);color:#fff}
+#side .sl.off{color:#b5b0cf}
+header.top .menu{display:none;border:0;background:#fff3;color:#fff;font-size:26px;border-radius:14px;width:46px;height:46px}
+.shade{display:none}
+@media (max-width:900px){
+ header.top .menu{display:block}
+ #side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 24px 24px 0;transform:translateX(-105%);transition:transform .25s}
+ body.sideopen #side{transform:none}
+ body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+ .layout{display:block}
+}
+body.kid #side,body.kid header.top .menu{display:none}
+body.kid .layout{max-width:900px}
+
+/* ===== પાઠનું પોસ્ટર ===== */
+.poster{margin-top:8px;border-radius:28px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,var(--pc),#ec4899 55%,#fb923c);box-shadow:var(--shadow);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#fff2}
+.poster::after{content:"";position:absolute;left:30%;bottom:-60px;width:140px;height:140px;border-radius:50%;background:#fff1}
+.poster .pe{display:flex;flex-wrap:wrap;gap:4px;font-size:40px;background:#fff;border-radius:22px;padding:6px 10px;box-shadow:0 5px 0 #0002;max-width:100%}
+.poster .pe span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.poster .pt{flex:1;min-width:200px;z-index:1}
+.poster .pt small{display:block;font-weight:700;opacity:.95;font-size:15px}
+.poster .pt b{display:block;font-size:28px;line-height:1.2;font-weight:800;text-shadow:0 2px 0 #0003}
+.poster .pt i{display:inline-block;font-style:normal;background:#fff;color:var(--deep);border-radius:999px;padding:2px 14px;margin-top:6px;font-weight:700;font-size:16px}
+.les .pe{font-size:24px;letter-spacing:2px}
+.allpdf{background:linear-gradient(90deg,#fef3c7,#fce7f3,#e0f2fe);border-radius:24px;padding:12px 16px;margin:12px 0;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.allpdf b{font-size:19px;color:var(--deep);display:block}.allpdf small{color:var(--muted)}
+.allpdf .bar{margin:4px 0}
+.linkbox{background:#ecfeff;border:3px dashed #67e8f9;border-radius:24px;padding:12px 16px;margin:12px 0}
+.linkbox .lk{background:#fff;border-radius:12px;padding:6px 10px;font-size:13.5px;word-break:break-all;margin:6px 0;color:#0e7490;font-family:monospace}
+.linkbox small{color:#155e75}
+.tsec{font-weight:800;color:#fff;background:var(--orange);border-radius:999px;display:inline-block;padding:2px 14px;margin:12px 0 2px}
+@media (max-width:560px){.poster .pe{font-size:30px}.poster .pt b{font-size:23px}}
+
+@media (max-width:560px){
+ body{font-size:17px}
+ header.top::after{display:none}
+ .std .c{width:60px;height:60px;font-size:23px}
+ .stds{grid-template-columns:repeat(3,1fr);gap:10px}
+ .opts.big .opt{font-size:26px}
+ .qt{font-size:18.5px}
+}
+/* ===== પ્રિન્ટ : બટનો અને નેવિગેશન છુપાવો ===== */
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;font-size:13pt}
+ header.top,.crumb,.tabs,.bar,.wab,.school input,.score,.noprint,footer .soc,#side,.linkbox,.allpdf{display:none!important}
+ .layout{display:block}
+ .card,.head,.paper,.sec{box-shadow:none}
+ .opt{border-width:1px;padding:4px 8px}
+ .fb{display:none}
+}
+
+/* ===== નવી ડિઝાઇન : પ્રેરણાપુષ્પ મોબાઇલ વ્યૂ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+:root{--navy:#173b72;--navy2:#102c59;--blue:#2878d0;--ink:#1d2b45;--muted:#718098;--line:#e7edf5;--bg:#f4f7fc;--purple:#7658d8;
+ --brand:#2878d0;--deep:#173b72;--soft:#eaf3ff;--panel:#fff;--shadow:0 4px 14px #18365a0d}
+body{background:#eaf0f8;background-image:none;font-family:'Noto Sans Gujarati',BB,'Nirmala UI',sans-serif;font-size:15px;color:var(--ink);padding-bottom:84px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 35px #1725541a}
+header.top{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;border-radius:0;box-shadow:none;color:var(--ink)}
+header.top::after{display:none}
+header.top a.home{display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;color:inherit}
+header.top .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2878d0,#7658d8);display:grid;place-items:center;color:#fff;font-size:22px;flex:none;box-shadow:none;animation:none}
+header.top .brand b{display:block;font-size:17px;color:var(--navy);line-height:1.4}
+header.top .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+header.top .menu{display:block!important;border:0;background:#eef4fc;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:18px}
+.layout{display:block;max-width:none;padding:0}
+main#view{padding:14px 13px 22px}
+#side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s;border:0;box-shadow:0 0 30px #0003}
+body.sideopen #side{transform:none}
+body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+#side .sl.on{background:var(--navy)}
+.crumb{font-size:12px;margin:2px 0 8px}.crumb a{color:var(--blue)}
+.hero{background:linear-gradient(130deg,#173b72,#286bb5 62%,#7658d8);color:#fff;padding:20px 17px;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 9px 20px #173b7222;border:0;margin:0}
+.hero:after{content:"📚";position:absolute;right:12px;bottom:4px;font-size:60px;opacity:.24;transform:rotate(-10deg)}
+.hero .eyebrow{font-size:11px;color:#dcecff;margin-bottom:7px}
+.hero h2{font-size:22px;line-height:1.5;margin:0 0 7px;max-width:320px;color:#fff}
+.hero p{font-size:12.5px;line-height:1.8;color:#e8f1ff;margin:0;max-width:330px}
+.hero-btn{margin-top:13px;border:0;background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-size:12px;font-weight:800;display:inline-block;text-decoration:none}
+.search{margin:13px 0;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;box-shadow:0 3px 12px #18365a08}
+.search span{color:var(--muted);font-size:18px;padding-left:3px}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:13px;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px}
+.stat .i{width:36px;height:36px;background:#eaf3ff;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;color:var(--navy);font-size:18px;line-height:1.2}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.section{margin-top:20px;scroll-margin-top:78px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 1px 11px}
+.section-head h2{font-size:17px;color:var(--navy);margin:0}.section-head small{font-size:11px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grade{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 9px;color:var(--ink);box-shadow:0 3px 10px #18365a07}
+.grade.active{border:2px solid var(--blue);background:#f2f8ff;padding:10px 8px}
+.grade.off{opacity:.55}
+.gnum{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.gname{flex:1}.gname b{font-size:13px;display:block;white-space:nowrap}.gname small{font-size:11px;display:block;color:var(--muted);margin-top:2px;white-space:nowrap}
+.arrow{font-size:18px;color:var(--c);flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #18365a09}
+.subjects{display:flex;overflow-x:auto;gap:7px;padding:1px 1px 9px;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subject{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subject.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lesson-list{display:grid;gap:9px;margin-top:10px}
+.lesson{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfdff}
+.lesson-head{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.lnum{width:32px;height:32px;border-radius:9px;background:#fff1d7;color:#9a6e0c;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ltitle{flex:1}.ltitle b{font-size:13px;display:block}.ltitle small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.lem{font-size:20px;flex:none}
+.lesson-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.action{border:0;border-radius:8px;background:#eaf3ff;color:#2464a5;padding:8px 3px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.action.mcq{background:#f0edff;color:#684cc0}.action.test{background:#eaf8f0;color:#198251}
+.lesson.wait{opacity:.6}
+.note{background:#f6f9fd;border:1px dashed #cbd9ea;border-radius:12px;padding:15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.info{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.info b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+footer.wrap{padding:8px 13px 18px;max-width:none}
+footer .card{display:block;background:transparent;box-shadow:none;border:0;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--navy)}footer a{color:var(--blue)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);height:67px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18365a0d}
+.bottomnav a,.bottomnav button{border:0;background:transparent;color:#77839a;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;text-decoration:none}
+.bottomnav span{font-size:19px;line-height:1}.bottomnav .active{background:#eff5ff;color:var(--blue);font-weight:800}
+.head{border-top:0;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.tabs button{font-size:13px;padding:8px 12px}
+.card{border-radius:14px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;z-index:60;max-width:90%;text-align:center}
+body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
+@media print{.bottomnav,.toast{display:none!important}body{padding:0;background:#fff}.app{box-shadow:none;max-width:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top noprint">
+ <a class="home" href="#/"><span class="logo">🦉</span><span class="brand"><b>પ્રેરણાપુષ્પ</b><small>ગૃહકાર્ય, ક્રિયાકલાપ અને એકમ કસોટી</small></span></a>
+ <button class="menu" id="mbtn" aria-label="મેનુ">☰</button>
+</header>
+<div class="layout">
+ <aside id="side" class="noprint"></aside>
+ <div class="shade" id="shade"></div>
+ <main id="view"></main>
+</div>
+<footer class="wrap"><div class="card">Created with ❤️ by <b>સંજય કતબા</b> · પ્રેરણાપુષ્પ · શૈક્ષણિક વર્ષ 2026-27<br>
+ <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
+<nav class="bottomnav noprint" id="bnav">
+ <a href="#/" data-n="home"><span>🏠</span>હોમ</a>
+ <a href="#/#gradeSection" data-n="std"><span>🎒</span>ધોરણો</a>
+ <a href="#/#studySection" data-n="study"><span>📚</span>અભ્યાસ</a>
+ <button id="bshare"><span>📲</span>શેર</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.READY={"6": 1};window.SOLO="#/l/6/sci/4";window.QZ_6={"subs":["sci"],"les":{"sci":[{"no":"7","t":"તાપમાન અને તેનું માપન","q":[]},{"no":"8","t":"પાણીની અવસ્થાઓની સફર","q":[]},{"no":"9","t":"રોજિંદા જીવનમાં અલગીકરણની પદ્ધતિઓ","q":[]},{"no":"10","t":"સજીવો : લાક્ષણિકતાઓની શોધ","q":[]},{"no":"11","t":"કુદરતનો ખજાનો","q":[{"t":"કુદરતી સંસાધનનું ઉદાહરણ?||🌳","o":["કાર","પાણી","પ્લાસ્ટિક"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન?","o":["પેટ્રોલિયમ","સૌર ઊર્જા","કોલસો"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન?","o":["સૂર્યપ્રકાશ","કોલસો","હવા"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં?","o":["લાખો વર્ષ પહેલાંના સજીવો","પ્લાસ્ટિક","પથ્થર"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ?","o":["કાર્બન ડાયૉક્સાઇડ","નાઇટ્રોજન","ઑક્સિજન"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પવનચક્કી શાનો ઉપયોગ કરે?||🌬️","o":["કોલસો","પવન ઊર્જા","પાણીની વરાળ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"સૌર પેનલ શાનો ઉપયોગ કરે?||☀️","o":["સૂર્ય ઊર્જા","પવન","કોલસો"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"જંગલમાંથી મળતી પેદાશ?","o":["લોખંડ","લાકડું, મધ, ઔષધિ","પ્લાસ્ટિક"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"માટી કેવી રીતે બને?","o":["ખડકોના ધીમે ધીમે તૂટવાથી","વરસાદથી તરત","પ્લાસ્ટિકથી"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"જમીનનું ધોવાણ અટકાવવા?","o":["વૃક્ષો વાવવાં","ઘાસ બાળવું","વૃક્ષો કાપવાં"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"સંસાધનોનો સંયમથી ઉપયોગ કેમ?","o":["તે અખૂટ છે","વધુ બગાડ માટે","ભાવિ પેઢી માટે બચે"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પાણીનો પુનઃઉપયોગ – ઉદાહરણ?","o":["શાક ધોયેલું પાણી છોડને","નળ ખુલ્લો રાખવો","પાણી ઢોળવું"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"'3R' એટલે?","o":["Read, Run, Rest","Reduce, Reuse, Recycle","Rain, River, Road"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અશ્મિભૂત બળતણ?","o":["પવન","કોલસો અને પેટ્રોલિયમ","સૂર્યપ્રકાશ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અશ્મિભૂત બળતણ સળગાવવાથી?","o":["જંગલ વધે","પ્રદૂષણ થાય","હવા ચોખ્ખી થાય"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ઑક્સિજન કોણ આપે?","o":["લીલી વનસ્પતિ","પથ્થર","પ્લાસ્ટિક"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પ્રાણીઓ માટે જંગલ શું છે?","o":["ફૅક્ટરી","રહેઠાણ","રમતનું મેદાન"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"જળ સંરક્ષણની એક પદ્ધતિ?","o":["વરસાદી જળસંગ્રહ","પાણીનો બગાડ","તળાવ પૂરવાં"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ખનિજ ક્યાંથી મળે?","o":["હવામાંથી","વાદળમાંથી","જમીનની અંદરથી"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"લોખંડ શેમાંથી મળે?","o":["પાણી","કાચું લોખંડ (અયસ્ક)","લાકડું"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"'પૃથ્વી આપણી જરૂરિયાત પૂરી કરી શકે, લાલચ નહીં' – કોનું વિચાર?","o":["ગાંધીજી","ન્યૂટન","આઇન્સ્ટાઇન"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વીજળી બચાવવા?","o":["બારણાં ખુલ્લાં","જરૂર ન હોય ત્યારે સ્વિચ બંધ","આખો દિવસ પંખો"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વનનાબૂદીથી?","o":["હવા ચોખ્ખી","જમીન ધોવાણ, વરસાદ ઘટે","વરસાદ વધે"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"માટીમાં રહેતા અળસિયાં શું કરે?","o":["માટી ફળદ્રુપ બનાવે","માટી બગાડે","પાણી પીએ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"સૂર્યપ્રકાશ શું છે?","o":["ખૂટી જાય","ઊર્જાનો મુખ્ય સ્રોત","સંસાધન નથી"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પાણીનો સૌથી મોટો કુદરતી સંગ્રહ?","o":["કૂવો","ટાંકી","સમુદ્ર"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પીવાલાયક મીઠું પાણી પૃથ્વી પર?","o":["ખૂબ વધારે","નથી જ","ખૂબ ઓછું"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"કાગળ બચાવવાથી શું બચે?","o":["લોખંડ","વૃક્ષો","પાણી નહીં"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને?","o":["પેટ્રોલ","પથ્થર","છાણ અને કચરો"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પ્રકૃતિનું સંરક્ષણ કોની જવાબદારી?","o":["આપણા સૌની","કોઈની નહીં","માત્ર સરકારની"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"}],"lo":[["C-5.1","વિજ્ઞાન અને ટેકનોલોજી માનવ જીવનની ગુણવત્તા સુધારવામાં કેવી રીતે મદદ કરી શકે ચે તેમજ ઇતિહાસમા થયેલ વિજ્ઞાનના કેટલાક હાનિકારક ઉપયોગનાં ઉદાહરણ આપે છે (માનવ જીવનની ગુણવત્તા, આરોગ્ય, સંદેશાવ્યવહાર, પરિવહન, ખાધય-સુરક્ષા, જળવાયુ-પરિવર્તન ઘટાડવું, સંસાધનોનો વિવેકપૂર્ણ વપરાશ, કુત્રિમ ઉપગ્રહોનો ઉપયોગ)"],["C-3.3","સજીવો અને વાતાવરણ વચ્ચેના સંબંધોની તરાહનું વિશ્લેષણ તેમની વચ્ચેના અવલંબન અને પ્રતિચારના સંદર્ભમાં કરે છે."]],"b":[{"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)","q":[["આમાંથી પુનઃપ્રાપ્ય કયું? (ક) વૃક્ષારોપણ (ખ) જંગલ (ગ) રિસાઇકલ","(ખ) જંગલ"],["☀️ – આ શું/કોણ છે? (પુનઃપ્રાપ્ય) (ક) ખનિજ (ખ) સૌર ઊર્જા (ગ) કોલસો","(ખ) સૌર ઊર્જા"],["🌬️ – આ શું/કોણ છે? (પુનઃપ્રાપ્ય) (ક) સૌર ઊર્જા (ખ) પવન (ગ) વૃક્ષારોપણ","(ખ) પવન"],["માટીમાં રહેતા અળસિયાં શું કરે? (ક) માટી ફળદ્રુપ બનાવે (ખ) માટી બગાડે (ગ) પાણી પીએ","(ક) માટી ફળદ્રુપ બનાવે"],["⚫ – આ શું/કોણ છે? (અપુનઃપ્રાપ્ય) (ક) કોલસો (ખ) જંગલ (ગ) વીજ બચત","(ક) કોલસો"],["સૂર્યપ્રકાશ શું છે? (ક) ખૂટી જાય (ખ) ઊર્જાનો મુખ્ય સ્રોત (ગ) સંસાધન નથી","(ખ) ઊર્જાનો મુખ્ય સ્રોત"],["આમાંથી સંરક્ષણ કયું? (ક) સૌર ઊર્જા (ખ) પેટ્રોલિયમ (ગ) વરસાદી જળસંગ્રહ","(ગ) વરસાદી જળસંગ્રહ"],["💧 – આ શું/કોણ છે? (પુનઃપ્રાપ્ય) (ક) પાણી (ખ) વૃક્ષારોપણ (ગ) કુદરતી વાયુ","(ક) પાણી"],["સૌર પેનલ શાનો ઉપયોગ કરે? (ક) કોલસો (ખ) સૂર્ય ઊર્જા (ગ) પવન","(ખ) સૂર્ય ઊર્જા"],["જંગલમાંથી મળતી પેદાશ? (ક) લાકડું, મધ, ઔષધિ (ખ) પ્લાસ્ટિક (ગ) લોખંડ","(ક) લાકડું, મધ, ઔષધિ"],["⛏️ – આ શું/કોણ છે? (અપુનઃપ્રાપ્ય) (ક) પવન (ખ) ખનિજ (ગ) વૃક્ષારોપણ","(ખ) ખનિજ"],["🛢️ – આ શું/કોણ છે? (અપુનઃપ્રાપ્ય) (ક) પાણી (ખ) પેટ્રોલિયમ (ગ) ખનિજ","(ખ) પેટ્રોલિયમ"],["આમાંથી અપુનઃપ્રાપ્ય કયું? (ક) પાણી (ખ) વૃક્ષારોપણ (ગ) ખનિજ","(ગ) ખનિજ"],["પાણીનો સૌથી મોટો કુદરતી સંગ્રહ? (ક) કૂવો (ખ) ટાંકી (ગ) સમુદ્ર","(ગ) સમુદ્ર"],["♻️ – આ શું/કોણ છે? (સંરક્ષણ) (ક) પવન (ખ) પાણી (ગ) રિસાઇકલ","(ગ) રિસાઇકલ"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (ક) કોલસો (ખ) પેટ્રોલિયમ (ગ) સૌર ઊર્જા","(ગ) સૌર ઊર્જા"],["અશ્મિભૂત બળતણ? (ક) કોલસો અને પેટ્રોલિયમ (ખ) પવન (ગ) સૂર્યપ્રકાશ","(ક) કોલસો અને પેટ્રોલિયમ"],["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન? (ક) સૂર્યપ્રકાશ (ખ) હવા (ગ) કોલસો","(ગ) કોલસો"],["માટી કેવી રીતે બને? (ક) વરસાદથી તરત (ખ) ખડકોના ધીમે ધીમે તૂટવાથી (ગ) પ્લાસ્ટિકથી","(ખ) ખડકોના ધીમે ધીમે તૂટવાથી"],["🌳 – આ શું/કોણ છે? (પુનઃપ્રાપ્ય) (ક) જંગલ (ખ) સૌર ઊર્જા (ગ) પેટ્રોલિયમ","(ક) જંગલ"],["💡 – આ શું/કોણ છે? (સંરક્ષણ) (ક) કોલસો (ખ) પેટ્રોલિયમ (ગ) વીજ બચત","(ગ) વીજ બચત"],["'પૃથ્વી આપણી જરૂરિયાત પૂરી કરી શકે, લાલચ નહીં' – કોનું વિચાર? (ક) આઇન્સ્ટાઇન (ખ) ન્યૂટન (ગ) ગાંધીજી","(ગ) ગાંધીજી"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર? (ક) ખૂબ ઓછું (ખ) નથી જ (ગ) ખૂબ વધારે","(ક) ખૂબ ઓછું"],["🔥 – આ શું/કોણ છે? (અપુનઃપ્રાપ્ય) (ક) વરસાદી જળસંગ્રહ (ખ) વીજ બચત (ગ) કુદરતી વાયુ","(ગ) કુદરતી વાયુ"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (ક) ઑક્સિજન (ખ) કાર્બન ડાયૉક્સાઇડ (ગ) નાઇટ્રોજન","(ગ) નાઇટ્રોજન"],["🌱 – આ શું/કોણ છે? (સંરક્ષણ) (ક) રિસાઇકલ (ખ) પવન (ગ) વૃક્ષારોપણ","(ગ) વૃક્ષારોપણ"],["🌧️ – આ શું/કોણ છે? (સંરક્ષણ) (ક) વૃક્ષારોપણ (ખ) વરસાદી જળસંગ્રહ (ગ) પેટ્રોલિયમ","(ખ) વરસાદી જળસંગ્રહ"],["અશ્મિભૂત બળતણ સળગાવવાથી? (ક) હવા ચોખ્ખી થાય (ખ) પ્રદૂષણ થાય (ગ) જંગલ વધે","(ખ) પ્રદૂષણ થાય"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (ક) પેટ્રોલ (ખ) છાણ અને કચરો (ગ) પથ્થર","(ખ) છાણ અને કચરો"],["કાગળ બચાવવાથી શું બચે? (ક) પાણી નહીં (ખ) વૃક્ષો (ગ) લોખંડ","(ખ) વૃક્ષો"]]},{"y":"બહુ-પસંદગી પ્રશ્ન","q":[["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : ખનિજ, વરસાદી જળસંગ્રહ, વૃક્ષારોપણ, વીજ બચત, સૌર ઊર્જા","વીજ બચત, વરસાદી જળસંગ્રહ, વૃક્ષારોપણ"],["ઑક્સિજન કોણ આપે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : પથ્થર, પ્લાસ્ટિક, લીલી વનસ્પતિ","લીલી વનસ્પતિ"],["જળ સંરક્ષણની એક પદ્ધતિ? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : તળાવ પૂરવાં, પાણીનો બગાડ, વરસાદી જળસંગ્રહ","વરસાદી જળસંગ્રહ"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : ઑક્સિજન, કાર્બન ડાયૉક્સાઇડ, નાઇટ્રોજન","નાઇટ્રોજન"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : પાણી, કુદરતી વાયુ, પેટ્રોલિયમ, કોલસો, વીજ બચત","પેટ્રોલિયમ, કુદરતી વાયુ, કોલસો"],["'પૃથ્વી આપણી જરૂરિયાત પૂરી કરી શકે, લાલચ નહીં' – કોનું વિચાર? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : આઇન્સ્ટાઇન, ગાંધીજી, ન્યૂટન","ગાંધીજી"],["બધા સાચા વિકલ્પ પસંદ કરો – પુનઃપ્રાપ્ય કયાં? : પાણી, વરસાદી જળસંગ્રહ, સૌર ઊર્જા, પવન, કુદરતી વાયુ","પાણી, સૌર ઊર્જા, પવન"],["અશ્મિભૂત બળતણ સળગાવવાથી? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : જંગલ વધે, પ્રદૂષણ થાય, હવા ચોખ્ખી થાય","પ્રદૂષણ થાય"],["જંગલમાંથી મળતી પેદાશ? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : પ્લાસ્ટિક, લાકડું, મધ, ઔષધિ, લોખંડ","લાકડું, મધ, ઔષધિ"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : વરસાદી જળસંગ્રહ, કુદરતી વાયુ, પાણી, ખનિજ","કુદરતી વાયુ, ખનિજ"],["વનનાબૂદીથી? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : જમીન ધોવાણ, વરસાદ ઘટે, વરસાદ વધે, હવા ચોખ્ખી","જમીન ધોવાણ, વરસાદ ઘટે"],["બધા સાચા વિકલ્પ પસંદ કરો – પુનઃપ્રાપ્ય કયાં? : રિસાઇકલ, ખનિજ, જંગલ, પવન, પાણી","પાણી, જંગલ, પવન"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : પેટ્રોલિયમ, રિસાઇકલ, ખનિજ, જંગલ","પેટ્રોલિયમ, ખનિજ"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : જંગલ, સૌર ઊર્જા, ખનિજ, પેટ્રોલિયમ, કુદરતી વાયુ","પેટ્રોલિયમ, ખનિજ, કુદરતી વાયુ"],["લોખંડ શેમાંથી મળે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : કાચું લોખંડ (અયસ્ક), પાણી, લાકડું","કાચું લોખંડ (અયસ્ક)"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : પાણી, રિસાઇકલ, વૃક્ષારોપણ, કુદરતી વાયુ","વૃક્ષારોપણ, રિસાઇકલ"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : પથ્થર, પ્લાસ્ટિક, લાખો વર્ષ પહેલાંના સજીવો","લાખો વર્ષ પહેલાંના સજીવો"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : વૃક્ષારોપણ, વરસાદી જળસંગ્રહ, જંગલ, કુદરતી વાયુ","વૃક્ષારોપણ, વરસાદી જળસંગ્રહ"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : સૌર ઊર્જા, પેટ્રોલિયમ, કુદરતી વાયુ, વરસાદી જળસંગ્રહ","પેટ્રોલિયમ, કુદરતી વાયુ"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : કોલસો, પેટ્રોલિયમ, સૌર ઊર્જા","સૌર ઊર્જા"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : રિસાઇકલ, પવન, વરસાદી જળસંગ્રહ, વૃક્ષારોપણ, પાણી","વરસાદી જળસંગ્રહ, રિસાઇકલ, વૃક્ષારોપણ"],["બધા સાચા વિકલ્પ પસંદ કરો – પુનઃપ્રાપ્ય કયાં? : પવન, રિસાઇકલ, પેટ્રોલિયમ, સૌર ઊર્જા","પવન, સૌર ઊર્જા"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : ખનિજ, પેટ્રોલિયમ, પવન, કુદરતી વાયુ, વીજ બચત","ખનિજ, પેટ્રોલિયમ, કુદરતી વાયુ"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : ખૂબ ઓછું, ખૂબ વધારે, નથી જ","ખૂબ ઓછું"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : પાણી, વૃક્ષારોપણ, પવન, રિસાઇકલ","રિસાઇકલ, વૃક્ષારોપણ"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : પેટ્રોલિયમ, ખનિજ, વૃક્ષારોપણ, વીજ બચત, કોલસો","પેટ્રોલિયમ, કોલસો, ખનિજ"],["પવનચક્કી શાનો ઉપયોગ કરે? (એકથી વધુ વિચારો; શ્રેષ્ઠ પસંદ કરો) : કોલસો, પવન ઊર્જા, પાણીની વરાળ","પવન ઊર્જા"],["બધા સાચા વિકલ્પ પસંદ કરો – અપુનઃપ્રાપ્ય કયાં? : પેટ્રોલિયમ, ખનિજ, પાણી, સૌર ઊર્જા, કુદરતી વાયુ","કુદરતી વાયુ, પેટ્રોલિયમ, ખનિજ"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : પવન, વરસાદી જળસંગ્રહ, પેટ્રોલિયમ, વીજ બચત, રિસાઇકલ","વરસાદી જળસંગ્રહ, વીજ બચત, રિસાઇકલ"],["બધા સાચા વિકલ્પ પસંદ કરો – સંરક્ષણ કયાં? : પવન, વૃક્ષારોપણ, પેટ્રોલિયમ, રિસાઇકલ","વૃક્ષારોપણ, રિસાઇકલ"]]},{"y":"ખાલી જગ્યા/પરિભાષા","q":[["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન? (શબ્દ બેંક : સૂર્યપ્રકાશ, હવા, કોલસો)","કોલસો"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (શબ્દ બેંક : પેટ્રોલિયમ, કોલસો, સૌર ઊર્જા)","સૌર ઊર્જા"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર? (શબ્દ બેંક : ખૂબ ઓછું, નથી જ, ખૂબ વધારે)","ખૂબ ઓછું"],["સંસાધનોનો સંયમથી ઉપયોગ કેમ? (શબ્દ બેંક : વધુ બગાડ માટે, ભાવિ પેઢી માટે બચે, તે અખૂટ છે)","ભાવિ પેઢી માટે બચે"],["ખનિજ ક્યાંથી મળે? (શબ્દ બેંક : હવામાંથી, વાદળમાંથી, જમીનની અંદરથી)","જમીનની અંદરથી"],["સૌર પેનલ શાનો ઉપયોગ કરે? (શબ્દ બેંક : કોલસો, પવન, સૂર્ય ઊર્જા)","સૂર્ય ઊર્જા"],["ખનિજ ક્યાંથી મળે? (શબ્દ બેંક : હવામાંથી, જમીનની અંદરથી, વાદળમાંથી)","જમીનની અંદરથી"],["ઑક્સિજન કોણ આપે? (શબ્દ બેંક : પ્લાસ્ટિક, પથ્થર, લીલી વનસ્પતિ)","લીલી વનસ્પતિ"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (શબ્દ બેંક : કાર્બન ડાયૉક્સાઇડ, ઑક્સિજન, નાઇટ્રોજન)","નાઇટ્રોજન"],["પવનચક્કી શાનો ઉપયોગ કરે? (શબ્દ બેંક : પાણીની વરાળ, પવન ઊર્જા, કોલસો)","પવન ઊર્જા"],["પાણીનો સૌથી મોટો કુદરતી સંગ્રહ? (શબ્દ બેંક : ટાંકી, કૂવો, સમુદ્ર)","સમુદ્ર"],["સૌર પેનલ શાનો ઉપયોગ કરે? (શબ્દ બેંક : પવન, કોલસો, સૂર્ય ઊર્જા)","સૂર્ય ઊર્જા"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (શબ્દ બેંક : નાઇટ્રોજન, ઑક્સિજન, કાર્બન ડાયૉક્સાઇડ)","નાઇટ્રોજન"],["વીજળી બચાવવા? (શબ્દ બેંક : જરૂર ન હોય ત્યારે સ્વિચ બંધ, બારણાં ખુલ્લાં, આખો દિવસ પંખો)","જરૂર ન હોય ત્યારે સ્વિચ બંધ"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (શબ્દ બેંક : પથ્થર, છાણ અને કચરો, પેટ્રોલ)","છાણ અને કચરો"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (શબ્દ બેંક : કાર્બન ડાયૉક્સાઇડ, નાઇટ્રોજન, ઑક્સિજન)","નાઇટ્રોજન"],["અશ્મિભૂત બળતણ? (શબ્દ બેંક : કોલસો અને પેટ્રોલિયમ, સૂર્યપ્રકાશ, પવન)","કોલસો અને પેટ્રોલિયમ"],["'3R' એટલે? (શબ્દ બેંક : Reduce, Reuse, Recycle, Read, Run, Rest, Rain, River, Road)","Reduce, Reuse, Recycle"],["કુદરતી સંસાધનનું ઉદાહરણ? (શબ્દ બેંક : કાર, પ્લાસ્ટિક, પાણી)","પાણી"],["પ્રાણીઓ માટે જંગલ શું છે? (શબ્દ બેંક : ફૅક્ટરી, રહેઠાણ, રમતનું મેદાન)","રહેઠાણ"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (શબ્દ બેંક : પથ્થર, પ્લાસ્ટિક, લાખો વર્ષ પહેલાંના સજીવો)","લાખો વર્ષ પહેલાંના સજીવો"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (શબ્દ બેંક : પેટ્રોલ, છાણ અને કચરો, પથ્થર)","છાણ અને કચરો"],["કુદરતી સંસાધનનું ઉદાહરણ? (શબ્દ બેંક : પ્લાસ્ટિક, કાર, પાણી)","પાણી"],["જંગલમાંથી મળતી પેદાશ? (શબ્દ બેંક : લોખંડ, પ્લાસ્ટિક, લાકડું, મધ, ઔષધિ)","લાકડું, મધ, ઔષધિ"],["લોખંડ શેમાંથી મળે? (શબ્દ બેંક : પાણી, લાકડું, કાચું લોખંડ (અયસ્ક))","કાચું લોખંડ (અયસ્ક)"],["વનનાબૂદીથી? (શબ્દ બેંક : હવા ચોખ્ખી, વરસાદ વધે, જમીન ધોવાણ, વરસાદ ઘટે)","જમીન ધોવાણ, વરસાદ ઘટે"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (શબ્દ બેંક : પ્લાસ્ટિક, પથ્થર, લાખો વર્ષ પહેલાંના સજીવો)","લાખો વર્ષ પહેલાંના સજીવો"],["ખનિજ ક્યાંથી મળે? (શબ્દ બેંક : જમીનની અંદરથી, વાદળમાંથી, હવામાંથી)","જમીનની અંદરથી"],["સંસાધનોનો સંયમથી ઉપયોગ કેમ? (શબ્દ બેંક : વધુ બગાડ માટે, તે અખૂટ છે, ભાવિ પેઢી માટે બચે)","ભાવિ પેઢી માટે બચે"],["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન? (શબ્દ બેંક : હવા, કોલસો, સૂર્યપ્રકાશ)","કોલસો"]]},{"y":"નિવેદન તપાસો અને સુધારો","q":[["કોલસો અપુનઃપ્રાપ્યના જૂથમાં આવે.","સાચું"],["પવન અપુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : પવન પુનઃપ્રાપ્યના જૂથમાં આવે"],["પાણી પુનઃપ્રાપ્યના જૂથમાં આવે.","સાચું"],["રિસાઇકલ પુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : રિસાઇકલ સંરક્ષણના જૂથમાં આવે"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? – ઑક્સિજન","ખોટું – સાચું : નાઇટ્રોજન"],["કુદરતી સંસાધનનું ઉદાહરણ? – પ્લાસ્ટિક","ખોટું – સાચું : પાણી"],["જમીનનું ધોવાણ અટકાવવા? – વૃક્ષો કાપવાં","ખોટું – સાચું : વૃક્ષો વાવવાં"],["કુદરતી વાયુ અપુનઃપ્રાપ્યના જૂથમાં આવે.","સાચું"],["કાગળ બચાવવાથી શું બચે? – વૃક્ષો","સાચું"],["સૌર પેનલ શાનો ઉપયોગ કરે? – પવન","ખોટું – સાચું : સૂર્ય ઊર્જા"],["કુદરતી વાયુ પુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : કુદરતી વાયુ અપુનઃપ્રાપ્યના જૂથમાં આવે"],["રિસાઇકલ સંરક્ષણના જૂથમાં આવે.","સાચું"],["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન? – હવા","ખોટું – સાચું : કોલસો"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? – પથ્થર","ખોટું – સાચું : છાણ અને કચરો"],["જંગલ પુનઃપ્રાપ્યના જૂથમાં આવે.","સાચું"],["જંગલ અપુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : જંગલ પુનઃપ્રાપ્યના જૂથમાં આવે"],["માટીમાં રહેતા અળસિયાં શું કરે? – માટી બગાડે","ખોટું – સાચું : માટી ફળદ્રુપ બનાવે"],["રિસાઇકલ અપુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : રિસાઇકલ સંરક્ષણના જૂથમાં આવે"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? – સૌર ઊર્જા","સાચું"],["વીજળી બચાવવા? – આખો દિવસ પંખો","ખોટું – સાચું : જરૂર ન હોય ત્યારે સ્વિચ બંધ"],["પાણી સંરક્ષણના જૂથમાં આવે.","ખોટું – સાચું : પાણી પુનઃપ્રાપ્યના જૂથમાં આવે"],["પવનચક્કી શાનો ઉપયોગ કરે? – પવન ઊર્જા","સાચું"],["ઑક્સિજન કોણ આપે? – પથ્થર","ખોટું – સાચું : લીલી વનસ્પતિ"],["સૌર ઊર્જા સંરક્ષણના જૂથમાં આવે.","ખોટું – સાચું : સૌર ઊર્જા પુનઃપ્રાપ્યના જૂથમાં આવે"],["વરસાદી જળસંગ્રહ અપુનઃપ્રાપ્યના જૂથમાં આવે.","ખોટું – સાચું : વરસાદી જળસંગ્રહ સંરક્ષણના જૂથમાં આવે"],["સૌર ઊર્જા પુનઃપ્રાપ્યના જૂથમાં આવે.","સાચું"],["લોખંડ શેમાંથી મળે? – લાકડું","ખોટું – સાચું : કાચું લોખંડ (અયસ્ક)"],["પવન સંરક્ષણના જૂથમાં આવે.","ખોટું – સાચું : પવન પુનઃપ્રાપ્યના જૂથમાં આવે"],["ખનિજ ક્યાંથી મળે? – જમીનની અંદરથી","સાચું"],["પેટ્રોલિયમ સંરક્ષણના જૂથમાં આવે.","ખોટું – સાચું : પેટ્રોલિયમ અપુનઃપ્રાપ્યના જૂથમાં આવે"]]},{"y":"ટૂંકા જવાબ (3-5 વાક્ય)","q":[["સૌર પેનલ શાનો ઉપયોગ કરે?","સૂર્ય ઊર્જા"],["ઑક્સિજન કોણ આપે?","લીલી વનસ્પતિ"],["જંગલમાંથી મળતી પેદાશ?","લાકડું, મધ, ઔષધિ"],["3R કેમ?","કચરો અને સંસાધન વપરાશ ઘટે."],["લોખંડ શેમાંથી મળે?","કાચું લોખંડ (અયસ્ક)"],["કાગળ બચાવવાથી શું બચે?","વૃક્ષો"],["સૂર્યપ્રકાશ શું છે?","ઊર્જાનો મુખ્ય સ્રોત"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન?","સૌર ઊર્જા"],["પ્રાણીઓ માટે જંગલ શું છે? (જવાબ કારણ સાથે લખો)","રહેઠાણ"],["અશ્મિભૂત બળતણ ઘટાડવું કેમ?","તે ખૂટે છે અને પ્રદૂષણ કરે."],["અશ્મિભૂત બળતણ સળગાવવાથી? (જવાબ કારણ સાથે લખો)","પ્રદૂષણ થાય"],["ઑક્સિજન કોણ આપે? (જવાબ કારણ સાથે લખો)","લીલી વનસ્પતિ"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ?","નાઇટ્રોજન"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (જવાબ કારણ સાથે લખો)","છાણ અને કચરો"],["સંસાધનો સંયમથી કેમ વાપરવાં?","ભાવિ પેઢી માટે બચે."],["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન?","કોલસો"],["જંગલમાંથી મળતી પેદાશ? (જવાબ કારણ સાથે લખો)","લાકડું, મધ, ઔષધિ"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (જવાબ કારણ સાથે લખો)","લાખો વર્ષ પહેલાંના સજીવો"],["કુદરતી સંસાધનનું ઉદાહરણ? (જવાબ કારણ સાથે લખો)","પાણી"],["કાગળ બચાવવાથી શું બચે? (જવાબ કારણ સાથે લખો)","વૃક્ષો"],["વૃક્ષો કેમ જરૂરી?","ઑક્સિજન, વરસાદ, જમીન રક્ષણ."],["વનનાબૂદીથી? (જવાબ કારણ સાથે લખો)","જમીન ધોવાણ, વરસાદ ઘટે"],["પવનચક્કી શાનો ઉપયોગ કરે? (જવાબ કારણ સાથે લખો)","પવન ઊર્જા"],["ખનિજ ક્યાંથી મળે? (જવાબ કારણ સાથે લખો)","જમીનની અંદરથી"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં?","લાખો વર્ષ પહેલાંના સજીવો"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર? (જવાબ કારણ સાથે લખો)","ખૂબ ઓછું"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર?","ખૂબ ઓછું"],["સૂર્યપ્રકાશ શું છે? (જવાબ કારણ સાથે લખો)","ઊર્જાનો મુખ્ય સ્રોત"],["પ્રાણીઓ માટે જંગલ શું છે?","રહેઠાણ"],["અશ્મિભૂત બળતણ સળગાવવાથી?","પ્રદૂષણ થાય"]]},{"y":"વિસ્તૃત/રચનાત્મક જવાબ","q":[["વૃક્ષો કેમ જરૂરી? – વિગતે સમજાવો.","ઑક્સિજન, વરસાદ, જમીન રક્ષણ."],["વરસાદી જળસંગ્રહ વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","વરસાદી જળસંગ્રહ – સંરક્ષણ; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["કુદરતી સંસાધનનું ઉદાહરણ? (જવાબ કારણ સાથે લખો)","પાણી"],["3R કેમ? – વિગતે સમજાવો.","કચરો અને સંસાધન વપરાશ ઘટે."],["સંસાધનો સંયમથી કેમ વાપરવાં? – વિગતે સમજાવો.","ભાવિ પેઢી માટે બચે."],["જંગલ નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","જંગલ – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["સૌર ઊર્જા નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","સૌર ઊર્જા – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["અશ્મિભૂત બળતણ ઘટાડવું કેમ? – વિગતે સમજાવો.","તે ખૂટે છે અને પ્રદૂષણ કરે."],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (જવાબ કારણ સાથે લખો)","છાણ અને કચરો"],["પ્રાણીઓ માટે જંગલ શું છે? (જવાબ કારણ સાથે લખો)","રહેઠાણ"],["પાણી વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","પાણી – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["ખનિજ ક્યાંથી મળે? (જવાબ કારણ સાથે લખો)","જમીનની અંદરથી"],["વીજ બચત નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","વીજ બચત – સંરક્ષણ; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (જવાબ કારણ સાથે લખો)","સૌર ઊર્જા"],["લોખંડ શેમાંથી મળે? (જવાબ કારણ સાથે લખો)","કાચું લોખંડ (અયસ્ક)"],["પેટ્રોલિયમ વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","પેટ્રોલિયમ – અપુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["ખનિજ નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","ખનિજ – અપુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["પીવાલાયક મીઠું પાણી પૃથ્વી પર? (જવાબ કારણ સાથે લખો)","ખૂબ ઓછું"],["પવન વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","પવન – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["જંગલ વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","જંગલ – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["પ્રકૃતિનું સંરક્ષણ કોની જવાબદારી? (જવાબ કારણ સાથે લખો)","આપણા સૌની"],["પાણી નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","પાણી – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["ઑક્સિજન કોણ આપે? (જવાબ કારણ સાથે લખો)","લીલી વનસ્પતિ"],["કોલસો વિશે 4-5 વાક્યમાં વર્ણન લખો.","કોલસો – અપુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["કુદરતી વાયુ નું ચિત્ર-વર્ણન 5 વાક્યમાં કરો.","કુદરતી વાયુ – અપુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["હવામાં સૌથી વધુ પ્રમાણમાં કયો વાયુ? (જવાબ કારણ સાથે લખો)","નાઇટ્રોજન"],["પાણીનો સૌથી મોટો કુદરતી સંગ્રહ? (જવાબ કારણ સાથે લખો)","સમુદ્ર"],["સૌર ઊર્જા વિશે તમે જાણો છો તે 5 મુદ્દામાં લખો.","સૌર ઊર્જા – પુનઃપ્રાપ્ય; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["વીજ બચત વિશે 4-5 વાક્યમાં વર્ણન લખો.","વીજ બચત – સંરક્ષણ; મુદ્દા : ઓળખ, ઉપયોગ/લક્ષણ, પાઠમાં ઉલ્લેખ"],["જળ સંરક્ષણની એક પદ્ધતિ? (જવાબ કારણ સાથે લખો)","વરસાદી જળસંગ્રહ"]]},{"y":"કારણ-પરિણામ અને તારણ","q":[["કારણ : વીજળી બચાવી → પરિણામ?","કોલસાનો વપરાશ ઘટ્યો"],["પરિણામ : ભૂગર્ભજળ વધ્યું → કારણ?","વરસાદી પાણી સંગ્રહ્યું"],["કારણ-પરિણામ જોડો : વરસાદી પાણી સંગ્રહ્યું – (ક) ભૂગર્ભજળ વધ્યું (ખ) વીજળી બચી","(ક) ભૂગર્ભજળ વધ્યું"],["કારણ : ભાવિ પેઢી માટે બચે → કયા પ્રશ્નનો જવાબ? / શું થાય?","સંસાધનો સંયમથી કેમ વાપરવાં"],["સૂર્યપ્રકાશ શું છે? (જવાબ કારણ સાથે લખો)","ઊર્જાનો મુખ્ય સ્રોત"],["કારણ : તે ખૂટે છે અને પ્રદૂષણ કરે → કયા પ્રશ્નનો જવાબ? / શું થાય?","અશ્મિભૂત બળતણ ઘટાડવું કેમ"],["પરિણામ : હવા પ્રદૂષિત થઈ → કારણ?","કોલસો બાળ્યો"],["કારણ-પરિણામ જોડો : વૃક્ષો કાપ્યાં – (ક) વીજળી બચી (ખ) જમીનનું ધોવાણ વધ્યું","(ખ) જમીનનું ધોવાણ વધ્યું"],["પરિણામ : વીજળી બચી → કારણ?","સૌર પેનલ લગાવી"],["પરિણામ : કોલસાનો વપરાશ ઘટ્યો → કારણ?","વીજળી બચાવી"],["લોખંડ શેમાંથી મળે? (જવાબ કારણ સાથે લખો)","કાચું લોખંડ (અયસ્ક)"],["પરિણામ : જમીનનું ધોવાણ વધ્યું → કારણ?","વૃક્ષો કાપ્યાં"],["કારણ : વૃક્ષો કાપ્યાં → પરિણામ?","જમીનનું ધોવાણ વધ્યું"],["કારણ : સૌર પેનલ લગાવી → પરિણામ?","વીજળી બચી"],["કારણ-પરિણામ જોડો : કોલસો બાળ્યો – (ક) હવા પ્રદૂષિત થઈ (ખ) ભૂગર્ભજળ વધ્યું","(ક) હવા પ્રદૂષિત થઈ"],["કારણ-પરિણામ જોડો : સૌર પેનલ લગાવી – (ક) વીજળી બચી (ખ) કોલસાનો વપરાશ ઘટ્યો","(ક) વીજળી બચી"],["કારણ : વરસાદી પાણી સંગ્રહ્યું → પરિણામ?","ભૂગર્ભજળ વધ્યું"],["પ્રાણીઓ માટે જંગલ શું છે? (જવાબ કારણ સાથે લખો)","રહેઠાણ"],["કારણ-પરિણામ જોડો : વીજળી બચાવી – (ક) કોલસાનો વપરાશ ઘટ્યો (ખ) વીજળી બચી","(ક) કોલસાનો વપરાશ ઘટ્યો"],["કારણ : કચરો અને સંસાધન વપરાશ ઘટે → કયા પ્રશ્નનો જવાબ? / શું થાય?","3R કેમ"],["જમીનનું ધોવાણ અટકાવવા? (જવાબ કારણ સાથે લખો)","વૃક્ષો વાવવાં"],["જંગલમાંથી મળતી પેદાશ? (જવાબ કારણ સાથે લખો)","લાકડું, મધ, ઔષધિ"],["જળ સંરક્ષણની એક પદ્ધતિ? (જવાબ કારણ સાથે લખો)","વરસાદી જળસંગ્રહ"],["વીજળી બચાવવા? (જવાબ કારણ સાથે લખો)","જરૂર ન હોય ત્યારે સ્વિચ બંધ"],["વનનાબૂદીથી? (જવાબ કારણ સાથે લખો)","જમીન ધોવાણ, વરસાદ ઘટે"],["કારણ : કોલસો બાળ્યો → પરિણામ?","હવા પ્રદૂષિત થઈ"],["કારણ : ઑક્સિજન, વરસાદ, જમીન રક્ષણ → કયા પ્રશ્નનો જવાબ? / શું થાય?","વૃક્ષો કેમ જરૂરી"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (જવાબ કારણ સાથે લખો)","સૌર ઊર્જા"],["કાગળ બચાવવાથી શું બચે? (જવાબ કારણ સાથે લખો)","વૃક્ષો"],["પ્રકૃતિનું સંરક્ષણ કોની જવાબદારી? (જવાબ કારણ સાથે લખો)","આપણા સૌની"]]},{"y":"તુલનાત્મક કોષ્ટક","q":[["તુલના કરો : \"Reuse\" અને \"ફરી વાપરો\" (3R)","Reuse ↔ ફરી વાપરો : 3R"],["ખૂટી જાય તેવું (અપુનઃપ્રાપ્ય) સંસાધન? (જવાબ કારણ સાથે લખો)","કોલસો"],["વનનાબૂદીથી? (જવાબ કારણ સાથે લખો)","જમીન ધોવાણ, વરસાદ ઘટે"],["તુલના કરો : \"Reduce\" અને \"ઘટાડો\" (3R)","Reduce ↔ ઘટાડો : 3R"],["તુલના કરો : \"વનનાબૂદી\" અને \"જમીન ધોવાણ\" (પરિણામ)","વનનાબૂદી ↔ જમીન ધોવાણ : પરિણામ"],["લોખંડ શેમાંથી મળે? (જવાબ કારણ સાથે લખો)","કાચું લોખંડ (અયસ્ક)"],["તુલના કરો : જંગલ અને વીજ બચત","જંગલ – પુનઃપ્રાપ્ય; વીજ બચત – સંરક્ષણ"],["સૌર પેનલ શાનો ઉપયોગ કરે? (જવાબ કારણ સાથે લખો)","સૂર્ય ઊર્જા"],["તુલના કરો : સૌર ઊર્જા અને વીજ બચત","સૌર ઊર્જા – પુનઃપ્રાપ્ય; વીજ બચત – સંરક્ષણ"],["તુલના કરો : \"સૂર્યપ્રકાશ\" અને \"પુનઃપ્રાપ્ય\" (પ્રકાર)","સૂર્યપ્રકાશ ↔ પુનઃપ્રાપ્ય : પ્રકાર"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (જવાબ કારણ સાથે લખો)","લાખો વર્ષ પહેલાંના સજીવો"],["જળ સંરક્ષણની એક પદ્ધતિ? (જવાબ કારણ સાથે લખો)","વરસાદી જળસંગ્રહ"],["તુલના કરો : કુદરતી વાયુ અને વીજ બચત","કુદરતી વાયુ – અપુનઃપ્રાપ્ય; વીજ બચત – સંરક્ષણ"],["તુલના કરો : રિસાઇકલ અને જંગલ","રિસાઇકલ – સંરક્ષણ; જંગલ – પુનઃપ્રાપ્ય"],["'3R' એટલે? (જવાબ કારણ સાથે લખો)","Reduce, Reuse, Recycle"],["સૂર્યપ્રકાશ શું છે? (જવાબ કારણ સાથે લખો)","ઊર્જાનો મુખ્ય સ્રોત"],["તુલના કરો : પેટ્રોલિયમ અને પવન","પેટ્રોલિયમ – અપુનઃપ્રાપ્ય; પવન – પુનઃપ્રાપ્ય"],["માટી કેવી રીતે બને? (જવાબ કારણ સાથે લખો)","ખડકોના ધીમે ધીમે તૂટવાથી"],["તુલના કરો : \"કોલસો\" અને \"અશ્મિભૂત બળતણ\" (પ્રકાર)","કોલસો ↔ અશ્મિભૂત બળતણ : પ્રકાર"],["તુલના કરો : વીજ બચત અને કોલસો","વીજ બચત – સંરક્ષણ; કોલસો – અપુનઃપ્રાપ્ય"],["તુલના કરો : વરસાદી જળસંગ્રહ અને ખનિજ","વરસાદી જળસંગ્રહ – સંરક્ષણ; ખનિજ – અપુનઃપ્રાપ્ય"],["તુલના કરો : પવન અને વૃક્ષારોપણ","પવન – પુનઃપ્રાપ્ય; વૃક્ષારોપણ – સંરક્ષણ"],["તુલના કરો : ખનિજ અને જંગલ","ખનિજ – અપુનઃપ્રાપ્ય; જંગલ – પુનઃપ્રાપ્ય"],["તુલના કરો : \"હવામાં વધુ\" અને \"નાઇટ્રોજન\" (વાયુ)","હવામાં વધુ ↔ નાઇટ્રોજન : વાયુ"],["તુલના કરો : પેટ્રોલિયમ અને રિસાઇકલ","પેટ્રોલિયમ – અપુનઃપ્રાપ્ય; રિસાઇકલ – સંરક્ષણ"],["તુલના કરો : \"છાણ\" અને \"બાયોગૅસ\" (બને)","છાણ ↔ બાયોગૅસ : બને"],["ઑક્સિજન કોણ આપે? (જવાબ કારણ સાથે લખો)","લીલી વનસ્પતિ"],["તુલના કરો : વરસાદી જળસંગ્રહ અને પેટ્રોલિયમ","વરસાદી જળસંગ્રહ – સંરક્ષણ; પેટ્રોલિયમ – અપુનઃપ્રાપ્ય"],["પાણીનો પુનઃઉપયોગ – ઉદાહરણ? (જવાબ કારણ સાથે લખો)","શાક ધોયેલું પાણી છોડને"],["તુલના કરો : \"Recycle\" અને \"પુનઃપ્રક્રિયા\" (3R)","Recycle ↔ પુનઃપ્રક્રિયા : 3R"]]},{"y":"ગણિતીય/જીવન આધારિત સમસ્યા","q":[["'ખનિજ' વિષય પર 3 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 4 ગેરહાજર – હાજર કુલ?","0"],["'કુદરતી વાયુ' વિષય પર 6 જૂથ, દરેક જૂથમાં 5 વિદ્યાર્થી; દરેક જૂથમાંથી 5 ગેરહાજર – હાજર કુલ?","0"],["પ્રદર્શનમાં 'સૌર ઊર્જા' ના 14 ચાર્ટ અને 'કોલસો' ના 10 ચાર્ટ હતા, 'સૌર ઊર્જા' ના 7 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","17"],["'વીજ બચત' વિષય પર 6 જૂથ, દરેક જૂથમાં 5 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","12"],["'સૌર ઊર્જા' વિષય પર 2 જૂથ, દરેક જૂથમાં 7 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","12"],["પ્રદર્શનમાં 'વરસાદી જળસંગ્રહ' ના 5 ચાર્ટ અને 'પાણી' ના 13 ચાર્ટ હતા, 'વરસાદી જળસંગ્રહ' ના 3 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","15"],["'વરસાદી જળસંગ્રહ' વિષય પર 6 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","12"],["'જંગલ' વિષય પર 2 જૂથ, દરેક જૂથમાં 6 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","6"],["પ્રદર્શનમાં 'ખનિજ' ના 16 ચાર્ટ અને 'વૃક્ષારોપણ' ના 13 ચાર્ટ હતા, 'ખનિજ' ના 2 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","27"],["પ્રદર્શનમાં 'વીજ બચત' ના 17 ચાર્ટ અને 'રિસાઇકલ' ના 20 ચાર્ટ હતા, 'વીજ બચત' ના 16 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","21"],["પ્રદર્શનમાં 'પવન' ના 15 ચાર્ટ અને 'કોલસો' ના 8 ચાર્ટ હતા, 'પવન' ના 7 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","16"],["પ્રદર્શનમાં 'પવન' ના 7 ચાર્ટ અને 'કોલસો' ના 8 ચાર્ટ હતા, 'પવન' ના 6 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","9"],["'સૌર ઊર્જા' વિષય પર 5 જૂથ, દરેક જૂથમાં 6 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","25"],["પ્રદર્શનમાં 'વરસાદી જળસંગ્રહ' ના 13 ચાર્ટ અને 'વૃક્ષારોપણ' ના 12 ચાર્ટ હતા, 'વરસાદી જળસંગ્રહ' ના 4 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","21"],["પ્રદર્શનમાં 'વીજ બચત' ના 11 ચાર્ટ અને 'કોલસો' ના 16 ચાર્ટ હતા, 'વીજ બચત' ના 4 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","23"],["'પવન' વિષય પર 3 જૂથ, દરેક જૂથમાં 3 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","6"],["પ્રદર્શનમાં 'ખનિજ' ના 13 ચાર્ટ અને 'પાણી' ના 13 ચાર્ટ હતા, 'ખનિજ' ના 8 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","18"],["પ્રદર્શનમાં 'પવન' ના 6 ચાર્ટ અને 'જંગલ' ના 15 ચાર્ટ હતા, 'પવન' ના 1 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","20"],["પ્રદર્શનમાં 'પવન' ના 16 ચાર્ટ અને 'પાણી' ના 18 ચાર્ટ હતા, 'પવન' ના 11 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","23"],["'રિસાઇકલ' વિષય પર 5 જૂથ, દરેક જૂથમાં 7 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","30"],["'રિસાઇકલ' વિષય પર 6 જૂથ, દરેક જૂથમાં 5 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","24"],["'પાણી' વિષય પર 6 જૂથ, દરેક જૂથમાં 6 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","18"],["'પવન' વિષય પર 6 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 1 ગેરહાજર – હાજર કુલ?","18"],["પ્રદર્શનમાં 'વીજ બચત' ના 10 ચાર્ટ અને 'વૃક્ષારોપણ' ના 6 ચાર્ટ હતા, 'વીજ બચત' ના 3 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","13"],["'પવન' વિષય પર 4 જૂથ, દરેક જૂથમાં 8 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","20"],["'સૌર ઊર્જા' વિષય પર 2 જૂથ, દરેક જૂથમાં 4 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","4"],["'વૃક્ષારોપણ' વિષય પર 4 જૂથ, દરેક જૂથમાં 8 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","20"],["'રિસાઇકલ' વિષય પર 2 જૂથ, દરેક જૂથમાં 3 વિદ્યાર્થી; દરેક જૂથમાંથી 2 ગેરહાજર – હાજર કુલ?","2"],["પ્રદર્શનમાં 'સૌર ઊર્જા' ના 6 ચાર્ટ અને 'જંગલ' ના 11 ચાર્ટ હતા, 'સૌર ઊર્જા' ના 1 ચાર્ટ પાછા લીધા – હવે કુલ ચાર્ટ?","16"],["'વરસાદી જળસંગ્રહ' વિષય પર 5 જૂથ, દરેક જૂથમાં 3 વિદ્યાર્થી; દરેક જૂથમાંથી 3 ગેરહાજર – હાજર કુલ?","0"]]},{"y":"આકૃતિ દોરો અને લેબલ કરો","q":[["કોલસો ⚫ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","કોલસો"],["કુદરતી વાયુ 🔥 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","કુદરતી વાયુ"],["કોલસો ⚫ ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","કોલસો"],["પાણી 💧 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","પાણી"],["પેટ્રોલિયમ 🛢️ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","પેટ્રોલિયમ"],["પેટ્રોલિયમ 🛢️ ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","પેટ્રોલિયમ"],["ચિત્ર જુઓ : 🛢️ – કયા જૂથનું?","અપુનઃપ્રાપ્ય"],["ચિત્ર જુઓ : 🌱 – આ કોણ/શું છે?","વૃક્ષારોપણ"],["વીજ બચત 💡 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","વીજ બચત"],["જંગલ 🌳 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","જંગલ"],["જંગલ 🌳 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","જંગલ"],["ચિત્ર જુઓ : 💡 – આ કોણ/શું છે?","વીજ બચત"],["ખનિજ ⛏️ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","ખનિજ"],["વૃક્ષારોપણ 🌱 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","વૃક્ષારોપણ"],["ચિત્ર જુઓ : 🌬️ – કયા જૂથનું?","પુનઃપ્રાપ્ય"],["કુદરતી વાયુ 🔥 ને લગતી આકૃતિ/ચિત્ર દોરી મુખ્ય ભાગ લેબલ કરો.","કુદરતી વાયુ"],["વીજ બચત 💡 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","વીજ બચત"],["ચિત્ર જુઓ : 🌳 – આ કોણ/શું છે?","જંગલ"],["ચિત્ર જુઓ : 🌬️ – આ કોણ/શું છે?","પવન"],["પેટ્રોલિયમ 🛢️ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","પેટ્રોલિયમ"],["પવન 🌬️ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","પવન"],["પવન 🌬️ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","પવન"],["વરસાદી જળસંગ્રહ 🌧️ નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","વરસાદી જળસંગ્રહ"],["રિસાઇકલ ♻️ ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","રિસાઇકલ"],["જંગલ 🌳 ને લગતો નાનો ચાર્ટ બનાવી લેબલ કરો.","જંગલ"],["કુદરતી વાયુ 🔥 નું ચિત્ર/પ્રતીક દોરી નામ અને જૂથ લખો.","કુદરતી વાયુ"],["ચિત્ર જુઓ : 💡 – કયા જૂથનું?","સંરક્ષણ"],["ચિત્ર જુઓ : ⚫ – કયા જૂથનું?","અપુનઃપ્રાપ્ય"],["ચિત્ર જુઓ : 🔥 – કયા જૂથનું?","અપુનઃપ્રાપ્ય"],["ચિત્ર જુઓ : ☀️ – કયા જૂથનું?","પુનઃપ્રાપ્ય"]]},{"y":"નકશો/સમયરેખા/સ્ત્રોત આધારિત","q":[["નકશો : દક્ષિણમાં મંદિર, ઉત્તરમાં કૂવો, પૂર્વમાં શાળા, પશ્ચિમમાં પંચાયત. શાળા ની સામેની દિશામાં શું?","પંચાયત"],["નકશો : દક્ષિણમાં દવાખાનું, ઉત્તરમાં કૂવો, પશ્ચિમમાં મંદિર, પૂર્વમાં પોસ્ટ ઑફિસ. પોસ્ટ ઑફિસ ની સામેની દિશામાં શું?","મંદિર"],["નકશો : પૂર્વમાં શાળા, પશ્ચિમમાં બસ સ્ટૅન્ડ, ઉત્તરમાં પોસ્ટ ઑફિસ, દક્ષિણમાં બગીચો. શાળા ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["નકશો : વચ્ચે ઘર; પશ્ચિમમાં પંચાયત, ઉત્તરમાં પોસ્ટ ઑફિસ, દક્ષિણમાં બજાર, પૂર્વમાં દવાખાનું. ઘરથી બજાર કઈ દિશામાં?","દક્ષિણ"],["નકશો : ઉત્તરમાં દવાખાનું, પૂર્વમાં શાળા, પશ્ચિમમાં બજાર, દક્ષિણમાં કૂવો. કૂવો ની સામેની દિશામાં શું?","દવાખાનું"],["નકશો : વચ્ચે ઘર; પૂર્વમાં બસ સ્ટૅન્ડ, પશ્ચિમમાં બજાર, દક્ષિણમાં પંચાયત, ઉત્તરમાં બગીચો. ઘરથી પંચાયત કઈ દિશામાં?","દક્ષિણ"],["નકશો : દક્ષિણમાં તળાવ, પશ્ચિમમાં બજાર, ઉત્તરમાં બગીચો, પૂર્વમાં કૂવો. બજાર ની સામેની દિશામાં શું?","કૂવો"],["નકશો : દક્ષિણમાં બસ સ્ટૅન્ડ, ઉત્તરમાં પંચાયત, પશ્ચિમમાં દવાખાનું, પૂર્વમાં શાળા. પંચાયત ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["નકશો : વચ્ચે ઘર; ઉત્તરમાં બગીચો, દક્ષિણમાં પોસ્ટ ઑફિસ, પૂર્વમાં બજાર, પશ્ચિમમાં શાળા. ઘરથી શાળા કઈ દિશામાં?","પશ્ચિમ"],["નકશો : પૂર્વમાં મંદિર, પશ્ચિમમાં બજાર, ઉત્તરમાં દવાખાનું, દક્ષિણમાં તળાવ. તળાવ ની સામેની દિશામાં શું?","દવાખાનું"],["નકશો : વચ્ચે ઘર; પશ્ચિમમાં મંદિર, ઉત્તરમાં બસ સ્ટૅન્ડ, દક્ષિણમાં બગીચો, પૂર્વમાં દવાખાનું. ઘરથી દવાખાનું કઈ દિશામાં?","પૂર્વ"],["સ્ત્રોત આધારે : કુદરતી સંસાધનનું ઉદાહરણ?","પાણી"],["નકશો : પશ્ચિમમાં કૂવો, દક્ષિણમાં શાળા, ઉત્તરમાં તળાવ, પૂર્વમાં પંચાયત. પંચાયત ની સામેની દિશામાં શું?","કૂવો"],["નકશો : દક્ષિણમાં તળાવ, ઉત્તરમાં પંચાયત, પશ્ચિમમાં કૂવો, પૂર્વમાં બજાર. કૂવો ની સામેની દિશામાં શું?","બજાર"],["નકશો : પૂર્વમાં શાળા, દક્ષિણમાં તળાવ, પશ્ચિમમાં બગીચો, ઉત્તરમાં મંદિર. મંદિર ની સામેની દિશામાં શું?","તળાવ"],["સ્ત્રોત આધારે : માટીમાં રહેતા અળસિયાં શું કરે?","માટી ફળદ્રુપ બનાવે"],["નકશો : વચ્ચે ઘર; દક્ષિણમાં બગીચો, ઉત્તરમાં બસ સ્ટૅન્ડ, પશ્ચિમમાં કૂવો, પૂર્વમાં દવાખાનું. ઘરથી બગીચો કઈ દિશામાં?","દક્ષિણ"],["નકશો : ઉત્તરમાં પંચાયત, પશ્ચિમમાં બસ સ્ટૅન્ડ, દક્ષિણમાં મંદિર, પૂર્વમાં બજાર. બજાર ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["નકશો : પશ્ચિમમાં મંદિર, ઉત્તરમાં તળાવ, દક્ષિણમાં શાળા, પૂર્વમાં બસ સ્ટૅન્ડ. મંદિર ની સામેની દિશામાં શું?","બસ સ્ટૅન્ડ"],["નકશો : પૂર્વમાં શાળા, દક્ષિણમાં દવાખાનું, પશ્ચિમમાં કૂવો, ઉત્તરમાં પોસ્ટ ઑફિસ. શાળા ની સામેની દિશામાં શું?","કૂવો"],["સ્ત્રોત આધારે : માટી કેવી રીતે બને?","ખડકોના ધીમે ધીમે તૂટવાથી"],["નકશો : પૂર્વમાં પોસ્ટ ઑફિસ, ઉત્તરમાં બસ સ્ટૅન્ડ, દક્ષિણમાં પંચાયત, પશ્ચિમમાં મંદિર. મંદિર ની સામેની દિશામાં શું?","પોસ્ટ ઑફિસ"],["સ્ત્રોત આધારે : જંગલમાંથી મળતી પેદાશ?","લાકડું, મધ, ઔષધિ"],["સ્ત્રોત આધારે : સંસાધનોનો સંયમથી ઉપયોગ કેમ?","ભાવિ પેઢી માટે બચે"],["નકશો : દક્ષિણમાં પોસ્ટ ઑફિસ, પૂર્વમાં બગીચો, ઉત્તરમાં મંદિર, પશ્ચિમમાં કૂવો. બગીચો ની સામેની દિશામાં શું?","કૂવો"],["નકશો : વચ્ચે ઘર; પૂર્વમાં બજાર, પશ્ચિમમાં મંદિર, ઉત્તરમાં પોસ્ટ ઑફિસ, દક્ષિણમાં દવાખાનું. ઘરથી મંદિર કઈ દિશામાં?","પશ્ચિમ"],["સ્ત્રોત આધારે : અશ્મિભૂત બળતણ?","કોલસો અને પેટ્રોલિયમ"],["સ્ત્રોત આધારે : ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન?","સૌર ઊર્જા"],["સ્ત્રોત આધારે : અશ્મિભૂત બળતણ સળગાવવાથી?","પ્રદૂષણ થાય"],["નકશો : વચ્ચે ઘર; પૂર્વમાં પંચાયત, દક્ષિણમાં દવાખાનું, પશ્ચિમમાં શાળા, ઉત્તરમાં પોસ્ટ ઑફિસ. ઘરથી શાળા કઈ દિશામાં?","પશ્ચિમ"]]},{"y":"કોષ્ટક/ગ્રાફનું અર્થઘટન","q":[["કોષ્ટક : વર્ગ સર્વે – પવન – 15, સૌર ઊર્જા – 10. તફાવત કેટલો?","5"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – કોલસો 59, જંગલ 28, રિસાઇકલ 52 : સૌથી વધુ અને સૌથી ઓછું?","કોલસો, જંગલ"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – જંગલ 10, વૃક્ષારોપણ 13, પેટ્રોલિયમ 8 : કુલ?","31"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – કુદરતી વાયુ 30, ખનિજ 13, રિસાઇકલ 15 : સૌથી વધુ અને સૌથી ઓછું?","કુદરતી વાયુ, ખનિજ"],["કોષ્ટક : વર્ગ સર્વે – કુદરતી વાયુ – 13, જંગલ – 2. તફાવત કેટલો?","11"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – પાણી 8, રિસાઇકલ 2, વીજ બચત 7 : કુલ?","17"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – સૌર ઊર્જા 26, વૃક્ષારોપણ 5, જંગલ 21 : સૌથી વધુ અને સૌથી ઓછું?","સૌર ઊર્જા, વૃક્ષારોપણ"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – પાણી 52, જંગલ 17, પેટ્રોલિયમ 40 : સૌથી વધુ અને સૌથી ઓછું?","પાણી, જંગલ"],["કોષ્ટક : વર્ગ સર્વે – વૃક્ષારોપણ – 18, વીજ બચત – 13. તફાવત કેટલો?","5"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – રિસાઇકલ 43, જંગલ 20, પેટ્રોલિયમ 40 : સૌથી વધુ અને સૌથી ઓછું?","રિસાઇકલ, જંગલ"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – રિસાઇકલ 8, કુદરતી વાયુ 7, વરસાદી જળસંગ્રહ 10 : સૌથી ઓછાં?","કુદરતી વાયુ"],["કોષ્ટક : વર્ગ સર્વે – સૌર ઊર્જા – 9, કોલસો – 5. તફાવત કેટલો?","4"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – સૌર ઊર્જા 50, કુદરતી વાયુ 16, પવન 11 : સૌથી વધુ અને સૌથી ઓછું?","સૌર ઊર્જા, પવન"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – ખનિજ 4, સૌર ઊર્જા 6, પેટ્રોલિયમ 10 : સૌથી ઓછાં?","ખનિજ"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – સૌર ઊર્જા 7, પવન 14, વરસાદી જળસંગ્રહ 4 : સૌથી ઓછાં?","વરસાદી જળસંગ્રહ"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – કુદરતી વાયુ 5, વીજ બચત 48, પવન 59 : સૌથી વધુ અને સૌથી ઓછું?","પવન, કુદરતી વાયુ"],["કોષ્ટક : વર્ગ સર્વે – વરસાદી જળસંગ્રહ – 5, વૃક્ષારોપણ – 14. તફાવત કેટલો?","9"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – કુદરતી વાયુ 51, પવન 43, વૃક્ષારોપણ 14 : સૌથી વધુ અને સૌથી ઓછું?","કુદરતી વાયુ, વૃક્ષારોપણ"],["કોષ્ટક : વર્ગ સર્વે – પેટ્રોલિયમ – 5, રિસાઇકલ – 11. તફાવત કેટલો?","6"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – પવન 40, સૌર ઊર્જા 41, કોલસો 7 : સૌથી વધુ અને સૌથી ઓછું?","સૌર ઊર્જા, કોલસો"],["કોષ્ટક : વર્ગ સર્વે – વીજ બચત – 6, પેટ્રોલિયમ – 19. તફાવત કેટલો?","13"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – સૌર ઊર્જા 30, પવન 19, રિસાઇકલ 12 : સૌથી વધુ અને સૌથી ઓછું?","સૌર ઊર્જા, રિસાઇકલ"],["કોષ્ટક : વર્ગ સર્વે – ખનિજ – 6, પાણી – 12. તફાવત કેટલો?","6"],["કોષ્ટક : વર્ગ સર્વે – કોલસો – 19, કુદરતી વાયુ – 11. તફાવત કેટલો?","8"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – પવન 18, વરસાદી જળસંગ્રહ 21, રિસાઇકલ 53 : સૌથી વધુ અને સૌથી ઓછું?","રિસાઇકલ, પવન"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – વૃક્ષારોપણ 53, સૌર ઊર્જા 8, વરસાદી જળસંગ્રહ 41 : સૌથી વધુ અને સૌથી ઓછું?","વૃક્ષારોપણ, સૌર ઊર્જા"],["કોષ્ટક : વર્ગ સર્વે – રિસાઇકલ – 6, પાણી – 18. તફાવત કેટલો?","12"],["કોષ્ટક વાંચો – વર્ગ સર્વે (રસ ધરાવતા વિદ્યાર્થી) – વીજ બચત 4, ખનિજ 9, કુદરતી વાયુ 13 : સૌથી વધુ?","કુદરતી વાયુ"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – જંગલ 45, ખનિજ 9, વીજ બચત 32 : સૌથી વધુ અને સૌથી ઓછું?","જંગલ, ખનિજ"],["કોષ્ટકનું અર્થઘટન – પુસ્તકાલય સર્વે (વાંચનાર વિદ્યાર્થી) – વરસાદી જળસંગ્રહ 8, પાણી 36, રિસાઇકલ 38 : સૌથી વધુ અને સૌથી ઓછું?","રિસાઇકલ, વરસાદી જળસંગ્રહ"]]},{"y":"કેસ/પરિસ્થિતિ આધારિત પ્રશ્ન","q":[["પરિસ્થિતિ : પવન તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : વીજળી બચાવી. શું પરિણામ આવે અને તમે શું કરશો?","કોલસાનો વપરાશ ઘટ્યો"],["પરિસ્થિતિ : સૌર પેનલ લગાવી. શું પરિણામ આવે અને તમે શું કરશો?","વીજળી બચી"],["પરિસ્થિતિ : પેટ્રોલિયમ તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પેટ્રોલિયમ અને કોલસો શેમાંથી બન્યાં? (જવાબ કારણ સાથે લખો)","લાખો વર્ષ પહેલાંના સજીવો"],["પરિસ્થિતિ : રિસાઇકલ વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : વૃક્ષારોપણ વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : કોલસો બાળ્યો. શું પરિણામ આવે અને તમે શું કરશો?","હવા પ્રદૂષિત થઈ"],["અશ્મિભૂત બળતણ? (જવાબ કારણ સાથે લખો)","કોલસો અને પેટ્રોલિયમ"],["પરિસ્થિતિ : જંગલ નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : ખનિજ તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : વીજ બચત વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : વૃક્ષો કાપ્યાં. શું પરિણામ આવે અને તમે શું કરશો?","જમીનનું ધોવાણ વધ્યું"],["સંસાધનોનો સંયમથી ઉપયોગ કેમ? (જવાબ કારણ સાથે લખો)","ભાવિ પેઢી માટે બચે"],["'પૃથ્વી આપણી જરૂરિયાત પૂરી કરી શકે, લાલચ નહીં' – કોનું વિચાર? (જવાબ કારણ સાથે લખો)","ગાંધીજી"],["જંગલમાંથી મળતી પેદાશ? (જવાબ કારણ સાથે લખો)","લાકડું, મધ, ઔષધિ"],["પરિસ્થિતિ : વરસાદી પાણી સંગ્રહ્યું. શું પરિણામ આવે અને તમે શું કરશો?","ભૂગર્ભજળ વધ્યું"],["પરિસ્થિતિ : પેટ્રોલિયમ વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : જંગલ તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : પાણી વિશે મિત્ર ખોટી માહિતી આપે તો તમે શું કહેશો?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : રિસાઇકલ નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["પરિસ્થિતિ : પેટ્રોલિયમ નો ઉપયોગ રોજિંદા જીવનમાં ક્યાં થાય?","વિચારપૂર્ણ ઉત્તર"],["ગોબરગૅસ (બાયોગૅસ) શેમાંથી બને? (જવાબ કારણ સાથે લખો)","છાણ અને કચરો"],["પરિસ્થિતિ : રિસાઇકલ તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["પવનચક્કી શાનો ઉપયોગ કરે? (જવાબ કારણ સાથે લખો)","પવન ઊર્જા"],["પ્રાણીઓ માટે જંગલ શું છે? (જવાબ કારણ સાથે લખો)","રહેઠાણ"],["પરિસ્થિતિ : વૃક્ષારોપણ તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"],["સૂર્યપ્રકાશ શું છે? (જવાબ કારણ સાથે લખો)","ઊર્જાનો મુખ્ય સ્રોત"],["ફરી ફરી મળતું (પુનઃપ્રાપ્ય) સંસાધન? (જવાબ કારણ સાથે લખો)","સૌર ઊર્જા"],["પરિસ્થિતિ : વીજ બચત તમારા ગામમાં ન હોય તો શું થાય?","વિચારપૂર્ણ ઉત્તર"]]},{"y":"પ્રયોગ: અનુમાન-અવલોકન-તારણ","q":[["પેટ્રોલિયમ વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["રિસાઇકલ વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["વીજ બચત નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["પવન નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["કોલસો વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["પ્રયોગ/અવલોકન : વરસાદી પાણી સંગ્રહ્યું – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : ભૂગર્ભજળ વધ્યું"],["પ્રયોગ/અવલોકન : વૃક્ષો કાપ્યાં – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : જમીનનું ધોવાણ વધ્યું"],["પાણી નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["વીજ બચત વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["પ્રયોગ/અવલોકન : સૌર પેનલ લગાવી – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : વીજળી બચી"],["પ્રયોગ/અવલોકન : કોલસો બાળ્યો – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : હવા પ્રદૂષિત થઈ"],["કુદરતી વાયુ વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["સૌર ઊર્જા વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["પ્રયોગ/અવલોકન : વીજળી બચાવી – અનુમાન, અવલોકન અને તારણ લખો.","તારણ : કોલસાનો વપરાશ ઘટ્યો"],["સૌર ઊર્જા વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["વૃક્ષારોપણ ક્યાં/ક્યારે જોવા-સાંભળવા મળે તે નોંધો.","નોંધ"],["વૃક્ષારોપણ વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["ખનિજ વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["વરસાદી જળસંગ્રહ વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["રિસાઇકલ નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"],["વરસાદી જળસંગ્રહ વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["વરસાદી જળસંગ્રહ વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["કોલસો વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["કોલસો વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["પવન વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["જંગલ વિશે ઘરના વડીલને પૂછી નોંધ બનાવો.","નોંધ"],["ખનિજ વિશે ઘરે પૂછીને બે વાક્ય લખો.","પ્રવૃત્તિ"],["રિસાઇકલ વિશે માહિતી ભેગી કરી ત્રણ મુદ્દા નોંધો.","નોંધ"],["જંગલ વિશે મિત્રને વાત કહો.","પ્રવૃત્તિ"],["સૌર ઊર્જા નો અવાજ/હાવભાવ કરી બતાવો.","પ્રવૃત્તિ"]]},{"y":"ચિંતન/સ્વમૂલ્યાંકન","q":[["ચિંતન : 'વૃક્ષો કેમ જરૂરી?' – મેં શું સમજ્યું?","ઑક્સિજન, વરસાદ, જમીન રક્ષણ."],["ચિંતન : 'અશ્મિભૂત બળતણ ઘટાડવું કેમ?' – મેં શું સમજ્યું?","તે ખૂટે છે અને પ્રદૂષણ કરે."],["ચિંતન : કોલસો વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : 'સંસાધનો સંયમથી કેમ વાપરવાં?' – મેં શું સમજ્યું?","ભાવિ પેઢી માટે બચે."],["ચિંતન : કુદરતી વાયુ ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : વરસાદી જળસંગ્રહ સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : '3R કેમ?' – મેં શું સમજ્યું?","કચરો અને સંસાધન વપરાશ ઘટે."],["ચિંતન : કોલસો સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : પેટ્રોલિયમ ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : જંગલ સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : રિસાઇકલ ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : જંગલ ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : સૌર ઊર્જા સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : પાણી સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : પવન સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : સૌર ઊર્જા ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : રિસાઇકલ વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : કુદરતી વાયુ વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : વૃક્ષારોપણ સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : વૃક્ષારોપણ વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : રિસાઇકલ વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : પેટ્રોલિયમ સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : પાણી ને મારા જીવન સાથે કેવી રીતે જોડી શકું?","સ્વ-ઉત્તર"],["ચિંતન : પવન વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : કોલસો વિશે મારું સ્વમૂલ્યાંકન (1-5) અને કારણ","સ્વ-ઉત્તર"],["ચિંતન : પવન વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : વીજ બચત વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : પાણી વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"],["ચિંતન : કુદરતી વાયુ સમજવામાં મને શું અઘરું લાગ્યું?","સ્વ-ઉત્તર"],["ચિંતન : જંગલ વિશે હું શું નવું શીખ્યો/શીખી?","સ્વ-ઉત્તર"]]}],"tp":[[0,2],[0,4],[1,5],[1,6],[2,10],[2,11],[3,7],[3,16],[4,3],[4,18],[5,9],[5,21],[6,0],[6,17],[7,4],[7,22],[8,21],[8,22],[9,7],[9,12],[10,3],[10,14],[11,17],[11,29],[12,19],[12,24],[13,4],[13,10],[14,1],[14,27]],"pr":[[1,3],[4,6],[7,9],[10,12],[13,15],[16,18],[19,21],[22,24],[25,27],[28,30],[31,33],[34,36],[37,39],[40,42],[43,45]],"p":["🔬🧪🌱⚡⭐","પ્રયોગ કરીએ"]},{"no":"12","t":"પૃથ્વીની પેલે પાર","q":[]}]},"crit":{"બહુવિકલ્પી પ્રશ્ન (MCQ)":"અવધારણા સમજ અને ગેરસમજનું નિદાન.","બહુ-પસંદગી પ્રશ્ન":"એકથી વધુ જવાબની સૂચના સ્પષ્ટ.","ખાલી જગ્યા/પરિભાષા":"પરિભાષા અને એકમોની ચોકસાઈ.","નિવેદન તપાસો અને સુધારો":"સમજ અને ખોટી માન્યતા સુધારવાની ક્ષમતા.","ટૂંકા જવાબ (3-5 વાક્ય)":"વિષયની ચોકસાઈ અને યોગ્ય ઉદાહરણ.","વિસ્તૃત/રચનાત્મક જવાબ":"ક્રમ, પુરાવા/ઉદાહરણ અને સ્પષ્ટતા.","કારણ-પરિણામ અને તારણ":"તાર્કિક કડી અને સંતુલિત જવાબ.","તુલનાત્મક કોષ્ટક":"તુલનાના યોગ્ય માપદંડ.","ગણિતીય/જીવન આધારિત સમસ્યા":"પદ્ધતિ, ગણતરી, એકમ અને તાર્કિકતા.","આકૃતિ દોરો અને લેબલ કરો":"લેબલની ચોકસાઈ અને આવશ્યક ભાગો.","નકશો/સમયરેખા/સ્ત્રોત આધારિત":"સ્ત્રોતમાંથી સાચી માહિતી મેળવવી.","કોષ્ટક/ગ્રાફનું અર્થઘટન":"ડેટા સમજ અને યોગ્ય નિષ્કર્ષ.","કેસ/પરિસ્થિતિ આધારિત પ્રશ્ન":"જ્ઞાનનો નવી પરિસ્થિતિમાં ઉપયોગ.","પ્રયોગ: અનુમાન-અવલોકન-તારણ":"પ્રયોગની સલામતી અને પુરાવા આધારિત તારણ.","ચિંતન/સ્વમૂલ્યાંકન":"પ્રામાણિક ચિંતન અને આગળના શીખવાના લક્ષ્ય."}};</script>
+<script>
+/* ===== ધોરણ અને વિષયની માહિતી ===== */
+const STDS=[
+ {k:'bv',n:'બાલવાટિકા',s:'બા',c:'#db2777'},{k:'1',n:'ધોરણ 1',s:'1',c:'#ea580c'},{k:'2',n:'ધોરણ 2',s:'2',c:'#ca8a04'},
+ {k:'3',n:'ધોરણ 3',s:'3',c:'#16a34a'},{k:'4',n:'ધોરણ 4',s:'4',c:'#0d9488'},{k:'5',n:'ધોરણ 5',s:'5',c:'#0284c7'},
+ {k:'6',n:'ધોરણ 6',s:'6',c:'#4f46e5'},{k:'7',n:'ધોરણ 7',s:'7',c:'#7c3aed'},{k:'8',n:'ધોરણ 8',s:'8',c:'#be123c'}];
+const SUBJ={guj:['ગુજરાતી','#2563eb','📚'],mat:['ગણિત','#ea580c','🔢'],env:['પર્યાવરણ','#16a34a','🌳'],sci:['વિજ્ઞાન','#0d9488','🔬'],ss:['સામાજિક વિજ્ઞાન','#7c3aed','🌏'],eng:['અંગ્રેજી','#0284c7','🔤'],hin:['હિન્દી','#db2777','📖'],san:['સંસ્કૃત','#b45309','🕉️']};
+const READY=window.READY||{}; /* કયા ધોરણની માહિતી તૈયાર છે */
+const IDX=window.IDX||{};     /* ડાબા મેનુ માટે પાઠની યાદી */
+const SITE='https://sanju13787-boop.github.io/prernapushp/quiz/';
+const DATA={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=['ક','ખ','ગ','ઘ'];
+const pad=n=>String(n).padStart(2,'0');
+const WAI='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>';
+const SIGN='\n— Created By સંજય કતબા';
+
+/* ===== શાળાનું નામ (ઉપકરણમાં સાચવાય) ===== */
+let SCHOOL='';try{SCHOOL=localStorage.getItem('qz_school')||''}catch(e){}
+
+/* ===== WhatsApp પર લખાણ/લિંક મોકલવી ===== */
+function share(text){
+ const whatsappUrl="https://wa.me/?text="+encodeURIComponent(text);
+ const w=window.open(whatsappUrl,"_blank","noopener,noreferrer");
+ if(!w) location.href=whatsappUrl; /* popup બંધ હોય તો એ જ ટૅબમાં ખોલો */
+}
+/* ===== WhatsApp પર સીધી PDF ફાઇલ મોકલવી =====
+ મોબાઇલમાં ફોનનું "Share" ખૂલે છે, તેમાં WhatsApp પસંદ કરતાં PDF ફાઇલ જ જાય છે.
+ પ્રકારની PDF : પાઠની "બધા પ્રશ્નો" PDF માંથી તે પ્રકારનાં પાન બ્રાઉઝરમાં જ કાઢીને (pdf-lib) બનાવાય છે.
+ જે ઉપકરણ ફાઇલ શેર ન કરી શકે (કમ્પ્યુટર), ત્યાં WhatsApp માં PDF ની લિંક જાય છે. */
+const absUrl=u=>/^https?:/.test(u)?u:(location.protocol==='file:'?SITE+u:new URL(u,location.href).href);
+const BUF={};
+async function pdfBuf(url){if(!BUF[url]){const r=await fetch(absUrl(url));if(!r.ok)throw new Error('fetch');BUF[url]=await r.arrayBuffer()}return BUF[url]}
+function loadLib(){return window.PDFLib?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'||window.SOLO?SITE:'')+'js/pdf-lib.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function pdfBlob(url,range){
+ const buf=await pdfBuf(url);
+ if(!range) return new Blob([buf],{type:'application/pdf'});
+ await loadLib();
+ const src=await PDFLib.PDFDocument.load(buf),out=await PDFLib.PDFDocument.create(),idx=[];
+ for(let p=range[0];p<=range[1];p++)idx.push(p-1);
+ (await out.copyPages(src,idx)).forEach(p=>out.addPage(p));
+ return new Blob([await out.save()],{type:'application/pdf'});
+}
+let READYFILE=null; /* શેર માટે તૈયાર ફાઇલ (ફોન બીજી વાર દબાવવાનું કહે ત્યારે) */
+async function sharePdf(btn,url,name,caption,range){
+ const old=btn.dataset.old||btn.innerHTML;btn.dataset.old=old;
+ if(READYFILE&&READYFILE.btn===btn){const f=READYFILE.file;READYFILE=null;btn.innerHTML=old;
+  try{await navigator.share({files:[f],title:name,text:caption})}catch(e){}return}
+ btn.innerHTML='⏳ PDF તૈયાર થાય છે…';btn.disabled=true;
+ const linkText=caption+'\n\n📄 PDF : '+absUrl(url)+(range?`\n(પાન ${range[0]} થી ${range[1]})`:'')+SIGN;
+ try{
+  if(navigator.canShare&&navigator.share){
+   const f=new File([await pdfBlob(url,range)],name,{type:'application/pdf'});
+   if(navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:name,text:caption});btn.innerHTML=old}
+    catch(e){ if(e.name==='NotAllowedError'){READYFILE={btn,file:f};btn.innerHTML='📤 PDF તૈયાર – ફરી દબાવો'} else btn.innerHTML=old }
+    return;
+   }
+  }
+  btn.innerHTML=old;share(linkText);
+ }catch(e){btn.innerHTML=old;share(linkText)}
+ finally{btn.disabled=false}
+}
+async function viewPdf(url,range){
+ if(!range){window.open(absUrl(url),'_blank');return}
+ const w=window.open('','_blank');if(w)w.document.write('<p style="font:20px sans-serif;padding:20px">⏳ PDF તૈયાર થાય છે…</p>');
+ try{const u=URL.createObjectURL(await pdfBlob(url,range));if(w)w.location.href=u;else location.href=u}catch(e){if(w)w.location.href=absUrl(url)}
+}
+
+/* ===== ધોરણની માહિતી લોડ કરવી (data/<std>.js) ===== */
+function loadStd(k){
+ return new Promise((res,rej)=>{
+  if(DATA[k]) return res(DATA[k]);
+  if(window['QZ_'+k]){DATA[k]=window['QZ_'+k];return res(DATA[k])} /* એક-પાઠ ફાઇલમાં માહિતી અંદર જ છે */
+  const s=document.createElement('script');s.src='data/'+k+'.js?v='+(window.VER||1);
+  s.onload=()=>{DATA[k]=window['QZ_'+k];res(DATA[k])};
+  s.onerror=()=>rej();document.head.appendChild(s);
+ });
+}
+
+/* ===== નિશ્ચિત ક્રમે મિશ્રણ ===== */
+function seeded(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function shuffled(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===== ડાબી બાજુનું મેનુ : ધોરણ → વિષય → પાઠ ===== */
+function sideMenu(cur){
+ let h=`<a class="sh ${!cur.k?'on':''}" href="#/">🏠 હોમ</a>`;
+ STDS.forEach(s=>{
+  const ix=IDX[s.k];
+  if(!ix){h+=`<div class="ss off"><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}<small>ટૂંક સમયમાં</small></div>`;return}
+  h+=`<details class="ss" ${cur.k===s.k?'open':''}><summary><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}</summary>`;
+  Object.entries(ix).forEach(([sk,ls])=>{
+   h+=`<div class="sb" style="color:${SUBJ[sk][1]}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</div>`;
+   ls.forEach(([no,t,ok],i)=>{
+    const on=cur.k===s.k&&cur.sk===sk&&cur.i===i;
+    h+=ok?`<a class="sl ${on?'on':''}" href="#/l/${s.k}/${sk}/${i}">${no?no+'. ':''}${esc(t)}</a>`:`<span class="sl off">${no?no+'. ':''}${esc(t)}</span>`;
+   });
+  });
+  h+='</details>';
+ });
+ $('#side').innerHTML=h;
+ const on=$('#side .sl.on');if(on&&innerWidth>900)on.scrollIntoView({block:'nearest'});
+}
+function closeSide(){document.body.classList.remove('sideopen')}
+$('#mbtn').onclick=()=>document.body.classList.toggle('sideopen');
+$('#shade').onclick=closeSide;
+$('#bshare').onclick=()=>{const u=SITE,t='પ્રેરણાપુષ્પ – ગૃહકાર્ય, MCQ ક્વિઝ અને એકમ કસોટી\n'+u;if(navigator.share)navigator.share({title:'પ્રેરણાપુષ્પ',text:t,url:u}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
+
+/* ===== રૂટ ===== */
+window.addEventListener('hashchange',route);
+function route(){
+ if(window.SOLO&&!/^#\/[lq]\//.test(location.hash)){location.hash=window.SOLO;return}
+ const p=location.hash.replace(/^#\/?/,'').split('/');
+ window.scrollTo(0,0);closeSide();
+ document.body.classList.toggle('kid',p[0]==='q');
+ if(p[0]==='s'&&p[1]){sideMenu({k:p[1]});return stdPage(p[1])}
+ if(p[0]==='l'&&p[3]){sideMenu({k:p[1],sk:p[2],i:+p[3]});return lessonPage(p[1],p[2],+p[3],p[4]||'')}
+ if(p[0]==='q'&&p[3]) return kidQuiz(p[1],p[2],+p[3]);
+ sideMenu({});home(/gradeSection/.test(location.hash)?'std':/studySection/.test(location.hash)?'study':'');
+}
+
+let HS={k:null,sk:null};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2400)}
+function navOn(n){document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('active',a.dataset.n===n))}
+function home(goto){
+ const ready=STDS.filter(s=>IDX[s.k]);
+ if(!HS.k||!IDX[HS.k]) HS.k=(ready[0]||STDS[0]).k;
+ const tot=Object.values(READY).reduce((a,b)=>a+b,0);
+ let h=`<section class="hero"><div class="eyebrow">✨ શૈક્ષણિક વર્ષ 2026-27 · દ્વિતીય સત્ર</div>
+ <h2>ચાલો રમતાં રમતાં શીખીએ!</h2>
+ <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), 30 MCQ ઓનલાઇન ક્વિઝ અને 30 ગુણની એકમ કસોટી.</p>
+ <a class="hero-btn" href="#/#gradeSection">મારું ધોરણ પસંદ કરો →</a></section>
+ <div class="search"><span>⌕</span><input id="searchBox" placeholder="પાઠ, વિષય કે ધોરણ શોધો..."><button id="sbtn">શોધો</button></div>
+ <section class="stats">
+  <div class="stat"><div class="i">🎒</div><div><strong>${ready.length}</strong><small>ધોરણો તૈયાર</small></div></div>
+  <div class="stat"><div class="i">📖</div><div><strong>${tot}</strong><small>અભ્યાસ પાઠ</small></div></div>
+  <div class="stat"><div class="i">🎯</div><div><strong>30</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
+  <div class="stat"><div class="i">📝</div><div><strong>30</strong><small>ગુણની કસોટી</small></div></div>
+ </section>
+ <section class="section" id="gradeSection"><div class="section-head"><h2>📚 ધોરણ પસંદ કરો</h2><small>ધોરણ પર ટચ કરો</small></div><div class="grades">`;
+ STDS.forEach(s=>{const r=READY[s.k];
+  h+=`<button class="grade ${HS.k===s.k?'active':''} ${r?'':'off'}" data-k="${s.k}" style="--c:${s.c}"><span class="gnum">${s.s}</span><span class="gname"><b>${s.n}</b><small>${r?r+' પાઠ':'ટૂંક સમયમાં'}</small></span><span class="arrow">›</span></button>`});
+ h+=`</div></section><section class="section" id="studySection"><div class="section-head"><h2 id="studyTitle"></h2><small>પસંદગી કરો</small></div>
+ <div class="panel"><div class="subjects" id="subjects"></div><div class="lesson-list" id="lessonList"></div></div></section>
+ <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 30 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
+ $('#view').innerHTML=h;navOn(goto==='study'?'study':goto==='std'?'std':'home');
+ document.querySelectorAll('.grade').forEach(b=>b.onclick=()=>{if(!IDX[b.dataset.k]){toast('આ ધોરણની સામગ્રી ટૂંક સમયમાં ઉમેરાશે.');return}
+  HS.k=b.dataset.k;HS.sk=null;document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===b));renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'})});
+ const doS=()=>searchItems($('#searchBox').value);$('#sbtn').onclick=doS;$('#searchBox').onkeydown=e=>{if(e.key==='Enter')doS()};
+ renderStudy();
+ if(goto) setTimeout(()=>$(goto==='std'?'#gradeSection':'#studySection').scrollIntoView({behavior:'smooth'}),60);
+}
+function renderStudy(q){
+ const st=STDS.find(s=>s.k===HS.k),ix=IDX[HS.k]||{},sks=Object.keys(ix);
+ if(!HS.sk||!ix[HS.sk]) HS.sk=sks[0];
+ $('#studyTitle').textContent='📘 '+st.n+' – વિષય';
+ $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</button>`).join('');
+ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{HS.sk=b.dataset.sk;renderStudy()});
+ lessonCards(HS.k,HS.sk,ix[HS.sk]||[]);
+}
+function lessonCards(k,sk,ls,label){
+ const st=STDS.find(s=>s.k===k);
+ let h='';
+ ls.forEach((x,j)=>{const [no,t,ok]=x,i=x[3]!==undefined?x[3]:j,kk=x[4]||k,s2=x[5]||sk,st2=STDS.find(s=>s.k===kk);
+  if(!ok){h+=`<article class="lesson wait"><div class="lesson-head"><span class="lnum">${esc(no||i+1)}</span><span class="ltitle"><b>${esc(t)}</b><small>ટૂંક સમયમાં ઉમેરાશે</small></span></div></article>`;return}
+  const base=`#/l/${kk}/${s2}/${i}`;
+  h+=`<article class="lesson"><a class="lesson-head" href="${base}"><span class="lnum">${esc(String(no||i+1).padStart(2,'0'))}</span><span class="ltitle"><b>${esc(t)}</b><small>${st2.n} · ${SUBJ[s2][0]}</small></span><span class="lem">${SUBJ[s2][2]}</span></a>
+  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 30 MCQ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
+ $('#lessonList').innerHTML=h||'<div class="note">આ વિષયના પાઠ ટૂંક સમયમાં ઉમેરાશે.</div>';
+}
+function searchItems(q){q=(q||'').trim();if(!q)return;
+ const si=STDS.findIndex(s=>s.n.includes(q)||s.s===q);
+ if(si>=0&&IDX[STDS[si].k]){HS.k=STDS[si].k;HS.sk=null;home('study');return}
+ for(const [sk,v] of Object.entries(SUBJ)) if(v[0].includes(q)&&IDX[HS.k]&&IDX[HS.k][sk]){HS.sk=sk;renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'});return}
+ const res=[];STDS.forEach(s=>Object.entries(IDX[s.k]||{}).forEach(([sk,ls])=>ls.forEach((x,i)=>{if(x[1].includes(q))res.push([x[0],x[1],x[2],i,s.k,sk])})));
+ if(!res.length){toast('શોધ માટે પરિણામ મળ્યું નથી.');return}
+ $('#studyTitle').textContent='🔎 "'+q+'" – '+res.length+' પાઠ';$('#subjects').innerHTML='';lessonCards(HS.k,HS.sk,res.slice(0,40));$('#studySection').scrollIntoView({behavior:'smooth'});
+}
+async function stdPage(k){HS.k=k;HS.sk=null;home('study')}
+
+/* ===== પાઠનું પોસ્ટર : વિષયનો ખ્યાલ આપે તેવાં ચિત્રો ===== */
+function posterHtml(info){
+ const p=info.l.p||['⭐🌈⭐',''],em=[...new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(p[0])].map(x=>x.segment);
+ return `<div class="poster" style="--pc:${SUBJ[info.sk][1]}">
+  <div class="pe">${em.map((e,j)=>`<span style="animation-delay:${j*.25}s">${e}</span>`).join('')}</div>
+  <div class="pt"><small>${info.std} · ${SUBJ[info.sk][2]} ${info.sub}</small><b>${esc(info.unit)}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</div></div>`;
+}
+
+/* ===== પાઠ પાનું ===== */
+let ST={};
+function lessonInfo(D,k,sk,i){const st=STDS.find(s=>s.k===k),l=D.les[sk][i];
+ return l&&{k,sk,i,std:st.n,sub:SUBJ[sk][0],unit:(l.no?l.no+'. ':'')+l.t,l,crit:D.crit||{},pb:(location.protocol==='file:'||window.SOLO?SITE:'')+`pdf/${k}-${sk}-${i+1}`}}
+async function lessonPage(k,sk,i,tab){
+ let D;try{D=await loadStd(k)}catch(e){return home()}
+ const info=lessonInfo(D,k,sk,i);
+ if(!info||!info.l.q||!info.l.q.length) return stdPage(k);
+ const l=info.l,key=k+'/'+sk+'/'+i;
+ if(!tab) tab=l.b?'bank':'hw';
+ if(ST.key!==key) ST={key,hw:{},ts:{},done:false,chk:{}};
+ let h=`<p class="crumb"><a href="#/">હોમ</a> › <a href="#/s/${k}">${info.std}</a> › ${info.sub}</p>
+ ${posterHtml(info)}
+ <div class="head">
+ <div class="meta"><span>ધોરણ : <b>${info.std}</b></span><span>વિષય : <b>${info.sub}</b></span><span>સત્ર : <b>દ્વિતીય, 2026-27</b></span></div>
+ <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (સંદેશમાં આવશે)" value="${esc(SCHOOL)}"></div>
+ <div class="tabs">
+  ${l.b?`<button data-t="bank">📚 પ્રકારવાર પ્રશ્નો</button>`:''}
+  <button data-t="hw">🎯 30 MCQ ઓનલાઇન ક્વિઝ</button>
+  <button data-t="ts">📝 30 ગુણની એકમ કસોટી</button>
+  <button data-t="key">🔑 શિક્ષક : જવાબ કુંજી</button>
+ </div>
+ ${l.lo&&l.lo.length?`<details class="lo noprint"><summary>🎯 અધ્યયન નિષ્પત્તિ (${l.lo.length})</summary>${l.lo.map(([c,t])=>`<div><b>${esc(c)}</b> ${esc(t)}</div>`).join('')}</details>`:''}
+ </div><div id="body"></div>`;
+ $('#view').innerHTML=h;
+ $('#sch').addEventListener('change',e=>{SCHOOL=e.target.value.trim();try{localStorage.setItem('qz_school',SCHOOL)}catch(_){}});
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.onclick=()=>{location.hash=`#/l/${k}/${sk}/${i}/${b.dataset.t}`}});
+ if(tab==='ts') (l.b?bankTestView(info):testView(info)); else if(tab==='key') keyView(info); else if(tab==='bank'&&l.b) bankView(info); else hwView(info);
+}
+function headText(info,title){
+ return (SCHOOL?`🏫 ${SCHOOL}\n`:'')+`${title}\nધોરણ : ${info.std} | વિષય : ${info.sub}\nએકમ : ${info.unit}`;
+}
+const fname=(info,part)=>`${info.std}_${info.sub}_${info.l.t}_${part}.pdf`.replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'_');
+const quizLink=info=>(location.protocol==='file:'||window.SOLO?SITE:location.href.split('#')[0])+`#/q/${info.k}/${info.sk}/${info.i}`;
+
+/* ===== MCQ પ્રશ્ન કાર્ડ ===== */
+function optsHtml(q,qi){
+ const big=q.o.every(o=>[...o].length<=12&&/\p{Extended_Pictographic}/u.test(o));
+ return `<div class="opts ${big?'big':''}">`+q.o.map((o,j)=>`<button class="opt" data-q="${qi}" data-o="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')+'</div>';
+}
+function qHtml(q){const [a,b]=q.t.split('||');return esc(a)+(b?`<span class="em">${esc(b)}</span>`:'')}
+
+/* ===== 30 MCQ ઓનલાઇન ક્વિઝ =====
+ શિક્ષક "ક્વિઝની લિંક" WhatsApp પર મોકલે; બાળક લિંક ખોલી નામ લખી ક્વિઝ રમે અને પરિણામ શિક્ષકને મોકલે. */
+function quizCards(info,box,score,onDone){
+ const l=info.l,n=l.q.length;let h='';
+ l.q.forEach((q,qi)=>{h+=`<div class="card" id="c${qi}"><div class="ctop"><span class="id">${qi+1} / ${n}</span><span class="tag">${esc(q.y||'MCQ')}</span><span class="mk">1 ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,qi)}<div class="fbx"></div></div>`});
+ box.innerHTML=h;
+ const upd=()=>{const a=Object.keys(ST.hw).length,c=Object.entries(ST.hw).filter(([qi,o])=>l.q[qi].a===o).length;
+  score.innerHTML=`જવાબ આપ્યા : <b>${a}/${n}</b> · સાચા ⭐ <b>${c}</b> · ખોટા <b>${a-c}</b>`;if(a===n)onDone(c,n)};
+ const paint=qi=>{const card=$('#c'+qi),o=ST.hw[qi],q=l.q[qi];if(o===undefined)return;
+  card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+  card.querySelector('.fbx').innerHTML=o===q.a?`<div class="fb ok">સાચો જવાબ! ${esc(q.e||'')}</div>`:`<div class="fb bad">સાચો જવાબ : (${L[q.a]}) ${esc(q.o[q.a])}. ${esc(q.e||'')}</div>`;};
+ Object.keys(ST.hw).forEach(paint);upd();
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(ST.hw[qi]!==undefined)return;ST.hw[qi]=+b.dataset.o;paint(qi);upd();
+  const nx=$('#c'+(qi+1));if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),700)});
+}
+function resultHtml(c,n){return `<div class="result"><div class="big">${c} / ${n}</div><div style="font-size:30px">${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}</div><div>${c>=27?'🏆 ઉત્તમ! શાબાશ!':c>=21?'👏 ખૂબ સરસ!':c>=15?'🙂 સારું! થોડું ફરી શીખીએ.':'📖 ફરી પ્રયત્ન કરીએ!'}</div></div>`}
+function hwView(info){
+ const link=quizLink(info);
+ let h=`<div class="linkbox noprint"><b>🔗 બાળકો માટે ઓનલાઇન ક્વિઝની લિંક</b>
+ <div class="lk">${esc(link)}</div>
+ <div class="bar"><button class="btn wa" id="shL">${WAI} ક્વિઝની લિંક WhatsApp પર મોકલો</button><button class="btn" id="cpL">📋 લિંક કૉપી કરો</button><a class="btn pr" style="text-decoration:none" href="${esc(link)}" target="_blank">▶️ ક્વિઝ ખોલો</a></div>
+ <small>બાળક લિંક ખોલી પોતાનું નામ લખે, 30 પ્રશ્નો રમે અને છેલ્લે પરિણામ WhatsApp પર શિક્ષકને મોકલે.</small></div>
+ <div class="score noprint" id="sc"></div><div class="bar noprint"><button class="btn" id="reset">↺ ફરીથી શરૂ કરો</button></div><div id="qz"></div><div id="res"></div>`;
+ $('#body').innerHTML=h;
+ $('#shL').onclick=()=>share((SCHOOL?`🏫 ${SCHOOL}\n`:'')+`🎯 આજની ઓનલાઇન ક્વિઝ (30 પ્રશ્નો)\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\n\n👇 લિંક ખોલો, નામ લખો અને ક્વિઝ રમો :\n${link}`+SIGN);
+ $('#cpL').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('#cpL').textContent='✔ કૉપી થઈ'};
+ $('#reset').onclick=()=>{ST.hw={};hwView(info)};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{$('#res').innerHTML=resultHtml(c,n)});
+}
+/* બાળકનું ક્વિઝ પાનું (લિંક દ્વારા) : ફક્ત ક્વિઝ, શિક્ષક ટૅબ વગર */
+async function kidQuiz(k,sk,i){
+ let D;try{D=await loadStd(k)}catch(e){$('#view').innerHTML='<p class="warn">ક્વિઝ લોડ ન થઈ. ઇન્ટરનેટ તપાસી ફરી ખોલો.</p>';return}
+ const info=lessonInfo(D,k,sk,i);if(!info)return home();
+ const key='q'+k+sk+i;if(ST.key!==key)ST={key,hw:{}};
+ let nm='';try{nm=localStorage.getItem('qz_name')||''}catch(e){}
+ $('#view').innerHTML=`${posterHtml(info)}
+ <div class="head"><div class="school"><span>🧒 તારું નામ :</span><input id="knm" placeholder="અહીં તારું નામ લખ" value="${esc(nm)}"></div>
+ ${k==='bv'||k==='1'||k==='2'?'<div class="note">👩‍🏫 વાલી પ્રશ્ન વાંચી સંભળાવે, બાળક સાચો જવાબ દબાવે.</div>':''}</div>
+ <div class="score" id="sc"></div><div id="qz"></div><div id="res"></div>`;
+ $('#knm').onchange=e=>{try{localStorage.setItem('qz_name',e.target.value.trim())}catch(_){}};
+ quizCards(info,$('#qz'),$('#sc'),(c,n)=>{
+  $('#res').innerHTML=resultHtml(c,n)+`<div class="bar" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ શિક્ષકને WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>{const wrong=info.l.q.map((q,qi)=>ST.hw[qi]===q.a?null:qi+1).filter(Boolean);
+   share(`🎯 ઓનલાઇન ક્વિઝ – પરિણામ\nનામ : ${$('#knm').value.trim()||'—'}\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\nગુણ : ${c} / ${n} ${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}\n${wrong.length?'ખોટા પ્રશ્ન નંબર : '+wrong.join(', '):'બધા જવાબ સાચા! 🏆'}`+SIGN)};
+  setTimeout(()=>$('#res').scrollIntoView({behavior:'smooth'}),800)});
+}
+
+/* ===== 30 ગુણની MCQ કસોટી (પ્રશ્નબેંક ન હોય તેવા પાઠ માટે) =====
+ બાલવાટિકા, ધોરણ 1-2 : 30 × 1 ; ધોરણ 3-8 : 10 × 1 + 10 × 2 = 30 */
+function testPlan(info){
+ const l=info.l,seed=info.k+info.sk+info.i,n=l.q.length,idx=l.q.map((_,i)=>i);
+ if(['bv','1','2'].includes(info.k)) return {order:shuffled(idx,seed),marks:idx.map(()=>1)};
+ const h=Math.ceil(n/2);
+ const A=shuffled(idx.slice(0,h),seed+'A').slice(0,10).sort((x,y)=>x-y);
+ const B=shuffled(idx.slice(h),seed+'B').slice(0,10).sort((x,y)=>x-y);
+ return {order:A.concat(B),marks:A.map(()=>1).concat(B.map(()=>2))};
+}
+function testView(info){
+ const l=info.l,{order,marks}=testPlan(info),total=marks.reduce((a,b)=>a+b,0);
+ let h=`<div class="bar"><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF તરીકે સાચવો</button><button class="btn" id="rst">↺ નવી કસોટી</button></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : કસોટીના ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid">${SCHOOL?`<label>શાળા : <b>${esc(SCHOOL)}</b></label>`:''}<label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label>
+ <label>સમય : <b>${['bv','1','2'].includes(info.k)?'30 મિનિટ':'45 મિનિટ'}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>તારીખ : <input id="sdt"></label></div></div><div id="res"></div>`;
+ order.forEach((qi,ti)=>{const q=l.q[qi];
+  h+=`<div class="card" id="t${ti}"><div class="ctop"><span class="id">${ti+1}</span><span class="tag">મૂળ ID : અ-${pad(qi+1)}</span><span class="mk">${marks[ti]} ગુણ</span></div>
+  <div class="qt">${qHtml(q)}</div>${optsHtml(q,ti)}<div class="fbx"></div></div>`;});
+ h+=`<div class="bar noprint" style="justify-content:center"><button class="btn pr" id="sub">✅ કસોટી પૂર્ણ કરો અને ગુણ જુઓ</button></div>`;
+ $('#body').innerHTML=h;
+ const paintSel=()=>order.forEach((qi,ti)=>$('#t'+ti).querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',ST.ts[ti]===j)));
+ const showRes=()=>{let c=0;order.forEach((qi,ti)=>{const q=l.q[qi],o=ST.ts[ti],card=$('#t'+ti);
+   card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.remove('sel');b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
+   if(o===q.a)c+=marks[ti];});
+  $('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ WhatsApp પર મોકલો</button></div>`;
+  $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN);
+  $('#res').scrollIntoView({behavior:'smooth'});};
+ if(ST.done) showRes(); else paintSel();
+ $('#body').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ST.done)return;ST.ts[+b.dataset.q]=+b.dataset.o;paintSel()});
+ $('#sub').onclick=()=>{if(ST.done)return;const left=order.length-Object.keys(ST.ts).length;
+  if(left&&!$('#sub').dataset.ask){$('#sub').dataset.ask=1;$('#sub').textContent=`⚠ ${left} પ્રશ્ન બાકી છે – છતાં પૂર્ણ કરવા ફરી દબાવો`;return}
+  ST.done=true;showRes()};
+ $('#rst').onclick=()=>{ST.ts={};ST.done=false;testView(info)};
+}
+
+/* ===== પ્રકારવાર પ્રશ્નો =====
+ દરેક પ્રશ્નપ્રકારના 30 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
+ WhatsApp પર સીધી PDF : દરેક પ્રકારની PDF અને પાઠના બધા પ્રશ્નોની PDF (pdfgen.py બનાવે છે). */
+const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
+function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
+function bankView(info){
+ const l=info.l,pb=info.pb,tot=l.b.reduce((a,s)=>a+s.q.length,0);
+ let h=`<div class="allpdf noprint"><div><b>📚 આ પાઠના બધા પ્રશ્નો</b><small>${l.b.length} પ્રકાર · ${tot} પ્રશ્નો</small></div>
+  <div class="bar"><button class="btn wa" data-pdf="all">${WAI} બધા પ્રશ્નોની PDF WhatsApp પર</button>
+  <a class="btn pr" style="text-decoration:none" href="${pb}-all.pdf" target="_blank">📄 PDF જુઓ</a>
+  <a class="btn gold" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">🔑 જવાબ સાથેની PDF (શિક્ષક)</a></div></div>
+ <div class="bar noprint"><button class="btn" id="ans">👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)</button></div>
+ ${info.k==='bv'?'<div class="note">👩‍🏫 બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.</div>':''}`;
+ l.b.forEach((sec,si)=>{
+  h+=`<details class="sec"><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
+  <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
+  <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
+  ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
+  ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div></div>`}).join('')}
+  </div></details>`;});
+ $('#body').innerHTML=h;
+ $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
+ $('#body').querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>{const v=b.dataset.pdf;
+  if(v==='all') sharePdf(b,`${pb}-all.pdf`,fname(info,'બધા_પ્રશ્નો'),headText(info,'📚 ગૃહકાર્ય – બધા પ્રકારવાર પ્રશ્નો'));
+  else {const si=+v;sharePdf(b,`${pb}-all.pdf`,fname(info,`પ્રકાર${si+1}`),headText(info,`📚 ગૃહકાર્ય – ${l.b[si].y} (${l.b[si].q.length} પ્રશ્નો)`),(l.pr||[])[si])}});
+ $('#body').querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewPdf(`${pb}-all.pdf`,(l.pr||[])[+b.dataset.view]));
+ pdfBuf(`${pb}-all.pdf`).catch(()=>{}); /* પહેલેથી લાવી રાખો, જેથી શેર ઝડપી થાય */
+}
+
+/* ===== 30 ગુણની એકમ કસોટી : પ્રકારવાર પ્રશ્નોમાંથી (build વખતે નક્કી થયેલા l.tp) ===== */
+function bankTestView(info){
+ const l=info.l,pick=l.tp,pb=info.pb,total=pick.length;
+ let h=`<div class="allpdf noprint"><div><b>📝 એકમ કસોટી (30 ગુણ)</b><small>${total} પ્રશ્ન × 1 ગુણ · દરેક પ્રકારમાંથી</small></div>
+ <div class="bar"><button class="btn wa" id="shT">${WAI} કસોટીની PDF WhatsApp પર</button>
+ <a class="btn pr" style="text-decoration:none" href="${pb}-test.pdf" target="_blank">📄 કસોટી PDF જુઓ</a>
+ <a class="btn gold" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">🔑 કસોટીની જવાબ કુંજી PDF</a></div></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid"><label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>મેળવેલ ગુણ : <b id="got">—</b></label></div>
+ <p style="font-size:15px;color:var(--muted);margin:10px 0 0">${info.k==='bv'?'👩‍🏫 શિક્ષક દરેક પ્રવૃત્તિ બાળક પાસે કરાવે/પૂછે અને ✓ (1 ગુણ) કે ✗ (0 ગુણ) દબાવે. કુલ ગુણ આપોઆપ ગણાશે.':'શિક્ષક ✓/✗ દબાવી ગુણ આપી શકે.'}</p></div><div class="card">`;
+ let last=-1;
+ pick.forEach(([si,qi],ti)=>{const q=l.b[si].q[qi],[a,b]=q[0].split('||');
+  if(si!==last){h+=`<div class="tsec">${esc(l.b[si].y)}</div>`;last=si}
+  h+=`<div class="bq"><span class="id">${ti+1}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div style="font-size:13px;color:var(--muted)">મૂળ ID : ${bid(si,qi)} · 1 ગુણ</div></div>
+  <span class="chk noprint"><button data-c="${ti}:1" class="${ST.chk[ti]===1?'y':''}">✓</button><button data-c="${ti}:0" class="${ST.chk[ti]===0?'x':''}">✗</button></span></div>`;});
+ h+='</div><div id="res"></div>';
+ $('#body').innerHTML=h;
+ const upd=()=>{const v=Object.values(ST.chk),c=v.reduce((a,b)=>a+b,0);$('#got').textContent=v.length?`${c} / ${total} (${v.length} તપાસ્યા)`:'—';
+  if(v.length===total){$('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ વાલીને WhatsApp પર મોકલો</button></div>`;
+   $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN)}};
+ upd();
+ $('#body').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [ti,v]=b.dataset.c.split(':').map(Number);ST.chk[ti]=v;
+  b.parentNode.children[0].className=v===1?'y':'';b.parentNode.children[1].className=v===0?'x':'';upd()});
+ $('#shT').onclick=()=>sharePdf($('#shT'),`${pb}-test.pdf`,fname(info,'એકમ_કસોટી'),headText(info,'📝 એકમ કસોટી (30 ગુણ)'));
+}
+
+/* ===== શિક્ષક વિભાગ : જવાબ કુંજી (ડિફોલ્ટ છુપાયેલી) ===== */
+function dlHtml(info){return window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ</b> <a class="btn pr" style="display:inline-block;text-decoration:none;margin-left:8px" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>ડાઉનલોડ કરો</a>
+ <p style="font-size:14px;color:var(--muted);margin:8px 0 0">ફાઇલ સેવ થયા પછી તેના પર ટૅપ/ડબલ-ક્લિક કરો; બ્રાઉઝરમાં ખૂલશે. WhatsApp અને PDF માટે ઇન્ટરનેટ જોઈએ.</p></div>`}
+function keyView(info){
+ const l=info.l,pb=info.pb;
+ let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે.</div>
+ <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ</button>
+ ${l.b?`<a class="btn" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">📄 પ્રકારવાર પ્રશ્નો + જવાબ PDF</a><a class="btn" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">📄 કસોટી જવાબ કુંજી PDF</a>`:''}</div><div id="kk" class="hide">`;
+ if(l.b){
+  h+=`<div class="card"><b>એકમ કસોટીની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>પ્રશ્ન</th><th>અપેક્ષિત જવાબ / ચકાસણી</th><th>ગુણ</th></tr>
+  ${l.tp.map(([si,qi],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>1</td></tr>`).join('')}
+  <tr><th colspan="4">કુલ</th><th>${l.tp.length}</th></tr></table></div>
+  <div class="card"><b>પ્રકારવાર પ્રશ્નો : મૂલ્યાંકન માપદંડ</b><table class="key"><tr><th>પ્રકાર</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.b.map(sec=>`<tr><td>${esc(sec.y)}</td><td>${esc(info.crit[sec.y]||'')}</td></tr>`).join('')}</table></div>`;
+ } else {
+  const {order,marks}=testPlan(info);
+  h+=`<div class="card"><b>એકમ કસોટી : કસોટી ક્રમ પ્રમાણે</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>જવાબ</th><th>ગુણ</th></tr>
+  ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>${marks[ti]}</td></tr>`).join('')}
+  <tr><th colspan="3">કુલ ગુણ</th><th>${marks.reduce((a,b)=>a+b,0)}</th></tr></table></div>`;
+ }
+ h+=`<div class="card"><b>30 MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>${qi+1}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div></div>`+dlHtml(info);
+ $('#body').innerHTML=h;
+ $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
+}
+route();
+</script>
+</body>
+</html>
