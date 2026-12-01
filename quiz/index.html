@@ -119,6 +119,9 @@ footer .card{display:inline-block;padding:12px 18px}
 footer b{color:var(--deep)}
 footer a{color:var(--brand);text-decoration:none}
 
+.lo{margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:6px 12px}
+.lo summary{cursor:pointer;color:var(--deep);font-weight:600}
+.lo div{margin:4px 0}.lo b{color:var(--brand);margin-right:6px}
 @media (max-width:560px){
  body{font-size:16px}
  .std .c{width:56px;height:56px;font-size:20px}
@@ -146,7 +149,7 @@ footer a{color:var(--brand);text-decoration:none}
 <footer class="wrap"><div class="card">Created By <b>સંજય કતબા</b><br>
  <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
 
-<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="61506";</script>
+<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="74090";</script>
 <script>
 /* ===== ધોરણ અને વિષયની માહિતી ===== */
 const STDS=[
@@ -177,6 +180,7 @@ function share(text){
 function loadStd(k){
  return new Promise((res,rej)=>{
   if(DATA[k]) return res(DATA[k]);
+  if(window['QZ_'+k]){DATA[k]=window['QZ_'+k];return res(DATA[k])} /* એક-પાઠ ફાઇલમાં માહિતી અંદર જ છે */
   const s=document.createElement('script');s.src='data/'+k+'.js?v='+(window.VER||1);
   s.onload=()=>{DATA[k]=window['QZ_'+k];res(DATA[k])};
   s.onerror=()=>rej();document.head.appendChild(s);
@@ -190,6 +194,7 @@ function shuffled(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.lengt
 /* ===== રૂટ ===== */
 window.addEventListener('hashchange',route);
 function route(){
+ if(window.SOLO&&!/^#\/l\//.test(location.hash)){location.hash=window.SOLO;return}
  const p=location.hash.replace(/^#\/?/,'').split('/');
  window.scrollTo(0,0);
  if(p[0]==='s'&&p[1]) return stdPage(p[1]);
@@ -228,7 +233,7 @@ async function lessonPage(k,sk,i,tab){
  if(!l||!l.q||!l.q.length) return stdPage(k);
  const key=k+'/'+sk+'/'+i;
  if(ST.key!==key) ST={key,hw:{},ts:{},done:false};
- const info={k,sk,i,std:st.n,sub:SUBJ[sk][0],unit:(l.no?l.no+'. ':'')+l.t,l};
+ const info={k,sk,i,std:st.n,sub:SUBJ[sk][0],unit:(l.no?l.no+'. ':'')+l.t,l,crit:D.crit||{}};
  let h=`<p class="crumb"><a href="#/">હોમ</a> › <a href="#/s/${k}">${st.n}</a> › ${SUBJ[sk][0]}</p>
  <div class="head"><h2>${esc(info.unit)}</h2>
  <div class="meta"><span>ધોરણ : <b>${st.n}</b></span><span>વિષય : <b>${info.sub}</b></span><span>સત્ર : <b>દ્વિતીય, 2026-27</b></span><span>પ્રશ્નો : <b>${l.q.length} MCQ</b></span></div>
@@ -238,7 +243,9 @@ async function lessonPage(k,sk,i,tab){
   <button data-t="hw" class="${tab==='hw'?'on':''}">📘 30 પ્રશ્નોનું ગૃહકાર્ય</button>
   <button data-t="ts" class="${tab==='ts'?'on':''}">📝 30 ગુણની એકમ કસોટી</button>
   <button data-t="key" class="${tab==='key'?'on':''}">🔑 શિક્ષક : જવાબ કુંજી</button>
- </div></div><div id="body"></div>`;
+ </div>
+ ${l.lo&&l.lo.length?`<details class="lo noprint"><summary>🎯 અધ્યયન નિષ્પત્તિ (${l.lo.length})</summary>${l.lo.map(([c,t])=>`<div><b>${esc(c)}</b> ${esc(t)}</div>`).join('')}</details>`:''}
+ </div><div id="body"></div>`;
  $('#view').innerHTML=h;
  $('#sch').addEventListener('change',e=>{SCHOOL=e.target.value.trim();try{localStorage.setItem('qz_school',SCHOOL)}catch(_){}route()});
  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash=`#/l/${k}/${sk}/${i}/${b.dataset.t}`});
@@ -292,10 +299,21 @@ function hwView(info){
 }
 
 /* ===== 30 ગુણની એકમ કસોટી (જવાબ સબમિટ પછી જ) ===== */
+/* ===== કસોટીની ગુણરચના (Excel મુજબ) =====
+ બાલવાટિકા, ધોરણ 1-2 : 30 પ્રશ્ન × 1 ગુણ = 30
+ ધોરણ 3-8 : ભાગ A 10 × 1 ગુણ (ટૂંકા/વસ્તુનિષ્ઠ) + ભાગ B 10 × 2 ગુણ (સમજ/ઉપયોગ) = 30
+ પ્રશ્નો અસાઇનમેન્ટના જ; ગૃહકાર્ય સરળથી કઠિન ક્રમે હોવાથી પહેલા અડધામાંથી 1 ગુણ, પાછલા અડધામાંથી 2 ગુણ. */
+function testPlan(info){
+ const l=info.l,seed=info.k+info.sk+info.i,n=l.q.length,idx=l.q.map((_,i)=>i);
+ if(['bv','1','2'].includes(info.k)) return {order:shuffled(idx,seed),marks:idx.map(()=>1)};
+ const h=Math.ceil(n/2);
+ const A=shuffled(idx.slice(0,h),seed+'A').slice(0,10).sort((x,y)=>x-y);
+ const B=shuffled(idx.slice(h),seed+'B').slice(0,10).sort((x,y)=>x-y);
+ return {order:A.concat(B),marks:A.map(()=>1).concat(B.map(()=>2))};
+}
 function testView(info){
- const l=info.l,seed=info.k+info.sk+info.i;
- const order=shuffled(l.q.map((_,i)=>i),seed); /* અસાઇનમેન્ટના એ જ પ્રશ્નો, નવો ક્રમ */
- const marks=order.map(()=>1);
+ const l=info.l;
+ const {order,marks}=testPlan(info); /* અસાઇનમેન્ટના એ જ પ્રશ્નો (મૂળ ID સાથે) */
  const total=marks.reduce((a,b)=>a+b,0);
  let h=`<div class="bar"><button class="btn wa" id="shT">${WAI} સંપૂર્ણ કસોટી WhatsApp પર શેર કરો</button>
  <button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF તરીકે સાચવો</button>
@@ -305,7 +323,7 @@ function testView(info){
  <div class="pgrid">${SCHOOL?`<label>શાળા : <b>${esc(SCHOOL)}</b></label>`:''}<label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label>
  <label>સમય : <b>${info.k==='bv'||info.k==='1'||info.k==='2'?'30 મિનિટ':'45 મિનિટ'}</b></label><label>કુલ ગુણ : <b>${total}</b></label>
  <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>તારીખ : <input id="sdt"></label><label>મેળવેલ ગુણ : <input></label></div>
- <p style="font-size:14.5px;color:var(--muted);margin:10px 0 0">સૂચના : દરેક પ્રશ્ન 1 ગુણનો છે. આપેલા વિકલ્પોમાંથી સાચો વિકલ્પ પસંદ કરો. પ્રશ્નો ગૃહકાર્યના જ છે; દરેક પ્રશ્ન સાથે તેનો મૂળ પ્રશ્ન ID આપેલો છે.</p></div>
+ <p style="font-size:14.5px;color:var(--muted);margin:10px 0 0">સૂચના : ${marks.includes(2)?'ભાગ A ના પ્રશ્ન 1-1 ગુણના અને ભાગ B ના પ્રશ્ન 2-2 ગુણના છે.':'દરેક પ્રશ્ન 1 ગુણનો છે.'} આપેલા વિકલ્પોમાંથી સાચો વિકલ્પ પસંદ કરો. પ્રશ્નો ગૃહકાર્યના જ છે; દરેક પ્રશ્ન સાથે તેનો મૂળ પ્રશ્ન ID આપેલો છે.</p></div>
  <div id="res"></div>`;
  order.forEach((qi,ti)=>{const q=l.q[qi];
   h+=`<div class="card" id="t${ti}"><div class="ctop"><span class="id">કસોટી પ્રશ્ન ${ti+1}</span><span class="tag">મૂળ ID : અ-${pad(qi+1)}</span><span class="mk">${marks[ti]} ગુણ</span><span class="sp"></span>
@@ -331,7 +349,7 @@ function testView(info){
  $('#rst').onclick=()=>{ST.ts={};ST.done=false;testView(info)};
  $('#body').querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const ti=+b.dataset.sh,qi=order[ti],q=l.q[qi];
   share(headText(info,'એકમ કસોટી પ્રશ્ન')+`\nકસોટી પ્રશ્ન : ${ti+1} | મૂળ ID : અ-${pad(qi+1)} | ગુણ : ${marks[ti]}\n\n`+qText(q,q.o)+SIGN)});
- $('#shT').onclick=()=>share(headText(info,`એકમ કસોટી (કુલ ગુણ ${total})`)+'\nવિદ્યાર્થીનું નામ : ________   તારીખ : ________\nદરેક પ્રશ્ન 1 ગુણ. સાચો વિકલ્પ (ક/ખ/ગ/ઘ) લખો.\n\n'+order.map((qi,ti)=>`${ti+1}. [અ-${pad(qi+1)}] `+qText(l.q[qi],l.q[qi].o)).join('\n\n')+SIGN);
+ $('#shT').onclick=()=>share(headText(info,`એકમ કસોટી (કુલ ગુણ ${total})`)+'\nવિદ્યાર્થીનું નામ : ________   તારીખ : ________\nસાચો વિકલ્પ (ક/ખ/ગ/ઘ) લખો.\n\n'+order.map((qi,ti)=>`${ti+1}. [અ-${pad(qi+1)}] (${marks[ti]} ગુણ) `+qText(l.q[qi],l.q[qi].o)).join('\n\n')+SIGN);
 }
 /* બધા પ્રશ્નોના જવાબ ન આપ્યા હોય ત્યારે સૂચના (પેજની અંદર, popup વગર) */
 function confirmLeft(left){
@@ -342,14 +360,18 @@ function confirmLeft(left){
 
 /* ===== શિક્ષક વિભાગ : જવાબ કુંજી (ડિફોલ્ટ છુપાયેલી) ===== */
 function keyView(info){
- const l=info.l,seed=info.k+info.sk+info.i,order=shuffled(l.q.map((_,i)=>i),seed);
- let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે. વિદ્યાર્થીને ગૃહકાર્ય કે કસોટી આપતી વખતે આ ટૅબ ખોલશો નહીં. કસોટીના ગુણ : ${order.length} પ્રશ્ન × 1 ગુણ = ${order.length} ગુણ.</div>
+ const l=info.l,{order,marks}=testPlan(info),tot=marks.reduce((a,b)=>a+b,0);
+ let h=`<div class="note">🔒 આ વિભાગ ફક્ત શિક્ષક માટે છે. વિદ્યાર્થીને ગૃહકાર્ય કે કસોટી આપતી વખતે આ ટૅબ ખોલશો નહીં. કસોટી : ${order.length} પ્રશ્ન, કુલ ${tot} ગુણ${tot!==30?' ⚠ (30 નથી!)':''}.</div>
  <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ જવાબ કુંજી પ્રિન્ટ કરો</button></div>
  <div id="kk" class="hide"><div class="card"><b>ગૃહકાર્ય (અ-01 થી અ-${pad(l.q.length)})</b>
- <table class="key"><tr><th>ID</th><th>પ્રશ્ન</th><th>સાચો જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>અ-${pad(qi+1)}</td><td>${esc(q.t.replace('||',' '))}</td><td><b>(${L[q.a]}) ${esc(q.o[q.a])}</b>${q.e?`<br><small>${esc(q.e)}</small>`:''}</td></tr>`).join('')}</table></div>
+ <table class="key"><tr><th>ID</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>સાચો જવાબ</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.q.map((q,qi)=>`<tr><td>અ-${pad(qi+1)}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td><b>(${L[q.a]}) ${esc(q.o[q.a])}</b>${q.e?`<br><small>${esc(q.e)}</small>`:''}</td><td><small>${esc(info.crit[q.y]||'')}</small></td></tr>`).join('')}</table></div>
+ ${info.k==='bv'?`<div class="card"><b>બાલવાટિકા : શિક્ષક અવલોકન ચેકલિસ્ટ (દરેક મુદ્દે 0 અથવા 1 ગુણ)</b><table class="key"><tr><th>ID</th><th>પ્રવૃત્તિ</th><th>બાળકનો પ્રતિભાવ</th><th>ગુણ (0/1)</th></tr>${l.q.map((q,qi)=>`<tr><td>અ-${pad(qi+1)}</td><td>${esc(q.t.replace('||',' '))}</td><td></td><td></td></tr>`).join('')}<tr><th colspan="3">કુલ</th><th>/ 30</th></tr></table></div>`:''}
  <div class="card"><b>એકમ કસોટી : કસોટી ક્રમ પ્રમાણે</b><table class="key"><tr><th>કસોટી ક્રમ</th><th>મૂળ ID</th><th>જવાબ</th><th>ગુણ</th></tr>
- ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>1</td></tr>`).join('')}
- <tr><th colspan="3">કુલ ગુણ</th><th>${order.length}</th></tr></table></div></div>`;
+ ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>${marks[ti]}</td></tr>`).join('')}
+ <tr><th colspan="3">કુલ ગુણ</th><th>${tot}</th></tr></table></div></div>
+ ${window.SOLO?'':`<div class="card noprint"><b>⬇️ આ પાઠની એક HTML ફાઇલ (ઇન્ટરનેટ વગર પણ ચાલે)</b><p style="margin:6px 0">ગૃહકાર્ય, કસોટી, જવાબ કુંજી અને WhatsApp બટન સાથેની એક જ ફાઇલ.</p>
+ <a class="btn pr" style="display:inline-block;text-decoration:none" href="l/${info.k}-${info.sk}-${info.i+1}.html" download>⬇️ HTML ફાઇલ ડાઉનલોડ કરો</a>
+ <p style="font-size:14px;color:var(--muted);margin:8px 0 0"><b>કેવી રીતે વાપરવી :</b> (1) બટન દબાવો, ફાઇલ ફોનના Download/કમ્પ્યુટરના Downloads ફોલ્ડરમાં સેવ થશે. (2) ફાઇલ પર ટૅપ/ડબલ-ક્લિક કરો; Chrome કે બીજા બ્રાઉઝરમાં ખૂલશે. (3) WhatsApp બટન માટે ઇન્ટરનેટ જોઈએ; બાકીની ક્વિઝ ઇન્ટરનેટ વગર ચાલે.</p></div>`}`;
  $('#body').innerHTML=h;
  $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
 }
