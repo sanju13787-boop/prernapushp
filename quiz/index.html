@@ -165,7 +165,7 @@ footer a{color:var(--brand);text-decoration:none}
 <footer class="wrap"><div class="card">Created By <b>સંજય કતબા</b><br>
  <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
 
-<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="95708";</script>
+<script>window.READY={"bv": 20, "1": 12, "2": 12};window.VER="95612";</script>
 <script>
 /* ===== ધોરણ અને વિષયની માહિતી ===== */
 const STDS=[
@@ -256,7 +256,7 @@ async function lessonPage(k,sk,i,tab){
  <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (શેર અને પ્રિન્ટમાં આવશે)" value="${esc(SCHOOL)}"></div>
  ${SCHOOL?`<div class="meta"><span>શાળા : <b>${esc(SCHOOL)}</b></span></div>`:''}
  <div class="tabs">
-  ${l.b?`<button data-t="bank" class="${tab==='bank'?'on':''}">📚 પ્રકારવાર પ્રશ્નો + રોજનું ગૃહકાર્ય</button>`:''}
+  ${l.b?`<button data-t="bank" class="${tab==='bank'?'on':''}">📚 પ્રકારવાર પ્રશ્નો</button>`:''}
   <button data-t="hw" class="${tab==='hw'?'on':''}">🎯 30 MCQ ક્વિઝ</button>
   <button data-t="ts" class="${tab==='ts'?'on':''}">📝 30 ગુણની એકમ કસોટી</button>
   <button data-t="key" class="${tab==='key'?'on':''}">🔑 શિક્ષક : જવાબ કુંજી</button>
@@ -377,34 +377,34 @@ function confirmLeft(left){
  b.dataset.ask=1;b.textContent=`⚠ ${left} પ્રશ્ન બાકી છે – છતાં પૂર્ણ કરવા ફરી દબાવો`;return false;
 }
 
-/* ===== પ્રકારવાર પ્રશ્નબેંક + રોજનું ગૃહકાર્ય =====
+/* ===== પ્રકારવાર પ્રશ્નો =====
  દરેક પ્રશ્નપ્રકારના 20 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
- રોજ 5-5 પ્રશ્નો (દિવસ 1–4) WhatsApp પર ગૃહકાર્ય તરીકે મોકલી શકાય. */
+ દરેક પ્રકારની PDF, પાઠના બધા પ્રશ્નોની PDF અને જવાબ સાથેની શિક્ષક PDF (pdfgen.py બનાવે છે). */
 const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
 function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
 function bankView(info){
  const l=info.l;
  let h=`<div class="bar"><button class="btn gold" id="ans">👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)</button>
  <button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ / PDF</button></div>
- <div class="note">📅 <b>રોજનું ગૃહકાર્ય :</b> દરેક પ્રશ્નપ્રકાર ખોલો અને "દિવસ 1 (1–5)" જેવું બટન દબાવો. તે દિવસના 5 પ્રશ્નો WhatsApp પર જશે. ${info.k==='bv'?'બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.':''}</div>`;
+ <div class="note">📄 દરેક પ્રશ્નપ્રકાર ખોલી તેના 20 પ્રશ્નોની PDF અથવા WhatsApp પર ગૃહકાર્ય મોકલો. પાઠના બધા પ્રશ્નોની PDF નીચે છેલ્લે છે. ${info.k==='bv'?'બાલવાટિકામાં વાલી પ્રશ્ન વાંચી સંભળાવે અને બાળક બોલીને/કરીને જવાબ આપે.':''}</div>`;
+ const pb=(window.SOLO?'https://sanju13787-boop.github.io/prernapushp/quiz/':'')+`pdf/${info.k}-${info.sk}-${info.i+1}`; /* PDF ફાઇલોનો આધાર */
  l.b.forEach((sec,si)=>{
-  const days=Math.ceil(sec.q.length/5);
   h+=`<details class="sec" ${si===0?'open':''}><summary><span class="n">${si+1}</span>${esc(sec.y)} <small>(${sec.q.length} પ્રશ્નો)</small></summary><div class="in">
   ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
-  <div class="days noprint">${Array.from({length:days},(_,d)=>`<button class="wab" data-day="${si}:${d}">${WAI} દિવસ ${d+1} (${d*5+1}–${Math.min(d*5+5,sec.q.length)})</button>`).join('')}
-  <button class="wab" style="background:var(--wad)" data-all="${si}">${WAI} આખો પ્રકાર</button></div>
+  <div class="days noprint"><a class="btn pr" style="text-decoration:none;padding:6px 12px;font-size:14px" href="${pb}-t${pad(si+1)}.pdf" target="_blank" download>📄 આ ${sec.q.length} પ્રશ્નોની PDF</a>
+  <button class="wab" data-all="${si}">${WAI} ${sec.q.length} પ્રશ્નો WhatsApp પર મોકલો</button></div>
   ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div><button class="wab noprint" data-q="${si}:${qi}" title="WhatsApp">${WAI}</button></div>`}).join('')}
   </div></details>`;});
+ h+=`<div class="card noprint" style="text-align:center"><b>📚 આ પાઠના બધા પ્રકારવાર પ્રશ્નો (${l.b.reduce((a,s)=>a+s.q.length,0)} પ્રશ્નો)</b><div class="bar" style="justify-content:center">
+  <a class="btn pr" style="text-decoration:none" href="${pb}-all.pdf" target="_blank" download>📄 બધા પ્રશ્નોની PDF</a>
+  <a class="btn gold" style="text-decoration:none" href="${pb}-key.pdf" target="_blank" download>🔑 શિક્ષક : જવાબ સાથેની PDF</a></div></div>`;
  $('#body').innerHTML=h;
  $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
  const head=(si,t)=>headText(info,t)+`પ્રશ્નપ્રકાર : ${l.b[si].y}\n`;
  $('#body').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [si,qi]=b.dataset.q.split(':').map(Number);
   share(head(si,'ગૃહકાર્ય પ્રશ્ન')+`\nપ્રશ્ન ${bid(si,qi)} (1 ગુણ)\n${bankText(l.b[si].q[qi])}`+SIGN)});
- $('#body').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const [si,d]=b.dataset.day.split(':').map(Number);
-  const qs=l.b[si].q.slice(d*5,d*5+5);
-  share(head(si,`આજનું ગૃહકાર્ય – દિવસ ${d+1}`)+'\n'+qs.map((q,j)=>`${bid(si,d*5+j)}. ${bankText(q)}`).join('\n')+'\n\nદરેક પ્રશ્નનો જવાબ નોટમાં લખો/બોલીને કહો.'+SIGN)});
  $('#body').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const si=+b.dataset.all;
-  share(head(si,'ગૃહકાર્ય')+'\n'+l.b[si].q.map((q,qi)=>`${bid(si,qi)}. ${bankText(q)}`).join('\n')+SIGN)});
+  share(head(si,'ગૃહકાર્ય')+'\n'+l.b[si].q.map((q,qi)=>`${bid(si,qi)}. ${bankText(q)}`).join('\n')+'\n\nદરેક પ્રશ્નનો જવાબ નોટમાં લખો/બોલીને કહો.'+SIGN)});
 }
 
 /* ===== 30 ગુણની એકમ કસોટી : પ્રશ્નબેંકમાંથી (દરેક પ્રકારમાંથી વારાફરતી) ===== */
