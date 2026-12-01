@@ -232,21 +232,104 @@ body.kid .layout{max-width:900px}
  .opt{border-width:1px;padding:4px 8px}
  .fb{display:none}
 }
+
+/* ===== નવી ડિઝાઇન : પ્રેરણાપુષ્પ મોબાઇલ વ્યૂ ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+:root{--navy:#173b72;--navy2:#102c59;--blue:#2878d0;--ink:#1d2b45;--muted:#718098;--line:#e7edf5;--bg:#f4f7fc;--purple:#7658d8;
+ --brand:#2878d0;--deep:#173b72;--soft:#eaf3ff;--panel:#fff;--shadow:0 4px 14px #18365a0d}
+body{background:#eaf0f8;background-image:none;font-family:'Noto Sans Gujarati',BB,'Nirmala UI',sans-serif;font-size:15px;color:var(--ink);padding-bottom:84px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 35px #1725541a}
+header.top{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;border-radius:0;box-shadow:none;color:var(--ink)}
+header.top::after{display:none}
+header.top a.home{display:flex;align-items:center;gap:10px;flex:1;text-decoration:none;color:inherit}
+header.top .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2878d0,#7658d8);display:grid;place-items:center;color:#fff;font-size:22px;flex:none;box-shadow:none;animation:none}
+header.top .brand b{display:block;font-size:17px;color:var(--navy);line-height:1.4}
+header.top .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+header.top .menu{display:block!important;border:0;background:#eef4fc;color:var(--navy);border-radius:10px;padding:9px 12px;font-size:18px}
+.layout{display:block;max-width:none;padding:0}
+main#view{padding:14px 13px 22px}
+#side{position:fixed;top:0;left:0;bottom:0;max-height:none;width:290px;z-index:50;margin:0;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s;border:0;box-shadow:0 0 30px #0003}
+body.sideopen #side{transform:none}
+body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-index:40}
+#side .sl.on{background:var(--navy)}
+.crumb{font-size:12px;margin:2px 0 8px}.crumb a{color:var(--blue)}
+.hero{background:linear-gradient(130deg,#173b72,#286bb5 62%,#7658d8);color:#fff;padding:20px 17px;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 9px 20px #173b7222;border:0;margin:0}
+.hero:after{content:"📚";position:absolute;right:12px;bottom:4px;font-size:60px;opacity:.24;transform:rotate(-10deg)}
+.hero .eyebrow{font-size:11px;color:#dcecff;margin-bottom:7px}
+.hero h2{font-size:22px;line-height:1.5;margin:0 0 7px;max-width:320px;color:#fff}
+.hero p{font-size:12.5px;line-height:1.8;color:#e8f1ff;margin:0;max-width:330px}
+.hero-btn{margin-top:13px;border:0;background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-size:12px;font-weight:800;display:inline-block;text-decoration:none}
+.search{margin:13px 0;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px;box-shadow:0 3px 12px #18365a08}
+.search span{color:var(--muted);font-size:18px;padding-left:3px}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:13px;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;display:flex;align-items:center;gap:9px}
+.stat .i{width:36px;height:36px;background:#eaf3ff;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;color:var(--navy);font-size:18px;line-height:1.2}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.section{margin-top:20px;scroll-margin-top:78px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:0 1px 11px}
+.section-head h2{font-size:17px;color:var(--navy);margin:0}.section-head small{font-size:11px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grade{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 9px;color:var(--ink);box-shadow:0 3px 10px #18365a07}
+.grade.active{border:2px solid var(--blue);background:#f2f8ff;padding:10px 8px}
+.grade.off{opacity:.55}
+.gnum{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.gname{flex:1}.gname b{font-size:13px;display:block;white-space:nowrap}.gname small{font-size:11px;display:block;color:var(--muted);margin-top:2px;white-space:nowrap}
+.arrow{font-size:18px;color:var(--c);flex:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #18365a09}
+.subjects{display:flex;overflow-x:auto;gap:7px;padding:1px 1px 9px;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subject{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subject.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lesson-list{display:grid;gap:9px;margin-top:10px}
+.lesson{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfdff}
+.lesson-head{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.lnum{width:32px;height:32px;border-radius:9px;background:#fff1d7;color:#9a6e0c;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ltitle{flex:1}.ltitle b{font-size:13px;display:block}.ltitle small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.lem{font-size:20px;flex:none}
+.lesson-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.action{border:0;border-radius:8px;background:#eaf3ff;color:#2464a5;padding:8px 3px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.action.mcq{background:#f0edff;color:#684cc0}.action.test{background:#eaf8f0;color:#198251}
+.lesson.wait{opacity:.6}
+.note{background:#f6f9fd;border:1px dashed #cbd9ea;border-radius:12px;padding:15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.info{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.info b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}.info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+footer.wrap{padding:8px 13px 18px;max-width:none}
+footer .card{display:block;background:transparent;box-shadow:none;border:0;color:var(--muted);font-size:12px;line-height:1.8}
+footer b{color:var(--navy)}footer a{color:var(--blue)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);height:67px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:6px 7px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18365a0d}
+.bottomnav a,.bottomnav button{border:0;background:transparent;color:#77839a;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;text-decoration:none}
+.bottomnav span{font-size:19px;line-height:1}.bottomnav .active{background:#eff5ff;color:var(--blue);font-weight:800}
+.head{border-top:0;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.tabs button{font-size:13px;padding:8px 12px}
+.card{border-radius:14px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;z-index:60;max-width:90%;text-align:center}
+body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
+@media print{.bottomnav,.toast{display:none!important}body{padding:0;background:#fff}.app{box-shadow:none;max-width:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <button class="menu noprint" id="mbtn" aria-label="મેનુ">☰</button>
- <a class="home" href="#/"><span class="logo">🦉</span><h1>ગૃહકાર્ય, ક્વિઝ અને એકમ કસોટી<small>બાલવાટિકાથી ધોરણ 8 · દ્વિતીય સત્ર 2026-27</small></h1></a>
-</div></header>
+<div class="app">
+<header class="top noprint">
+ <a class="home" href="#/"><span class="logo">🦉</span><span class="brand"><b>પ્રેરણાપુષ્પ</b><small>ગૃહકાર્ય, ક્રિયાકલાપ અને એકમ કસોટી</small></span></a>
+ <button class="menu" id="mbtn" aria-label="મેનુ">☰</button>
+</header>
 <div class="layout">
  <aside id="side" class="noprint"></aside>
  <div class="shade" id="shade"></div>
  <main id="view"></main>
 </div>
-<footer class="wrap"><div class="card">Created By <b>સંજય કતબા</b><br>
+<footer class="wrap"><div class="card">Created with ❤️ by <b>સંજય કતબા</b> · પ્રેરણાપુષ્પ · શૈક્ષણિક વર્ષ 2026-27<br>
  <span class="soc">WhatsApp <a href="https://wa.me/919687613787">96876 13787</a> · <a href="https://facebook.com/sanjay.katba">Facebook</a> · <a href="https://instagram.com/sanju_13787">Instagram @sanju_13787</a></span></div></footer>
-
+<nav class="bottomnav noprint" id="bnav">
+ <a href="#/" data-n="home"><span>🏠</span>હોમ</a>
+ <a href="#/#gradeSection" data-n="std"><span>🎒</span>ધોરણો</a>
+ <a href="#/#studySection" data-n="study"><span>📚</span>અભ્યાસ</a>
+ <button id="bshare"><span>📲</span>શેર</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
 <script>window.READY={"5": 1};window.SOLO="#/l/5/env/5";window.QZ_5={"subs":["env"],"les":{"env":[{"no":"13","t":"પહાડી રહેઠાણ!","q":[]},{"no":"14","t":"જ્યારે ધરતી ધ્રૂજી ઊઠી!","q":[]},{"no":"15","t":"ઠંડું કે ગરમ?","q":[]},{"no":"16","t":"સ્વચ્છતા આપણું કામ","q":[]},{"no":"17","t":"દીવાલ ઓળંગી લીધી","q":[]},{"no":"18","t":"હવે અમે ક્યાં જઈએ?","q":[{"t":"અનુજનું કુટુંબ કયા ગામથી મુંબઈ આવ્યું?","o":["સિન્દૂરી","પાટણ","ભુજ","વસાઈ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અનુજભાઈ કોની રાહ જોતા હતા?","o":["જિયા","કૌશલ","ધનુ","ભવ્ય"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અનુજભાઈની દીકરીનું નામ?","o":["જિયા","મૈત્રી","ઝરીના","તાશી"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અનુજનું કુટુંબ ગામ કેમ છોડી આવ્યું?","o":["ફરવા","લગ્ન","બંધ (ડૅમ)ને કારણે ગામ ડૂબ્યું/વિસ્થાપન","નોકરી બદલી"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગામમાં અનુજ શું કામ કરતો?","o":["દુકાન","ફેક્ટરી","ખેતી, માછીમારી, જંગલપેદાશ વેચાણ","ઓફિસ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"અનુજ અને મિત્રો જંગલમાંથી શું લાવતા?","o":["પથ્થર","ફળ, મૂળ, ઔષધીય વનસ્પતિ","લાકડાં જ","પ્રાણી"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વિસ્થાપન એટલે?","o":["પોતાનું ઘર/ગામ છોડવાની ફરજ","પ્રવાસ","ખરીદી","રજા"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"મોટા બંધથી ફાયદો?","o":["વીજળી, સિંચાઈ, પીવાનું પાણી","પૂર વધે","કોઈ નહીં","રમત"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"મોટા બંધથી નુકસાન?","o":["વધુ જમીન","ગામ-જંગલ ડૂબે, લોકો વિસ્થાપિત","કંઈ નહીં","વધુ જંગલ"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"શહેરમાં આવીને કુટુંબને શું મુશ્કેલી?","o":["કંઈ નહીં","ઘર, કામ, ઓળખાણ નહીં","વધુ જમીન","વધુ મિત્રો"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"શહેરમાં તેઓ કોને જાણતા?","o":["કોઈને નહીં","એક દૂરના સંબંધીના કુટુંબને","આખા શહેરને","નેતાઓને"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"સરદાર સરોવર બંધ કઈ નદી પર?","o":["મહી","તાપી","નર્મદા","સાબરમતી"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"નર્મદા બચાવો આંદોલન\" શાના વિશે?","o":["શિક્ષણ","વિસ્થાપિતોના હક","રમત","તહેવાર"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વિસ્થાપિત લોકોને શું મળવું જોઈએ?","o":["ઉપેક્ષા","કંઈ નહીં","સજા","યોગ્ય વળતર અને પુનર્વસન"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગામમાં તહેવાર વખતે અનુજ શું કરતો?","o":["ઊંઘ","ઝઘડો","ઉંમરના મિત્રો સાથે નાચ-ગાન","કામ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"હવે અમે ક્યાં જઈએ?\" – કેવો ભાવ?","o":["લાચારી અને ચિંતા","ગુસ્સો","ખુશી","રમૂજ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પુનર્વસન એટલે?","o":["ઘર તોડવું","પ્રવાસ","ગામ ડુબાડવું","વિસ્થાપિતોને નવી જગ્યાએ વસાવવા"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વિકાસ સાથે શું ધ્યાન રાખવું જોઈએ?","o":["ફક્ત ઇમારત","ફક્ત પૈસા","કંઈ નહીં","લોકો અને પર્યાવરણ બંને"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગામના લોકો જંગલ પર કેમ આધાર રાખે?","o":["રમવા જ","ફક્ત લાકડાં","કારણ નથી","ખોરાક, દવા, રોજગાર"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"શહેરમાં ગામથી આવેલાને શું કામ મળે?","o":["ખેતી","મજૂરી જેવાં કામ","કોઈ નહીં","ફક્ત અધિકારી"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"કૌશલ રાત સુધી ઘરે ન આવ્યો – કુટુંબ કેમ ચિંતિત?","o":["કંઈ નહીં","રમત","અજાણ્યું શહેર, સલામતી","ભણવું"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"તમારા ગામ/શહેરમાં બહારથી આવેલા લોકો સાથે કેવું વર્તન?","o":["મજાક","ભેદભાવ","અવગણના","સ્વાગત અને મદદ"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"\"ખડતલ યુવાન\" એટલે?","o":["નબળો","મજબૂત, મહેનતુ","આળસુ","નાનો"],"a":1,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"નદી પર બંધ બાંધવાથી નીચેના ગામોને?","o":["દુકાળ","કંઈ નહીં","બધું ડૂબે","પાણી નિયંત્રિત મળે"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"વિસ્થાપિતોની વ્યથા સમજવી – કયો ગુણ?","o":["ઈર્ષ્યા","ગુસ્સો","સહાનુભૂતિ","લોભ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ગામ અને શહેરના જીવનમાં મુખ્ય તફાવત?","o":["શહેરમાં ખેતર","કોઈ નહીં","ગામમાં કુદરત નજીક, શહેરમાં ભીડ","ગામમાં મૉલ"],"a":2,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"ઔષધીય વનસ્પતિ ઉદાહરણ?","o":["તુલસી, લીમડો","ઘાસ","ગુલાબ જ","કેક્ટસ જ"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"માછીમારી માટે શું વપરાય?","o":["હળ","ત્રાજવું","કુહાડી","જાળ, હોડી"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"નવા શહેરમાં બાળકોને કઈ તકલીફ?","o":["ભાષા, શાળા, મિત્રો બદલવા","કંઈ નહીં","વધુ રમતો","ઓછું ભણવું"],"a":0,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"},{"t":"પાઠ પરથી સૌથી મહત્ત્વનો પ્રશ્ન?","o":["કયો રંગ?","કયો તહેવાર?","કઈ રમત?","વિકાસનો લાભ અને ભાર કોના પર?"],"a":3,"y":"બહુવિકલ્પી પ્રશ્ન (MCQ)"}],"lo":[["EV512","સમાજની મહત્વની સમસ્યાઓ (પડકારો)માં પોતાનાં અવલોકન કે અનુભવોને આધારે સમાજની પ્રવૃત્તિઓ વિશે અભિપ્રાય આપે છે. (જેમ કે સંસાધનોની પ્રાપ્તિ અને માલિકી, સ્થળાંતર, સ્થાપન - વિસ્થાપન, બાળહકો વગેરે)"],["EV505","ભૂમિપ્રદેશો, આબોહવા, સંસાધનો (જેમકે ખોરાક, પાણી, રહેઠાણ, આજીવિકા) અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાધે છે. (મુશ્કેલભર્યા અને દુર્ગમ વિસ્તારો- ગરમ અને ઠંડા રણપ્રદેશોમાં લોકોનું જીવન)"]],"p":["🌳🐦💧🌍⭐","આસપાસ જોઈએ"]},{"no":"19","t":"બીજ કહે છે ખેડૂતની વાર્તા","q":[]},{"no":"20","t":"જંગલો કોનાં?","q":[]},{"no":"21","t":"જેવા પિતા તેવી દીકરી","q":[]},{"no":"22","t":"ફરી ઊપજ્યાં","q":[]},{"no":"23","t":"અમે ગુજરાતી…","q":[]}]},"crit":{"બહુવિકલ્પી પ્રશ્ન (MCQ)":"જ્ઞાન ઉપરાંત ખ્યાલની સમજ.","ખાલી જગ્યા/યોગ્ય પરિભાષા":"પરિભાષાનો સાચો ઉપયોગ.","કારણ સાથે સાચું/ખોટું":"તથ્ય અને વૈજ્ઞાનિક/તાર્કિક સમજ.","ટૂંકા જવાબ (3-4 વાક્ય)":"મુખ્ય મુદ્દા, ઉદાહરણ અને સ્પષ્ટતા.","વિસ્તૃત જવાબ/પરિચ્છેદ":"વિચારની ગોઠવણી અને વિષયવસ્તુ.","તુલના અને તફાવત":"યોગ્ય મુદ્દાઓ અને ઉદાહરણ.","અનુમાન/પૂર્વકથન":"અનુમાનનો તર્ક અને પૂર્વજ્ઞાન.","સમસ્યા ઉકેલો (બહુ-પગથિયાં)":"યોગ્ય પદ્ધતિ, પગલાં અને એકમ.","કોષ્ટક/ગ્રાફ આધારિત પ્રશ્ન":"ડેટા વાંચન અને નિષ્કર્ષ.","નકશા/સમયરેખા કાર્ય":"ચિહ્નો, સ્થાન અને સમયક્રમની ચોકસાઈ.","વાંચન સમજ અને અનુમાન":"માહિતી શોધ, અનુમાન અને પુરાવા.","ચિત્ર/આકૃતિ લેબલિંગ":"ભાગોની ઓળખ અને યોગ્ય લેબલ.","લઘુ પ્રોજેક્ટ/ક્ષેત્ર અવલોકન":"માહિતી એકત્રિત કરવી, ગોઠવવી અને રજૂ કરવી.","મંતવ્ય અને કારણ":"વિચાર, કારણ અને સન્માનપૂર્ણ રજૂઆત."}};</script>
 <script>
 /* ===== ધોરણ અને વિષયની માહિતી ===== */
@@ -355,6 +438,7 @@ function sideMenu(cur){
 function closeSide(){document.body.classList.remove('sideopen')}
 $('#mbtn').onclick=()=>document.body.classList.toggle('sideopen');
 $('#shade').onclick=closeSide;
+$('#bshare').onclick=()=>{const u=SITE,t='પ્રેરણાપુષ્પ – ગૃહકાર્ય, MCQ ક્વિઝ અને એકમ કસોટી\n'+u;if(navigator.share)navigator.share({title:'પ્રેરણાપુષ્પ',text:t,url:u}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
 
 /* ===== રૂટ ===== */
 window.addEventListener('hashchange',route);
@@ -366,32 +450,67 @@ function route(){
  if(p[0]==='s'&&p[1]){sideMenu({k:p[1]});return stdPage(p[1])}
  if(p[0]==='l'&&p[3]){sideMenu({k:p[1],sk:p[2],i:+p[3]});return lessonPage(p[1],p[2],+p[3],p[4]||'')}
  if(p[0]==='q'&&p[3]) return kidQuiz(p[1],p[2],+p[3]);
- sideMenu({});home();
+ sideMenu({});home(/gradeSection/.test(location.hash)?'std':/studySection/.test(location.hash)?'study':'');
 }
 
-function home(){
- let h=`<div class="hero"><h2>🌈 ચાલો રમતાં રમતાં શીખીએ!</h2>
- <p>ડાબી બાજુના મેનુમાંથી કે નીચેથી ધોરણ પસંદ કરો → વિષય → પાઠ. દરેક પાઠમાં 📚 પ્રકારવાર પ્રશ્નો (PDF), 🎯 30 MCQ ઓનલાઇન ક્વિઝ અને 📝 30 ગુણની એકમ કસોટી છે.</p></div><div class="stds">`;
+let HS={k:null,sk:null};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>t.style.display='none',2400)}
+function navOn(n){document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('active',a.dataset.n===n))}
+function home(goto){
+ const ready=STDS.filter(s=>IDX[s.k]);
+ if(!HS.k||!IDX[HS.k]) HS.k=(ready[0]||STDS[0]).k;
+ const tot=Object.values(READY).reduce((a,b)=>a+b,0);
+ let h=`<section class="hero"><div class="eyebrow">✨ શૈક્ષણિક વર્ષ 2026-27 · દ્વિતીય સત્ર</div>
+ <h2>ચાલો રમતાં રમતાં શીખીએ!</h2>
+ <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), 30 MCQ ઓનલાઇન ક્વિઝ અને 30 ગુણની એકમ કસોટી.</p>
+ <a class="hero-btn" href="#/#gradeSection">મારું ધોરણ પસંદ કરો →</a></section>
+ <div class="search"><span>⌕</span><input id="searchBox" placeholder="પાઠ, વિષય કે ધોરણ શોધો..."><button id="sbtn">શોધો</button></div>
+ <section class="stats">
+  <div class="stat"><div class="i">🎒</div><div><strong>${ready.length}</strong><small>ધોરણો તૈયાર</small></div></div>
+  <div class="stat"><div class="i">📖</div><div><strong>${tot}</strong><small>અભ્યાસ પાઠ</small></div></div>
+  <div class="stat"><div class="i">🎯</div><div><strong>30</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
+  <div class="stat"><div class="i">📝</div><div><strong>30</strong><small>ગુણની કસોટી</small></div></div>
+ </section>
+ <section class="section" id="gradeSection"><div class="section-head"><h2>📚 ધોરણ પસંદ કરો</h2><small>ધોરણ પર ટચ કરો</small></div><div class="grades">`;
  STDS.forEach(s=>{const r=READY[s.k];
-  h+=`<a class="std ${r?'':'off'}" href="#/s/${s.k}"><div class="c" style="background:${s.c}">${s.s}</div><b>${s.n}</b><span>${r?r+' પાઠ':'ટૂંક સમયમાં'}</span></a>`});
- $('#view').innerHTML=h+'</div>';
+  h+=`<button class="grade ${HS.k===s.k?'active':''} ${r?'':'off'}" data-k="${s.k}" style="--c:${s.c}"><span class="gnum">${s.s}</span><span class="gname"><b>${s.n}</b><small>${r?r+' પાઠ':'ટૂંક સમયમાં'}</small></span><span class="arrow">›</span></button>`});
+ h+=`</div></section><section class="section" id="studySection"><div class="section-head"><h2 id="studyTitle"></h2><small>પસંદગી કરો</small></div>
+ <div class="panel"><div class="subjects" id="subjects"></div><div class="lesson-list" id="lessonList"></div></div></section>
+ <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 30 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
+ $('#view').innerHTML=h;navOn(goto==='study'?'study':goto==='std'?'std':'home');
+ document.querySelectorAll('.grade').forEach(b=>b.onclick=()=>{if(!IDX[b.dataset.k]){toast('આ ધોરણની સામગ્રી ટૂંક સમયમાં ઉમેરાશે.');return}
+  HS.k=b.dataset.k;HS.sk=null;document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===b));renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'})});
+ const doS=()=>searchItems($('#searchBox').value);$('#sbtn').onclick=doS;$('#searchBox').onkeydown=e=>{if(e.key==='Enter')doS()};
+ renderStudy();
+ if(goto) setTimeout(()=>$(goto==='std'?'#gradeSection':'#studySection').scrollIntoView({behavior:'smooth'}),60);
 }
-
-async function stdPage(k){
+function renderStudy(q){
+ const st=STDS.find(s=>s.k===HS.k),ix=IDX[HS.k]||{},sks=Object.keys(ix);
+ if(!HS.sk||!ix[HS.sk]) HS.sk=sks[0];
+ $('#studyTitle').textContent='📘 '+st.n+' – વિષય';
+ $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</button>`).join('');
+ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{HS.sk=b.dataset.sk;renderStudy()});
+ lessonCards(HS.k,HS.sk,ix[HS.sk]||[]);
+}
+function lessonCards(k,sk,ls,label){
  const st=STDS.find(s=>s.k===k);
- $('#view').innerHTML='<p class="crumb">લોડ થાય છે…</p>';
- let D;try{D=await loadStd(k)}catch(e){$('#view').innerHTML='<p class="warn">માહિતી લોડ ન થઈ. ઇન્ટરનેટ તપાસી ફરી ખોલો.</p>';return}
- let h=`<p class="crumb"><a href="#/">હોમ</a> › ${st.n}</p>`;
- D.subs.forEach(sk=>{const [sn,sc,si]=SUBJ[sk];
-  h+=`<div class="subj"><h3 style="background:${sc}">${si} ${sn}</h3>`;
-  D.les[sk].forEach((l,i)=>{
-   const em=l.p?[...l.p[0]].filter(c=>/\p{Extended_Pictographic}/u.test(c)).slice(0,3).join(''):'';
-   if(l.q&&l.q.length) h+=`<a class="les" href="#/l/${k}/${sk}/${i}"><span class="n">${esc(l.no||i+1)}</span><span class="t">${esc(l.t)}<div class="q">${l.b?'📚 પ્રકારવાર પ્રશ્નો · ':''}🎯 30 MCQ · 📝 30 ગુણ કસોટી</div></span><span class="pe">${em}</span></a>`;
-   else h+=`<div class="les wait"><span class="n">${esc(l.no||i+1)}</span><span class="t">${esc(l.t)}<div class="q">પાઠ્યપુસ્તકનું લખાણ મળ્યા પછી પ્રશ્નો ઉમેરાશે</div></span></div>`;
-  });
-  h+='</div>';});
- $('#view').innerHTML=h;
+ let h='';
+ ls.forEach((x,j)=>{const [no,t,ok]=x,i=x[3]!==undefined?x[3]:j,kk=x[4]||k,s2=x[5]||sk,st2=STDS.find(s=>s.k===kk);
+  if(!ok){h+=`<article class="lesson wait"><div class="lesson-head"><span class="lnum">${esc(no||i+1)}</span><span class="ltitle"><b>${esc(t)}</b><small>ટૂંક સમયમાં ઉમેરાશે</small></span></div></article>`;return}
+  const base=`#/l/${kk}/${s2}/${i}`;
+  h+=`<article class="lesson"><a class="lesson-head" href="${base}"><span class="lnum">${esc(String(no||i+1).padStart(2,'0'))}</span><span class="ltitle"><b>${esc(t)}</b><small>${st2.n} · ${SUBJ[s2][0]}</small></span><span class="lem">${SUBJ[s2][2]}</span></a>
+  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 30 MCQ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
+ $('#lessonList').innerHTML=h||'<div class="note">આ વિષયના પાઠ ટૂંક સમયમાં ઉમેરાશે.</div>';
 }
+function searchItems(q){q=(q||'').trim();if(!q)return;
+ const si=STDS.findIndex(s=>s.n.includes(q)||s.s===q);
+ if(si>=0&&IDX[STDS[si].k]){HS.k=STDS[si].k;HS.sk=null;home('study');return}
+ for(const [sk,v] of Object.entries(SUBJ)) if(v[0].includes(q)&&IDX[HS.k]&&IDX[HS.k][sk]){HS.sk=sk;renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'});return}
+ const res=[];STDS.forEach(s=>Object.entries(IDX[s.k]||{}).forEach(([sk,ls])=>ls.forEach((x,i)=>{if(x[1].includes(q))res.push([x[0],x[1],x[2],i,s.k,sk])})));
+ if(!res.length){toast('શોધ માટે પરિણામ મળ્યું નથી.');return}
+ $('#studyTitle').textContent='🔎 "'+q+'" – '+res.length+' પાઠ';$('#subjects').innerHTML='';lessonCards(HS.k,HS.sk,res.slice(0,40));$('#studySection').scrollIntoView({behavior:'smooth'});
+}
+async function stdPage(k){HS.k=k;HS.sk=null;home('study')}
 
 /* ===== પાઠનું પોસ્ટર : વિષયનો ખ્યાલ આપે તેવાં ચિત્રો ===== */
 function posterHtml(info){
