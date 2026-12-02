@@ -120,6 +120,11 @@ h2.page-h{font-size:1.5rem;color:var(--brand);margin:0 0 4px;font-weight:700;tex
 #runner .rtitle{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
 #timer{font-weight:700;font-variant-numeric:tabular-nums;background:var(--brand);color:#fff;border-radius:8px;padding:5px 12px;font-size:.95rem}
 #timer.warn{background:var(--bad);animation:pulse 1s infinite}
+#rpause{font-weight:700;min-width:44px;height:40px;border-radius:8px;border:0;background:#f59e0b;color:#fff;cursor:pointer;font-size:.95rem;padding:0 12px;font-family:inherit}
+#pauseov{position:absolute;inset:0;top:61px;background:var(--bg);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+#pauseov .pbig{font-size:3.2rem;line-height:1}#pauseov h3{margin:0;font-size:1.35rem;color:var(--brand)}#pauseov p{margin:0;color:var(--muted)}
+#pauseov .ptime{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+#runner.paused #runfoot{visibility:hidden}
 @keyframes pulse{50%{opacity:.6}}
 #runbody{flex:1;overflow-y:auto;padding:20px 16px 110px;max-width:760px;margin:0 auto;width:100%}
 #runfoot{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:61}
@@ -497,7 +502,7 @@ function pPaper(no){
  const card=el('div','card');
  card.innerHTML='<b>કેવી રીતે આપશો?</b><p style="color:var(--muted)">ટેસ્ટ મોડમાં ઘડિયાળ ચાલે છે, પ્રશ્નો વચ્ચે ફરી શકાય, રિવ્યૂ માટે માર્ક કરી શકાય. અંતે ગુણ, વિભાગવાર પૃથક્કરણ અને દરેક પ્રશ્નની સમજૂતી મળે. વાંચન મોડમાં બધા જવાબ સીધા જોવા મળે.</p>';
  const row=el('div','row');
- const b1=el('button','btn','🧪 ટેસ્ટ આપો (120 મિનિટ)');b1.onclick=()=>startTest(p);
+ const sv=savedRun(p.no,false);const b1=el('button','btn',sv?`▶ અધૂરો ટેસ્ટ આગળ ચાલુ કરો (પ્રશ્ન ${sv.cur+1} · ${fmtLeft(sv.left)} બાકી)`:'🧪 ટેસ્ટ આપો (120 મિનિટ)');b1.onclick=()=>startTest(p);
  const b2=el('button','btn sec','📖 જવાબ સાથે વાંચો');b2.onclick=()=>readPaper(p);
  row.appendChild(b1);row.appendChild(b2);card.appendChild(row);
  c.appendChild(card);
@@ -540,7 +545,7 @@ function pOldPaper(year){
  const nq=o.qs.filter(q=>q.q).length,nd=o.qs.filter(q=>q.doubt).length;
  c.appendChild(hero({c:COL.old,icon:'📜',kick:'જૂનું પ્રશ્નપત્ર',title:'TET-I '+year,sub:o.title||'',stats:[[nq,'પ્રશ્ન'],[year,'વર્ષ'],[nd,'ચર્ચાસ્પદ']]}));
  const row=el('div','row');
- const b1=el('button','btn','🧪 ટેસ્ટ આપો');b1.onclick=()=>startTest(oldToPaper(o),true);
+ const op=oldToPaper(o),sv=savedRun(op.no,true);const b1=el('button','btn',sv?`▶ અધૂરો ટેસ્ટ આગળ ચાલુ કરો (પ્રશ્ન ${sv.cur+1} · ${fmtLeft(sv.left)} બાકી)`:'🧪 ટેસ્ટ આપો');b1.onclick=()=>startTest(op,true);
  const b2=el('button','btn sec','📖 જવાબ સાથે વાંચો');b2.onclick=()=>readOld(o);
  row.appendChild(b1);row.appendChild(b2);
  c.appendChild(el('div','card','')).appendChild(row);
@@ -577,6 +582,7 @@ function ask(msg,okText,cancelText){
 }
 function exitRunner(){ // leave the test screen, keeping progress
  if(RUN&&RUN.timer)clearInterval(RUN.timer);
+ if(RUN&&!RUN.paused){RUN.left-=Date.now()-RUN.last;RUN.last=Date.now();RUN.paused=true;}
  if(RUN&&$('#runner'))saveRun();
  const r=$('#runner');if(r)r.remove();
  $$('.sheet').forEach(x=>x.remove());
@@ -587,23 +593,61 @@ async function startTest(p,isOld){
  const flat = p.flat ? p.flat : flatPaper(p).filter(x=>x.q).map(x=>x.q);
  const mins=120;
  RUN={p,isOld,flat,ans:new Array(flat.length).fill(-1),rev:new Array(flat.length).fill(false),cur:0,
-      end:Date.now()+mins*60000,timer:null};
- // resume?
- const saved=ls('run:'+(isOld?'old':'')+p.no,null);
- if(saved&&saved.end>Date.now()&&await ask('આ પેપરનો અધૂરો ટેસ્ટ મળ્યો. ત્યાંથી આગળ ચાલુ રાખવો છે?','હા, આગળ ચાલુ','ના, નવેસરથી')){
-  RUN.ans=saved.ans;RUN.rev=saved.rev;RUN.cur=saved.cur;RUN.end=saved.end;
+      left:mins*60000,last:Date.now(),paused:false,timer:null};
+ // resume from where the child stopped (time does not run while away)
+ const saved=savedRun(p.no,isOld);
+ let resumed=false;
+ if(saved&&await ask(`આ પેપરનો અધૂરો ટેસ્ટ મળ્યો (પ્રશ્ન ${saved.cur+1}, ${fmtLeft(saved.left)} બાકી). ત્યાંથી જ આગળ ચાલુ કરવો છે?`,'હા, ત્યાંથી આગળ','ના, નવેસરથી')){
+  RUN.ans=saved.ans;RUN.rev=saved.rev;RUN.cur=saved.cur;RUN.left=saved.left;resumed=true;
  }
  renderRunner();
+ RUN.last=Date.now();
  RUN.timer=setInterval(tick,1000);tick();
+ if(resumed)setPaused(true,'તમે છેલ્લે જ્યાં અટક્યા હતા ત્યાંથી ટેસ્ટ તૈયાર છે.');
+}
+function runKey(no,isOld){return 'run:'+(isOld?'old':'')+no;}
+function savedRun(no,isOld){
+ const s=ls(runKey(no,isOld),null);if(!s)return null;
+ if(s.left==null&&s.end)s.left=s.end-Date.now(); // older saves
+ return s.left>1000?s:null;
+}
+function fmtLeft(ms){ms=Math.max(0,ms);const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function setPaused(on,msg){
+ if(!RUN||!$('#runner'))return;
+ if(on===RUN.paused&&!msg)return;
+ const now=Date.now();
+ if(!RUN.paused)RUN.left-=now-RUN.last;
+ RUN.last=now;RUN.paused=on;saveRun();
+ const r=$('#runner');r.classList.toggle('paused',on);
+ const b=$('#rpause');if(b){b.textContent=on?'▶ ચાલુ':'⏸ થોભો';b.setAttribute('aria-label',on?'ટેસ્ટ ફરી ચાલુ કરો':'ટેસ્ટ થોભાવો');}
+ let ov=$('#pauseov');if(ov)ov.remove();
+ if(on){
+  ov=el('div');ov.id='pauseov';
+  const done=RUN.ans.filter(a=>a>=0).length;
+  ov.innerHTML=`<div class="pbig">⏸</div><h3>ટેસ્ટ થોભાવ્યો છે</h3>
+   <p>${msg||'સમય અટકી ગયો છે. તૈયાર થાઓ ત્યારે ફરી ચાલુ કરો.'}</p>
+   <div class="ptime">⏱ ${fmtLeft(RUN.left)} બાકી</div>
+   <p>પ્રશ્ન ${RUN.cur+1} / ${RUN.flat.length} · ઉત્તર આપ્યા ${done}</p>`;
+  const go1=el('button','btn','▶ ટેસ્ટ ફરી ચાલુ કરો');go1.style.fontSize='1.05rem';go1.onclick=()=>setPaused(false);
+  ov.appendChild(go1);
+  ov.appendChild(el('p',null,'એપ બંધ કરશો તો પણ જવાબો અને બાકી સમય સચવાઈ રહેશે; પેપર ફરી ખોલતાં અહીંથી જ ચાલુ થશે.'));
+  const rb=r.querySelector('.rbar');if(rb)ov.style.top=rb.offsetHeight+'px';r.appendChild(ov);go1.focus();
+ }
+ tick();
 }
 function tick(){
- const left=Math.max(0,RUN.end-Date.now());
+ if(!RUN)return;
+ if(!RUN.paused){const now=Date.now();RUN.left-=now-RUN.last;RUN.last=now;}
+ const left=Math.max(0,RUN.left);
  const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
  const t=$('#timer');if(t){t.textContent=`⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;t.classList.toggle('warn',left<300000);}
- if(left<=0){clearInterval(RUN.timer);submitTest(true);}
- if(Date.now()%5000<1000)saveRun();
+ if(left<=0&&!RUN.paused){clearInterval(RUN.timer);submitTest(true);return;}
+ if(!RUN.paused)saveRun();
 }
-function saveRun(){lsSet('run:'+(RUN.isOld?'old':'')+RUN.p.no,{ans:RUN.ans,rev:RUN.rev,cur:RUN.cur,end:RUN.end});}
+function saveRun(){if(!RUN)return;lsSet(runKey(RUN.p.no,RUN.isOld),{ans:RUN.ans,rev:RUN.rev,cur:RUN.cur,left:Math.max(0,RUN.left)});}
+// leaving the app / locking the phone pauses the test and saves it
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&RUN&&$('#runner')&&!RUN.paused)setPaused(true,'તમે એપમાંથી બહાર ગયા હતા, એટલે સમય અટકાવી દીધો છે.');});
+window.addEventListener('pagehide',()=>{if(RUN&&$('#runner')){if(!RUN.paused){RUN.left-=Date.now()-RUN.last;RUN.last=Date.now();}saveRun();}});
 function renderRunner(){
  let r=$('#runner');if(r)r.remove();
  r=el('div');r.id='runner';
@@ -611,7 +655,7 @@ function renderRunner(){
    <button class="iconbtn" id="rquit" aria-label="પાછા જાઓ">← પાછા</button>
    <button class="iconbtn" id="rhome" aria-label="મુખ્ય મેનુ">🏠</button>
    <div class="rtitle">${RUN.isOld?'TET-I '+RUN.p.no:'મોડેલ પેપર '+RUN.p.no}</div>
-   <span id="timer">⏱ --:--</span></div>
+   <span id="timer">⏱ --:--</span><button id="rpause" aria-label="ટેસ્ટ થોભાવો">⏸ થોભો</button></div>
    <div id="runbody"></div>
    <div id="runfoot">
      <button class="btn sec sm" id="rprev">←</button>
@@ -621,13 +665,14 @@ function renderRunner(){
      <button class="btn sm" id="rsubmit">સબમિટ</button>
    </div>`;
  document.body.appendChild(r);
- const leave=async(dest)=>{if(await ask('ટેસ્ટ અધવચ્ચે છોડવો છે? તમારા જવાબો અને સમય સચવાઈ જશે; પછી એ જ પેપર ખોલી “ટેસ્ટ આપો” દબાવશો તો ત્યાંથી આગળ ચાલુ થશે.','હા, બહાર જાઓ','ના, ટેસ્ટ ચાલુ રાખો')){exitRunner();go(dest);}};
+ const leave=async(dest)=>{setPaused(true);if(await ask('ટેસ્ટ અધવચ્ચે છોડવો છે? તમારા જવાબો અને સમય સચવાઈ જશે; પછી એ જ પેપર ખોલી “ટેસ્ટ આપો” દબાવશો તો ત્યાંથી આગળ ચાલુ થશે.','હા, બહાર જાઓ','ના, ટેસ્ટ ચાલુ રાખો')){exitRunner();go(dest);}};
  $('#rquit').onclick=()=>leave(RUN.isOld?'oldp:'+RUN.p.no:'paper:'+RUN.p.no);
  $('#rhome').onclick=()=>leave('home');
  $('#rprev').onclick=()=>{if(RUN.cur>0){RUN.cur--;drawQ();}};
  $('#rnext').onclick=()=>{if(RUN.cur<RUN.flat.length-1){RUN.cur++;drawQ();}};
  $('#rsubmit').onclick=()=>confirmSubmit();
  $('#rpal').onclick=showPalette;
+ $('#rpause').onclick=()=>setPaused(!RUN.paused);
  drawQ();
 }
 function qPassageFor(idx){ // find passage preceding this q for paper/old
@@ -679,7 +724,7 @@ async function confirmSubmit(){
 }
 function submitTest(auto){
  clearInterval(RUN.timer);
- try{localStorage.removeItem('tet:run:'+(RUN.isOld?'old':'')+RUN.p.no);}catch(e){}
+ try{localStorage.removeItem('tet:'+runKey(RUN.p.no,RUN.isOld));}catch(e){}
  let correct=0,wrong=0,skip=0;const secStat={};
  RUN.flat.forEach((q,i)=>{
   const sec=Math.min(Math.floor(i/30)+1,5);secStat[sec]=secStat[sec]||{c:0,t:0};secStat[sec].t++;
