@@ -277,9 +277,9 @@ body.sideopen .shade{display:block;position:fixed;inset:0;background:#0006;z-ind
 .gname{flex:1}.gname b{font-size:13px;display:block;white-space:nowrap}.gname small{font-size:11px;display:block;color:var(--muted);margin-top:2px;white-space:nowrap}
 .arrow{font-size:18px;color:var(--c);flex:none}
 .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #18365a09}
-.subjects{display:flex;overflow-x:auto;gap:7px;padding:1px 1px 9px;scrollbar-width:none}
-.subjects::-webkit-scrollbar{display:none}
-.subject{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:1px 1px 10px}
+.subject{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;white-space:normal;text-align:center;line-height:1.15;border:1px solid var(--line);border-radius:14px;padding:7px 4px;background:#fff;color:#4c5c76;font-size:12px;font-weight:700}
+.subject i{font-style:normal;font-size:19px;line-height:1}
 .subject.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .lesson-list{display:grid;gap:9px;margin-top:10px}
 .lesson{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fbfdff}
@@ -347,7 +347,7 @@ table.mt .mb{width:70px;text-align:center}
  .stats{grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:14px}.stat strong{font-size:22px}.stat small{font-size:12.5px}
  .section-head h2{font-size:21px}
  .grades{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grade{padding:14px 12px}.gname b{font-size:15.5px}.gname small{font-size:12.5px}.gnum{width:46px;height:46px}
- .subject{font-size:14px;padding:9px 16px}
+ .subjects{display:flex;flex-wrap:wrap}.subject{flex-direction:row;gap:6px;font-size:14px;padding:9px 16px;border-radius:30px;white-space:nowrap}.subject i{font-size:16px}
  .lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ltitle b{font-size:15px}.action{font-size:13px}
  .poster .pt b{font-size:34px}
@@ -573,7 +573,7 @@ function renderStudy(q){
  const st=STDS.find(s=>s.k===HS.k),ix=IDX[HS.k]||{},sks=Object.keys(ix);
  if(!HS.sk||!ix[HS.sk]) HS.sk=sks[0];
  $('#studyTitle').textContent='📘 '+st.n+' – વિષય';
- $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}">${SUBJ[sk][2]} ${SUBJ[sk][0]}</button>`).join('');
+ $('#subjects').innerHTML=sks.map(sk=>`<button class="subject ${sk===HS.sk?'active':''}" data-sk="${sk}"><i>${SUBJ[sk][2]}</i>${sk==='ss'?'સામાજિક વિ.':SUBJ[sk][0]}</button>`).join('');
  document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{HS.sk=b.dataset.sk;renderStudy()});
  lessonCards(HS.k,HS.sk,ix[HS.sk]||[]);
 }
