@@ -741,6 +741,7 @@ function bankView(info){
 /* ===== 30 ગુણની એકમ કસોટી (બ્લુપ્રિન્ટ) : 6 પ્રકાર, l.ts = [[પ્રકાર, [પ્રશ્નો], ગુણ]] ===== */
 const SECL=['અ','બ','ક','ડ','ઇ','ફ'];
 function ansSpace(sk,y,mk){
+ if(sk==='bv')return '';
  if(/જોડકાં/.test(y))return '';
  if(sk==='mat'&&/દાખલા/.test(y))return `<div class="work" style="height:${mk*70}px">ગણતરી માટે જગ્યા</div><div class="abox">જવાબ : <i></i></div>`;
  if(/ખરાં/.test(y))return '';
@@ -762,7 +763,7 @@ function tsView(info){
  l.ts.forEach(([si,pk,mk],k)=>{const sec=l.b[si];
   h+=`<div class="card tsc"><div class="tsh"><span>${SECL[k]}.</span> ${esc(sec.y)}${/ખરાં/.test(sec.y)?'<small> (સાચું હોય તો ✔, ખોટું હોય તો ✖ ની નિશાની કરો)</small>':''}<b>${pk.length>1?`${pk.length} × ${mk} = `:''}${pk.length*mk} ગુણ</b></div>`;
   pk.forEach(qi=>{const q=sec.q[qi],id=n++;all.push(mk);
-   h+=`<div class="bq"><span class="id">${id+1}</span><div class="tx">${qBody(q[0],sec.y)}${ansSpace(info.sk,sec.y,mk)}</div>
+   h+=`<div class="bq"><span class="id">${id+1}</span><div class="tx">${qBody(q[0],sec.y)}${ansSpace(info.k==='bv'?'bv':info.sk,sec.y,mk)}</div>
    <span class="chk noprint">${Array.from({length:mk+1},(_,v)=>`<button data-c="${id}:${v}" class="${ST.chk[id]===v?(v?'y':'x'):''}">${v===mk?'✓ '+v:v}</button>`).join('')}</span></div>`});
   h+='</div>'});
  h+='<div id="res"></div>';
