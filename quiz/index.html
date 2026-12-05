@@ -307,6 +307,53 @@ footer b{color:var(--navy)}footer a{color:var(--blue)}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 14px;border-radius:10px;font-size:12px;display:none;z-index:60;max-width:90%;text-align:center}
 body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
 @media print{.bottomnav,.toast{display:none!important}body{padding:0;background:#fff}.app{box-shadow:none;max-width:none}}
+
+/* ===== પ્રશ્ન-રચના : વિકલ્પ નીચે, જોડકાં, જવાબની જગ્યા ===== */
+.qo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;font-weight:600}
+.qo span{background:#f3f7fd;border:1px solid var(--line);border-radius:10px;padding:3px 12px}
+.mtl{font-weight:700;margin-bottom:6px}
+table.mt{border-collapse:collapse;width:100%;max-width:640px;font-size:inherit}
+table.mt th,table.mt td{border:1px solid #cfdcec;padding:6px 10px;text-align:left;vertical-align:top}
+table.mt th{background:#eaf3ff;color:var(--navy)}
+table.mt .mb{width:70px;text-align:center}
+.dl{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:middle}
+.dl.d0{background:#dcfce7;color:#166534}.dl.d1{background:#fef9c3;color:#854d0e}.dl.d2{background:#fee2e2;color:#991b1b}
+.tsc{padding:12px 14px}.tsh{display:flex;gap:8px;align-items:center;font-weight:800;color:var(--navy);font-size:16px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.tsh b{margin-left:auto;background:#fff1d7;color:#9a6e0c;border-radius:999px;padding:2px 12px;font-size:13px}
+.wl{border-bottom:1.5px dashed #b8c7da;height:26px}
+.work{border:1.5px dashed #b8c7da;border-radius:10px;margin-top:6px;color:#a3b1c6;font-size:11px;padding:4px 8px;background:repeating-linear-gradient(#fff 0 19px,#eef3f9 19px 20px)}
+.abox{margin-top:6px;font-weight:700}.abox i{display:inline-block;width:70px;border-bottom:1.5px dashed #b8c7da}
+.chk button{min-width:32px}
+
+/* ===== ડેસ્કટૉપ / કમ્પ્યૂટર વ્યૂ ===== */
+@media (min-width:1000px){
+ body{padding-bottom:0;font-size:16px}
+ .app{max-width:1360px;box-shadow:none;background:var(--bg)}
+ header.top{padding:14px 28px}
+ header.top .menu{display:none!important}
+ header.top .brand b{font-size:20px}header.top .brand small{font-size:12.5px}
+ .layout{display:flex;gap:22px;max-width:none;padding:0 22px}
+ #side{position:sticky;top:86px;transform:none!important;flex:0 0 290px;width:auto;max-height:calc(100vh - 100px);border-radius:18px;margin-top:16px;box-shadow:var(--shadow);border:1px solid var(--line);z-index:1;transition:none}
+ body.sideopen .shade{display:none}
+ main#view{flex:1;min-width:0;padding:16px 0 30px}
+ .bottomnav{display:none}
+ .hero{padding:34px 38px}.hero h2{font-size:32px;max-width:none}.hero p{font-size:15.5px;max-width:680px}.hero .eyebrow{font-size:13px}.hero-btn{font-size:14px;padding:11px 18px}
+ .hero:after{font-size:110px;right:40px}
+ .search input{font-size:15px}
+ .stats{grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:14px}.stat strong{font-size:22px}.stat small{font-size:12.5px}
+ .section-head h2{font-size:21px}
+ .grades{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grade{padding:14px 12px}.gname b{font-size:15.5px}.gname small{font-size:12.5px}.gnum{width:46px;height:46px}
+ .subject{font-size:14px;padding:9px 16px}
+ .lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ltitle b{font-size:15px}.action{font-size:13px}
+ .poster .pt b{font-size:34px}
+ .tabs button{font-size:15px;padding:10px 16px}
+ .crumb{font-size:14px}
+ footer.wrap{padding:10px 34px 24px}
+ .toast{bottom:24px}
+ body.kid .app{max-width:960px}body.kid .layout{display:block}
+}
+@media (min-width:1400px){.grades{grid-template-columns:repeat(5,minmax(0,1fr))}.lesson-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -330,7 +377,7 @@ body.kid{padding-bottom:0}body.kid .bottomnav{display:none}
 </nav>
 </div>
 <div class="toast" id="toast"></div>
-<script>window.READY={"bv": 20, "1": 12, "2": 12, "3": 24, "4": 37, "5": 36, "6": 48, "7": 56, "8": 56};window.VER="95173";window.IDX={"bv":{"guj":[["","શિયાળો અને મારું શરીર",1],["","મારું શરીર અને સ્વચ્છતા",1],["","ઉત્તરાયણ અને પક્ષીઓ",1],["","પ્રજાસત્તાક દિન અને આપણો દેશ",1],["","ફળ અને શાકભાજી",1],["","વાહનો",1],["","પાણી",1],["","રંગો અને હોળી",1]],"mat":[["","ગણતરી 1 થી 20 અને શૂન્ય",1],["","9 સુધીના અંક – ઓળખ, લેખન, તુલના",1],["","વર્ગીકરણ",1],["","ચડતો-ઊતરતો ક્રમ",1],["","ઉમેરવું અને ઓછું કરવું",1],["","પેટર્ન",1],["","આકારો અને સ્થિતિ",1],["","માપન – લંબાઈ, વજન, ગુંજાશ",1],["","જૂથ બનાવવાં અને વહેંચણી",1],["","વાર અને મહિના",1],["","નાણું",1],["","ગાણિતિક ભાષા અને કોયડા",1]]},"1":{"guj":[["5","લપલપિયો કાચબો",1],["6","અજબ નગર",1],["7","મારા ઘરના સભ્યો",1],["8","બળિયો ભીમ",1]],"mat":[["7","ફરવાની મજા",1],["8","સંખ્યા સાથે રમત",1],["9","તહેવારો",1],["10","મારો દિવસ",1],["11","કેટલી વખત?",1],["12","બજાર",1],["13","પપેટ્સ",1],["","ઉકેલો તો ખરાં!",1]]},"2":{"guj":[["6","પંખીની દુનિયા",1],["7","આ પણ આપણી સાથે રહે છે",1],["8","બિલાડીની આંખો",1],["9","ધીરે ધીરે વાંચજો",1],["10","દરિયાની પાટીમાં ઘુઘવાટી",1]],"mat":[["6","ચાલો શણગારીએ",1],["7","રજાની મજા",1],["8","વાહનો",1],["9","ઋતુઓ (સમય)",1],["10","આનંદમેળો",1],["11","મજાની શાળા",1],["","ઉકેલો તો ખરાં!",1]]},"3":{"guj":[["6","બતક અને અથવા પણ હંસ",1],["7","એક છલાંગે દરિયો કૂદો",1],["8","કીડી હતી કે હાથી હશે!",1],["9","રંગબેરંગી મસાલિયું",1],["10","ચાલો સૌને રમત મુબારક",1]],"mat":[["8","વાજબી વહેંચણી",1],["9","'સો'નું ઘર - 2",1],["10","વર્ગખંડમાં આનંદ!",1],["11","ભરો અને ઉપાડો",1],["12","આપો અને લો",1],["13","સમય વહી જાય છે",1],["14","સૂરજકુંડનો મેળો",1]],"env":[["7","પાણી - એક અમૂલ્ય ભેટ",1],["8","આપણો ખોરાક",1],["9","સ્વસ્થ રહો, મસ્ત રહો",1],["10","વસ્તુઓની દુનિયા",1],["11","વસ્તુઓનું નિર્માણ",1],["12","કચરાના વ્યવસ્થાપનની જવાબદારી લેવી",1]],"eng":[["5","Happy Cloud",1],["6","Useful Things",1],["7","Our Helpers",1],["8","Animals, Our Friends",1],["9","Not Hard at All",1],["","Enrichment Activities",1]]},"4":{"guj":[["6","ભાઈબંધ મારો બોલ્યો કુહૂ",1],["7","નખ્ખમ્ ધખ્ખમ્ ધડાપડાબૂમ્",1],["8","ટામેટાની દડી, રમે દાદાદાદી",1],["9","કમળજળકમળજળ કમળજળકમળ",1],["10","રંગેસંગે કામ કરો",1]],"mat":[["8","ગાડું અને પૈડાં",1],["9","અડધું અને પા",1],["10","પૅટર્નની રમત",1],["11","ઘડિયા અને ભાગાકાર",1],["12","કેટલું ભારે? કેટલું હલકું?",1],["13","ખેતર અને તેની ફરતે વાડ",1],["14","સ્માર્ટ ચાર્ટ",1]],"env":[["14","રાજુનું ખેતર",1],["15","બજારથી ઘર સુધી",1],["16","કામનો મહિનો",1],["17","તેજલ અમદાવાદમાં",1],["18","ગામ-ગામનાં પાણી",1],["19","સાથે જમીએ",1],["20","ખોરાક અને મજા",1],["21","જગત મારા ઘરમાં",1],["22","પટોળાં",1],["23","દેશ-પરદેશ",1],["24","મસાલેદાર કોયડા",1],["25","મારો જિલ્લો",1]],"eng":[["6","The Sky is Falling",1],["7","Did It Yesterday, Do It Today",1],["8","My Moods, My Feelings",1],["9","Our World",1],["10","Safety First",1]],"hin":[["1","नई राह",1],["2","बढ़ते कदम",1],["3","गिनती (१ से २०)",1],["4","अपने बारे में",1],["5","धम्मक-धम्मक आता हाथी",1],["6","टपका का डर",1],["7","झूला",1],["8","चतुर चूहा",1]]},"5":{"guj":[["6","અખિયોં કી ડિબિયામાં ચાંદો, સૂરજ, પ્હાડ",1],["7","ઢેબરાંનો ન્યાય",1],["8","લીલાછમ ખેતરનો રખેવાળ",1],["9","મારે પણ આવો ભાઈ હોય!",1],["10","ડુંગરનો ભેરુ",1]],"mat":[["8","નકશા - આલેખન",1],["9","ખોખા અને રેખાચિત્ર",1],["10","દસમો અને સોમો ભાગ",1],["11","ક્ષેત્રફળ અને પરિમિતિ",1],["12","સ્માર્ટ ચાર્ટ્સ",1],["13","ગુણાકાર અને ભાગાકારની રીતો",1],["14","કેટલું મોટું? કેટલું ભારે?",1]],"env":[["13","પહાડી રહેઠાણ!",1],["14","જ્યારે ધરતી ધ્રૂજી ઊઠી!",1],["15","ઠંડું કે ગરમ?",1],["16","સ્વચ્છતા આપણું કામ",1],["17","દીવાલ ઓળંગી લીધી",1],["18","હવે અમે ક્યાં જઈએ?",1],["19","બીજ કહે છે ખેડૂતની વાર્તા",1],["20","જંગલો કોનાં?",1],["21","જેવા પિતા તેવી દીકરી",1],["22","ફરી ઊપજ્યાં",1],["23","અમે ગુજરાતી…",1]],"eng":[["6","Cleanliness Habits",1],["7","Think Differently",1],["8","Sharing is Caring",1],["9","Friendship",1],["10","Life Skills",1]],"hin":[["9","कैसा शोर?",1],["10","सीखो",1],["11","सच्चा बालक",1],["12","दुमदुमा गाँव के बच्चे",1],["13","स्वच्छता",1],["14","हम भारत की शान हैं!",1],["15","खरगोश और हाथी",1],["16","पहेलियाँ",1]]},"6":{"guj":[["11","દૂર શું? નજીક શું?",1],["12","અપરાજેય",1],["13","પરોપકારી મનુષ્યો",1],["14","એક ઈડરનો વાણિયો",1],["15","બે રૂપિયા",1],["16","શેરીએ આવે સાદ",1],["17","સાપુતારાનો પ્રવાસ",1],["18","એકલો જાને રે…",1],["19","કોઈ દેખાડો",1]],"mat":[["6","પરિમિતિ અને ક્ષેત્રફળ",1],["7","અપૂર્ણાંક",1],["8","રચનાઓ સાથે રમત",1],["9","સંમિતિ",1],["10","શૂન્યની બીજી બાજુ",1]],"sci":[["7","તાપમાન અને તેનું માપન",1],["8","પાણીની અવસ્થાઓની સફર",1],["9","રોજિંદા જીવનમાં અલગીકરણની પદ્ધતિઓ",1],["10","સજીવો : લાક્ષણિકતાઓની શોધ",1],["11","કુદરતનો ખજાનો",1],["12","પૃથ્વીની પેલે પાર",1]],"ss":[["3","ભૂમિસ્વરૂપો અને જીવન",1],["8","વિવિધતામાં એકતા",1],["5","ઇન્ડિયા, એટલે કે ભારત",1],["11","પાયાની લોકશાહી-2 : ગ્રામીણ સ્થાનિક સરકાર",1],["6","ભારતીય સભ્યતાની શરૂઆત",1],["12","પાયાની લોકશાહી-3 : શહેરી સ્થાનિક સરકાર",1],["14","આપણી આસપાસની આર્થિક પ્રવૃત્તિઓ",1]],"eng":[["6","Unity in Diversity",1],["7","Be a Champion",1],["8","I am Capable",1],["9","Techno-Tour",1],["10","School of Skills",1]],"hin":[["1","इतनी शक्ति हमें देना",1],["2","अनूठे इन्सान",1],["3","ज़रा मुस्कुराइए",1],["4","पुस्तक – हमारी मित्र",1],["5","जय विज्ञान की",1],["6","न्याय",1],["7","यह भी एक परीक्षा",1]],"san":[["1","मम अङ्गानि",1],["2","दक्षिणपादम्",1],["3","करोमि",1],["4","प्रहेलिकाः",1],["5","मम विद्यालयः",1],["6","भवतु भारतम्",1],["7","सुभाषितानि",1],["8","जन्मदिनोत्सवः",1],["9","सूक्तयः",1]]},"7":{"guj":[["12","સરહદની સફર",1],["13","સમરથલાલ સૂરણવાળાનો સન્માનસમારંભ",1],["14","રે પંખીડાં! સુખથી ચણજો",1],["15","દાદાનો પત્ર",1],["16","આખરે ચૂલો ચેત્યો!",1],["17","સફળ યાત્રા",1],["18","અંતિમ પ્રયાસ",1],["19","ઘડવૈયા",1],["20","જાદુઈ થેલો",1],["21","મોતીમાળા",1]],"mat":[["7","રાશિઓની તુલના",1],["8","સંમેય સંખ્યાઓ",1],["9","પરિમિતિ અને ક્ષેત્રફળ",1],["10","બીજગણિતીય પદાવલિ",1],["11","ઘાત અને ઘાતાંક",1],["12","સંમિતિ",1],["13","ઘન આકારોનું પ્રત્યક્ષીકરણ",1]],"sci":[["7","પ્રાણીઓ અને વનસ્પતિઓમાં વહન",1],["8","વનસ્પતિમાં પ્રજનન",1],["9","ગતિ અને સમય",1],["10","વિદ્યુતપ્રવાહ અને તેની અસરો",1],["11","પ્રકાશ",1],["12","જંગલો : આપણી જીવાદોરી",1],["13","દૂષિત પાણીની વાર્તા",1]],"ss":[["5","આદિવાસી (અનુસૂચિત જનજાતિઓ)",1],["6","વિચરતી અને વિમુક્ત જાતિઓ",1],["17","જાતિગત ભિન્નતા",1],["13","આપત્તિ-વ્યવસ્થાપન",1],["18","સંચાર-માધ્યમ અને જાહેરાત",1],["7","ભક્તિયુગ : ધાર્મિક સમુદાયો અને વિચારકો",1],["8","પ્રાદેશિક સંસ્કૃતિનું ઘડતર",1],["19","બજાર",1],["9","અઢારમી સદીના રાજકીય શાસકો",1],["14","સંસાધનોનું જતન અને સંરક્ષણ",1]],"eng":[["6","Value the Values",1],["7","Teamwork",1],["8","Express Yourself",1],["9","Feel It, Live It",1],["10","Life Skills",1]],"hin":[["1","बेटी",1],["2","हम भी बनें महान",1],["3","सच्चा हीरा",1],["4","देश के नाम संदेश",1],["5","धरती की शान",1],["6","मालवजी फ़ौजदार",1],["7","बढ़े कहानी",1],["8","मुस्कान के मोती",1],["9","समय-सारिणी",1],["10","अंदाज़ अपना-अपना",1]],"san":[["1","प्रहेलिकाः",1],["2","वार्तालापः",1],["3","सुभाषितानि",1],["4","धरा गूर्जरी",1],["5","योजकः तत्र दुर्लभः",1],["6","विज्ञानस्य चमत्काराः",1],["7","सूक्तयः",1]]},"8":{"guj":[["11","ઉત્તમે આપ્યા ઉત્તર",1],["12","ચીલઝડપ",1],["13","ચાલ મજાની આંબાવાડી",1],["14","બાબુ વીજળી",1],["15","પહેલવહેલો નિર્ણય",1],["16","જાત્રા ફળી!",1],["17","ચિત્ત તું શીદને ચિંતા ધરે?",1],["18","માંડી અમારી વાત…",1],["19","સિલ્વર સ્ક્રીન",1],["20","વાવી ઉજાગરો",1]],"mat":[["7","રાશિઓની તુલના",1],["8","બૈજિક પદાવલિઓ અને નિત્યસમ",1],["9","માપન",1],["10","ઘાત અને ઘાતાંક",1],["11","સમપ્રમાણ અને વ્યસ્ત પ્રમાણ",1],["12","અવયવીકરણ",1],["13","આલેખનો પરિચય",1]],"sci":[["7","કિશોરાવસ્થા તરફ",1],["8","બળ અને દબાણ",1],["9","ઘર્ષણ",1],["10","ધ્વનિ",1],["11","વિદ્યુતપ્રવાહની રાસાયણિક અસરો",1],["12","કેટલીક કુદરતી ઘટનાઓ",1],["13","પ્રકાશ",1]],"ss":[["5","અંગ્રેજ શાસન સમયની શિક્ષણ અને સમાજવ્યવસ્થા",1],["6","સ્વાતંત્ર્ય-ચળવળો (ઈ.સ. 1885 થી ઈ.સ. 1947)",1],["12","ઉદ્યોગ",1],["13","માનવ-સંસાધન",1],["17","ન્યાયતંત્ર",1],["7","આધુનિક ભારતમાં કલા",1],["8","સ્વતંત્રતા પછીનું ભારત",1],["18","સામાજિક ન્યાય અને સામાજિક વિસંગતતા",1],["14","આપત્તિ-વ્યવસ્થાપન",1],["19","સામાજિક-આર્થિક ક્ષેત્રે સરકારની ભૂમિકા",1]],"eng":[["1","I Will Be That",1],["2","You Love English, Don't You?",1],["3","Ah! Oh! Ouch!",1],["4","Tell Me Why?",1],["5","English Plus",1]],"hin":[["1","पत्र एवं डायरी",1],["2","कच्छ की सैर",1],["3","मत बाँटो इन्सान को",1],["4","कर्मयोगी लालबहादुर शास्त्री",1],["5","दोहे",1],["6","तूफ़ानों की ओर",1],["7","हार की जीत",1],["8","हँसना मना है",1],["9","उलझन-सुलझन",1]],"san":[["1","पुत्री मम खलु निद्राति",1],["2","खेलमहोत्सवः",1],["3","प्रहेलिकाः",1],["4","प्रेरणादीपः चाणक्यः",1],["5","प्रभातवर्णनम्",1],["6","रमणीया नगरी",1],["7","सुभाषितानि",1],["8","मनुष्यसिंहयोः मैत्री",1]]}};</script>
+<script>window.READY={"bv": 20, "1": 12, "2": 12, "3": 24, "4": 37, "5": 36, "6": 48, "7": 56, "8": 56};window.VER="90392";window.IDX={"bv":{"guj":[["","શિયાળો અને મારું શરીર",1],["","મારું શરીર અને સ્વચ્છતા",1],["","ઉત્તરાયણ અને પક્ષીઓ",1],["","પ્રજાસત્તાક દિન અને આપણો દેશ",1],["","ફળ અને શાકભાજી",1],["","વાહનો",1],["","પાણી",1],["","રંગો અને હોળી",1]],"mat":[["","ગણતરી 1 થી 20 અને શૂન્ય",1],["","9 સુધીના અંક – ઓળખ, લેખન, તુલના",1],["","વર્ગીકરણ",1],["","ચડતો-ઊતરતો ક્રમ",1],["","ઉમેરવું અને ઓછું કરવું",1],["","પેટર્ન",1],["","આકારો અને સ્થિતિ",1],["","માપન – લંબાઈ, વજન, ગુંજાશ",1],["","જૂથ બનાવવાં અને વહેંચણી",1],["","વાર અને મહિના",1],["","નાણું",1],["","ગાણિતિક ભાષા અને કોયડા",1]]},"1":{"guj":[["5","લપલપિયો કાચબો",1],["6","અજબ નગર",1],["7","મારા ઘરના સભ્યો",1],["8","બળિયો ભીમ",1]],"mat":[["7","ફરવાની મજા",1],["8","સંખ્યા સાથે રમત",1],["9","તહેવારો",1],["10","મારો દિવસ",1],["11","કેટલી વખત?",1],["12","બજાર",1],["13","પપેટ્સ",1],["","ઉકેલો તો ખરાં!",1]]},"2":{"guj":[["6","પંખીની દુનિયા",1],["7","આ પણ આપણી સાથે રહે છે",1],["8","બિલાડીની આંખો",1],["9","ધીરે ધીરે વાંચજો",1],["10","દરિયાની પાટીમાં ઘુઘવાટી",1]],"mat":[["6","ચાલો શણગારીએ",1],["7","રજાની મજા",1],["8","વાહનો",1],["9","ઋતુઓ (સમય)",1],["10","આનંદમેળો",1],["11","મજાની શાળા",1],["","ઉકેલો તો ખરાં!",1]]},"3":{"guj":[["6","બતક અને અથવા પણ હંસ",1],["7","એક છલાંગે દરિયો કૂદો",1],["8","કીડી હતી કે હાથી હશે!",1],["9","રંગબેરંગી મસાલિયું",1],["10","ચાલો સૌને રમત મુબારક",1]],"mat":[["8","વાજબી વહેંચણી",1],["9","'સો'નું ઘર - 2",1],["10","વર્ગખંડમાં આનંદ!",1],["11","ભરો અને ઉપાડો",1],["12","આપો અને લો",1],["13","સમય વહી જાય છે",1],["14","સૂરજકુંડનો મેળો",1]],"env":[["7","પાણી - એક અમૂલ્ય ભેટ",1],["8","આપણો ખોરાક",1],["9","સ્વસ્થ રહો, મસ્ત રહો",1],["10","વસ્તુઓની દુનિયા",1],["11","વસ્તુઓનું નિર્માણ",1],["12","કચરાના વ્યવસ્થાપનની જવાબદારી લેવી",1]],"eng":[["5","Happy Cloud",1],["6","Useful Things",1],["7","Our Helpers",1],["8","Animals, Our Friends",1],["9","Not Hard at All",1],["","Enrichment Activities",1]]},"4":{"guj":[["6","ભાઈબંધ મારો બોલ્યો કુહૂ",1],["7","નખ્ખમ્ ધખ્ખમ્ ધડાપડાબૂમ્",1],["8","ટામેટાની દડી, રમે દાદાદાદી",1],["9","કમળજળકમળજળ કમળજળકમળ",1],["10","રંગેસંગે કામ કરો",1]],"mat":[["8","ગાડું અને પૈડાં",1],["9","અડધું અને પા",1],["10","પૅટર્નની રમત",1],["11","ઘડિયા અને ભાગાકાર",1],["12","કેટલું ભારે? કેટલું હલકું?",1],["13","ખેતર અને તેની ફરતે વાડ",1],["14","સ્માર્ટ ચાર્ટ",1]],"env":[["14","રાજુનું ખેતર",1],["15","બજારથી ઘર સુધી",1],["16","કામનો મહિનો",1],["17","તેજલ અમદાવાદમાં",1],["18","ગામ-ગામનાં પાણી",1],["19","સાથે જમીએ",1],["20","ખોરાક અને મજા",1],["21","જગત મારા ઘરમાં",1],["22","પટોળાં",1],["23","દેશ-પરદેશ",1],["24","મસાલેદાર કોયડા",1],["25","મારો જિલ્લો",1]],"eng":[["6","The Sky is Falling",1],["7","Did It Yesterday, Do It Today",1],["8","My Moods, My Feelings",1],["9","Our World",1],["10","Safety First",1]],"hin":[["1","नई राह",1],["2","बढ़ते कदम",1],["3","गिनती (१ से २०)",1],["4","अपने बारे में",1],["5","धम्मक-धम्मक आता हाथी",1],["6","टपका का डर",1],["7","झूला",1],["8","चतुर चूहा",1]]},"5":{"guj":[["6","અખિયોં કી ડિબિયામાં ચાંદો, સૂરજ, પ્હાડ",1],["7","ઢેબરાંનો ન્યાય",1],["8","લીલાછમ ખેતરનો રખેવાળ",1],["9","મારે પણ આવો ભાઈ હોય!",1],["10","ડુંગરનો ભેરુ",1]],"mat":[["8","નકશા - આલેખન",1],["9","ખોખા અને રેખાચિત્ર",1],["10","દસમો અને સોમો ભાગ",1],["11","ક્ષેત્રફળ અને પરિમિતિ",1],["12","સ્માર્ટ ચાર્ટ્સ",1],["13","ગુણાકાર અને ભાગાકારની રીતો",1],["14","કેટલું મોટું? કેટલું ભારે?",1]],"env":[["13","પહાડી રહેઠાણ!",1],["14","જ્યારે ધરતી ધ્રૂજી ઊઠી!",1],["15","ઠંડું કે ગરમ?",1],["16","સ્વચ્છતા આપણું કામ",1],["17","દીવાલ ઓળંગી લીધી",1],["18","હવે અમે ક્યાં જઈએ?",1],["19","બીજ કહે છે ખેડૂતની વાર્તા",1],["20","જંગલો કોનાં?",1],["21","જેવા પિતા તેવી દીકરી",1],["22","ફરી ઊપજ્યાં",1],["23","અમે ગુજરાતી…",1]],"eng":[["6","Cleanliness Habits",1],["7","Think Differently",1],["8","Sharing is Caring",1],["9","Friendship",1],["10","Life Skills",1]],"hin":[["9","कैसा शोर?",1],["10","सीखो",1],["11","सच्चा बालक",1],["12","दुमदुमा गाँव के बच्चे",1],["13","स्वच्छता",1],["14","हम भारत की शान हैं!",1],["15","खरगोश और हाथी",1],["16","पहेलियाँ",1]]},"6":{"guj":[["11","દૂર શું? નજીક શું?",1],["12","અપરાજેય",1],["13","પરોપકારી મનુષ્યો",1],["14","એક ઈડરનો વાણિયો",1],["15","બે રૂપિયા",1],["16","શેરીએ આવે સાદ",1],["17","સાપુતારાનો પ્રવાસ",1],["18","એકલો જાને રે…",1],["19","કોઈ દેખાડો",1]],"mat":[["6","પરિમિતિ અને ક્ષેત્રફળ",1],["7","અપૂર્ણાંક",1],["8","રચનાઓ સાથે રમત",1],["9","સંમિતિ",1],["10","શૂન્યની બીજી બાજુ",1]],"sci":[["7","તાપમાન અને તેનું માપન",1],["8","પાણીની અવસ્થાઓની સફર",1],["9","રોજિંદા જીવનમાં અલગીકરણની પદ્ધતિઓ",1],["10","સજીવો : લાક્ષણિકતાઓની શોધ",1],["11","કુદરતનો ખજાનો",1],["12","પૃથ્વીની પેલે પાર",1]],"ss":[["3","ભૂમિસ્વરૂપો અને જીવન",1],["8","વિવિધતામાં એકતા",1],["5","ઇન્ડિયા, એટલે કે ભારત",1],["11","પાયાની લોકશાહી-2 : ગ્રામીણ સ્થાનિક સરકાર",1],["6","ભારતીય સભ્યતાની શરૂઆત",1],["12","પાયાની લોકશાહી-3 : શહેરી સ્થાનિક સરકાર",1],["14","આપણી આસપાસની આર્થિક પ્રવૃત્તિઓ",1]],"eng":[["6","Unity in Diversity",1],["7","Be a Champion",1],["8","I am Capable",1],["9","Techno-Tour",1],["10","School of Skills",1]],"hin":[["1","इतनी शक्ति हमें देना",1],["2","अनूठे इन्सान",1],["3","ज़रा मुस्कुराइए",1],["4","पुस्तक – हमारी मित्र",1],["5","जय विज्ञान की",1],["6","न्याय",1],["7","यह भी एक परीक्षा",1]],"san":[["1","मम अङ्गानि",1],["2","दक्षिणपादम्",1],["3","करोमि",1],["4","प्रहेलिकाः",1],["5","मम विद्यालयः",1],["6","भवतु भारतम्",1],["7","सुभाषितानि",1],["8","जन्मदिनोत्सवः",1],["9","सूक्तयः",1]]},"7":{"guj":[["12","સરહદની સફર",1],["13","સમરથલાલ સૂરણવાળાનો સન્માનસમારંભ",1],["14","રે પંખીડાં! સુખથી ચણજો",1],["15","દાદાનો પત્ર",1],["16","આખરે ચૂલો ચેત્યો!",1],["17","સફળ યાત્રા",1],["18","અંતિમ પ્રયાસ",1],["19","ઘડવૈયા",1],["20","જાદુઈ થેલો",1],["21","મોતીમાળા",1]],"mat":[["7","રાશિઓની તુલના",1],["8","સંમેય સંખ્યાઓ",1],["9","પરિમિતિ અને ક્ષેત્રફળ",1],["10","બીજગણિતીય પદાવલિ",1],["11","ઘાત અને ઘાતાંક",1],["12","સંમિતિ",1],["13","ઘન આકારોનું પ્રત્યક્ષીકરણ",1]],"sci":[["7","પ્રાણીઓ અને વનસ્પતિઓમાં વહન",1],["8","વનસ્પતિમાં પ્રજનન",1],["9","ગતિ અને સમય",1],["10","વિદ્યુતપ્રવાહ અને તેની અસરો",1],["11","પ્રકાશ",1],["12","જંગલો : આપણી જીવાદોરી",1],["13","દૂષિત પાણીની વાર્તા",1]],"ss":[["5","આદિવાસી (અનુસૂચિત જનજાતિઓ)",1],["6","વિચરતી અને વિમુક્ત જાતિઓ",1],["17","જાતિગત ભિન્નતા",1],["13","આપત્તિ-વ્યવસ્થાપન",1],["18","સંચાર-માધ્યમ અને જાહેરાત",1],["7","ભક્તિયુગ : ધાર્મિક સમુદાયો અને વિચારકો",1],["8","પ્રાદેશિક સંસ્કૃતિનું ઘડતર",1],["19","બજાર",1],["9","અઢારમી સદીના રાજકીય શાસકો",1],["14","સંસાધનોનું જતન અને સંરક્ષણ",1]],"eng":[["6","Value the Values",1],["7","Teamwork",1],["8","Express Yourself",1],["9","Feel It, Live It",1],["10","Life Skills",1]],"hin":[["1","बेटी",1],["2","हम भी बनें महान",1],["3","सच्चा हीरा",1],["4","देश के नाम संदेश",1],["5","धरती की शान",1],["6","मालवजी फ़ौजदार",1],["7","बढ़े कहानी",1],["8","मुस्कान के मोती",1],["9","समय-सारिणी",1],["10","अंदाज़ अपना-अपना",1]],"san":[["1","प्रहेलिकाः",1],["2","वार्तालापः",1],["3","सुभाषितानि",1],["4","धरा गूर्जरी",1],["5","योजकः तत्र दुर्लभः",1],["6","विज्ञानस्य चमत्काराः",1],["7","सूक्तयः",1]]},"8":{"guj":[["11","ઉત્તમે આપ્યા ઉત્તર",1],["12","ચીલઝડપ",1],["13","ચાલ મજાની આંબાવાડી",1],["14","બાબુ વીજળી",1],["15","પહેલવહેલો નિર્ણય",1],["16","જાત્રા ફળી!",1],["17","ચિત્ત તું શીદને ચિંતા ધરે?",1],["18","માંડી અમારી વાત…",1],["19","સિલ્વર સ્ક્રીન",1],["20","વાવી ઉજાગરો",1]],"mat":[["7","રાશિઓની તુલના",1],["8","બૈજિક પદાવલિઓ અને નિત્યસમ",1],["9","માપન",1],["10","ઘાત અને ઘાતાંક",1],["11","સમપ્રમાણ અને વ્યસ્ત પ્રમાણ",1],["12","અવયવીકરણ",1],["13","આલેખનો પરિચય",1]],"sci":[["7","કિશોરાવસ્થા તરફ",1],["8","બળ અને દબાણ",1],["9","ઘર્ષણ",1],["10","ધ્વનિ",1],["11","વિદ્યુતપ્રવાહની રાસાયણિક અસરો",1],["12","કેટલીક કુદરતી ઘટનાઓ",1],["13","પ્રકાશ",1]],"ss":[["5","અંગ્રેજ શાસન સમયની શિક્ષણ અને સમાજવ્યવસ્થા",1],["6","સ્વાતંત્ર્ય-ચળવળો (ઈ.સ. 1885 થી ઈ.સ. 1947)",1],["12","ઉદ્યોગ",1],["13","માનવ-સંસાધન",1],["17","ન્યાયતંત્ર",1],["7","આધુનિક ભારતમાં કલા",1],["8","સ્વતંત્રતા પછીનું ભારત",1],["18","સામાજિક ન્યાય અને સામાજિક વિસંગતતા",1],["14","આપત્તિ-વ્યવસ્થાપન",1],["19","સામાજિક-આર્થિક ક્ષેત્રે સરકારની ભૂમિકા",1]],"eng":[["1","I Will Be That",1],["2","You Love English, Don't You?",1],["3","Ah! Oh! Ouch!",1],["4","Tell Me Why?",1],["5","English Plus",1]],"hin":[["1","पत्र एवं डायरी",1],["2","कच्छ की सैर",1],["3","मत बाँटो इन्सान को",1],["4","कर्मयोगी लालबहादुर शास्त्री",1],["5","दोहे",1],["6","तूफ़ानों की ओर",1],["7","हार की जीत",1],["8","हँसना मना है",1],["9","उलझन-सुलझन",1]],"san":[["1","पुत्री मम खलु निद्राति",1],["2","खेलमहोत्सवः",1],["3","प्रहेलिकाः",1],["4","प्रेरणादीपः चाणक्यः",1],["5","प्रभातवर्णनम्",1],["6","रमणीया नगरी",1],["7","सुभाषितानि",1],["8","मनुष्यसिंहयोः मैत्री",1]]}};</script>
 <script>
 /* ===== ધોરણ અને વિષયની માહિતી ===== */
 const STDS=[
@@ -462,13 +509,13 @@ function home(goto){
  const tot=Object.values(READY).reduce((a,b)=>a+b,0);
  let h=`<section class="hero"><div class="eyebrow">✨ શૈક્ષણિક વર્ષ 2026-27 · દ્વિતીય સત્ર</div>
  <h2>ચાલો રમતાં રમતાં શીખીએ!</h2>
- <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), 30 MCQ ઓનલાઇન ક્વિઝ અને 30 ગુણની એકમ કસોટી.</p>
+ <p>બાલવાટિકાથી ધોરણ 8 સુધી પાઠવાર પ્રકારવાર પ્રશ્નો (PDF), MCQ ઓનલાઇન ક્વિઝ (20/30/50 પ્રશ્ન) અને 30 ગુણની એકમ કસોટી.</p>
  <a class="hero-btn" href="#/#gradeSection">મારું ધોરણ પસંદ કરો →</a></section>
  <div class="search"><span>⌕</span><input id="searchBox" placeholder="પાઠ, વિષય કે ધોરણ શોધો..."><button id="sbtn">શોધો</button></div>
  <section class="stats">
   <div class="stat"><div class="i">🎒</div><div><strong>${ready.length}</strong><small>ધોરણો તૈયાર</small></div></div>
   <div class="stat"><div class="i">📖</div><div><strong>${tot}</strong><small>અભ્યાસ પાઠ</small></div></div>
-  <div class="stat"><div class="i">🎯</div><div><strong>30</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
+  <div class="stat"><div class="i">🎯</div><div><strong>20–50</strong><small>MCQ પ્રતિ પાઠ</small></div></div>
   <div class="stat"><div class="i">📝</div><div><strong>30</strong><small>ગુણની કસોટી</small></div></div>
  </section>
  <section class="section" id="gradeSection"><div class="section-head"><h2>📚 ધોરણ પસંદ કરો</h2><small>ધોરણ પર ટચ કરો</small></div><div class="grades">`;
@@ -476,7 +523,7 @@ function home(goto){
   h+=`<button class="grade ${HS.k===s.k?'active':''} ${r?'':'off'}" data-k="${s.k}" style="--c:${s.c}"><span class="gnum">${s.s}</span><span class="gname"><b>${s.n}</b><small>${r?r+' પાઠ':'ટૂંક સમયમાં'}</small></span><span class="arrow">›</span></button>`});
  h+=`</div></section><section class="section" id="studySection"><div class="section-head"><h2 id="studyTitle"></h2><small>પસંદગી કરો</small></div>
  <div class="panel"><div class="subjects" id="subjects"></div><div class="lesson-list" id="lessonList"></div></div></section>
- <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 30 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
+ <div class="info"><b>💡 અભ્યાસ કરવાની રીત</b><p>ધોરણ પસંદ કરો → વિષય પસંદ કરો → 📄 પ્રકારવાર પ્રશ્નો (PDF) વાંચો/મોકલો → 🎯 MCQ ક્વિઝ રમો → 📝 30 ગુણની એકમ કસોટી આપો.</p></div>`;
  $('#view').innerHTML=h;navOn(goto==='study'?'study':goto==='std'?'std':'home');
  document.querySelectorAll('.grade').forEach(b=>b.onclick=()=>{if(!IDX[b.dataset.k]){toast('આ ધોરણની સામગ્રી ટૂંક સમયમાં ઉમેરાશે.');return}
   HS.k=b.dataset.k;HS.sk=null;document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===b));renderStudy();$('#studySection').scrollIntoView({behavior:'smooth'})});
@@ -499,7 +546,7 @@ function lessonCards(k,sk,ls,label){
   if(!ok){h+=`<article class="lesson wait"><div class="lesson-head"><span class="lnum">${esc(no||i+1)}</span><span class="ltitle"><b>${esc(t)}</b><small>ટૂંક સમયમાં ઉમેરાશે</small></span></div></article>`;return}
   const base=`#/l/${kk}/${s2}/${i}`;
   h+=`<article class="lesson"><a class="lesson-head" href="${base}"><span class="lnum">${esc(String(no||i+1).padStart(2,'0'))}</span><span class="ltitle"><b>${esc(t)}</b><small>${st2.n} · ${SUBJ[s2][0]}</small></span><span class="lem">${SUBJ[s2][2]}</span></a>
-  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 30 MCQ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
+  <div class="lesson-actions"><a class="action" href="${base}">📄 પ્રશ્નો / PDF</a><a class="action mcq" href="#/q/${kk}/${s2}/${i}">🎯 MCQ ક્વિઝ</a><a class="action test" href="${base}/ts">📝 કસોટી</a></div></article>`});
  $('#lessonList').innerHTML=h||'<div class="note">આ વિષયના પાઠ ટૂંક સમયમાં ઉમેરાશે.</div>';
 }
 function searchItems(q){q=(q||'').trim();if(!q)return;
@@ -538,7 +585,7 @@ async function lessonPage(k,sk,i,tab){
  <div class="school noprint"><span>🏫 શાળાનું નામ :</span><input id="sch" placeholder="અહીં શાળાનું નામ લખો (સંદેશમાં આવશે)" value="${esc(SCHOOL)}"></div>
  <div class="tabs">
   ${l.b?`<button data-t="bank">📚 પ્રકારવાર પ્રશ્નો</button>`:''}
-  <button data-t="hw">🎯 30 MCQ ઓનલાઇન ક્વિઝ</button>
+  <button data-t="hw">🎯 ${l.q.length} MCQ ઓનલાઇન ક્વિઝ</button>
   <button data-t="ts">📝 30 ગુણની એકમ કસોટી</button>
   <button data-t="key">🔑 શિક્ષક : જવાબ કુંજી</button>
  </div>
@@ -560,6 +607,14 @@ function optsHtml(q,qi){
  const big=q.o.every(o=>[...o].length<=12&&/\p{Extended_Pictographic}/u.test(o));
  return `<div class="opts ${big?'big':''}">`+q.o.map((o,j)=>`<button class="opt" data-q="${qi}" data-o="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')+'</div>';
 }
+const DL=['સરળ','મધ્યમ','અઘરું'];
+function optSplit(t){const i=t.search(/\s\(ક\)\s/);if(i<0)return [t,null];return [t.slice(0,i),t.slice(i+1).split(/\s(?=\((?:ખ|ગ|ઘ)\)\s)/)]}
+function qBody(t){
+ if(t.startsWith('MATCH::')){const [,a,b]=t.split('::'),A=a.split('¦'),B=b.split('¦');
+  return `<div class="mtl">વિભાગ 'અ' ને વિભાગ 'બ' સાથે જોડો :</div><table class="mt"><tr><th>વિભાગ અ</th><th class="mb">જવાબ</th><th>વિભાગ બ</th></tr>${A.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td class="mb"></td><td>(${L[i]}) ${esc(B[i]||'')}</td></tr>`).join('')}</table>`}
+ const [a,emo]=t.split('||'),[stem,opts]=optSplit(a);
+ return esc(stem)+(emo?`<span class="em">${esc(emo)}</span>`:'')+(opts?`<div class="qo">${opts.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:'');
+}
 function qHtml(q){const [a,b]=q.t.split('||');return esc(a)+(b?`<span class="em">${esc(b)}</span>`:'')}
 
 /* ===== 30 MCQ ઓનલાઇન ક્વિઝ =====
@@ -578,16 +633,16 @@ function quizCards(info,box,score,onDone){
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(ST.hw[qi]!==undefined)return;ST.hw[qi]=+b.dataset.o;paint(qi);upd();
   const nx=$('#c'+(qi+1));if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),700)});
 }
-function resultHtml(c,n){return `<div class="result"><div class="big">${c} / ${n}</div><div style="font-size:30px">${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}</div><div>${c>=27?'🏆 ઉત્તમ! શાબાશ!':c>=21?'👏 ખૂબ સરસ!':c>=15?'🙂 સારું! થોડું ફરી શીખીએ.':'📖 ફરી પ્રયત્ન કરીએ!'}</div></div>`}
+function resultHtml(c,n){return `<div class="result"><div class="big">${c} / ${n}</div><div style="font-size:30px">${'⭐'.repeat(Math.max(1,Math.round(c/n*5)))}</div><div>${c/n>=.9?'🏆 ઉત્તમ! શાબાશ!':c/n>=.7?'👏 ખૂબ સરસ!':c/n>=.5?'🙂 સારું! થોડું ફરી શીખીએ.':'📖 ફરી પ્રયત્ન કરીએ!'}</div></div>`}
 function hwView(info){
  const link=quizLink(info);
  let h=`<div class="linkbox noprint"><b>🔗 બાળકો માટે ઓનલાઇન ક્વિઝની લિંક</b>
  <div class="lk">${esc(link)}</div>
  <div class="bar"><button class="btn wa" id="shL">${WAI} ક્વિઝની લિંક WhatsApp પર મોકલો</button><button class="btn" id="cpL">📋 લિંક કૉપી કરો</button><a class="btn pr" style="text-decoration:none" href="${esc(link)}" target="_blank">▶️ ક્વિઝ ખોલો</a></div>
- <small>બાળક લિંક ખોલી પોતાનું નામ લખે, 30 પ્રશ્નો રમે અને છેલ્લે પરિણામ WhatsApp પર શિક્ષકને મોકલે.</small></div>
+ <small>બાળક લિંક ખોલી પોતાનું નામ લખે, ${info.l.q.length} પ્રશ્નો રમે અને છેલ્લે પરિણામ WhatsApp પર શિક્ષકને મોકલે.</small></div>
  <div class="score noprint" id="sc"></div><div class="bar noprint"><button class="btn" id="reset">↺ ફરીથી શરૂ કરો</button></div><div id="qz"></div><div id="res"></div>`;
  $('#body').innerHTML=h;
- $('#shL').onclick=()=>share((SCHOOL?`🏫 ${SCHOOL}\n`:'')+`🎯 આજની ઓનલાઇન ક્વિઝ (30 પ્રશ્નો)\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\n\n👇 લિંક ખોલો, નામ લખો અને ક્વિઝ રમો :\n${link}`+SIGN);
+ $('#shL').onclick=()=>share((SCHOOL?`🏫 ${SCHOOL}\n`:'')+`🎯 આજની ઓનલાઇન ક્વિઝ (${info.l.q.length} પ્રશ્નો)\n${info.std} · ${info.sub}\nએકમ : ${info.unit}\n\n👇 લિંક ખોલો, નામ લખો અને ક્વિઝ રમો :\n${link}`+SIGN);
  $('#cpL').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link);$('#cpL').textContent='✔ કૉપી થઈ'};
  $('#reset').onclick=()=>{ST.hw={};hwView(info)};
  quizCards(info,$('#qz'),$('#sc'),(c,n)=>{$('#res').innerHTML=resultHtml(c,n)});
@@ -652,10 +707,10 @@ function testView(info){
  દરેક પ્રશ્નપ્રકારના 30 પ્રશ્નો; ID = પ્રકાર ક્રમ . પ્રશ્ન ક્રમ (દા.ત. 3.07)
  WhatsApp પર સીધી PDF : દરેક પ્રકારની PDF અને પાઠના બધા પ્રશ્નોની PDF (pdfgen.py બનાવે છે). */
 const bid=(si,qi)=>`${si+1}.${pad(qi+1)}`;
-function bankText(q){const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
+function bankText(q){if(q[0].startsWith('MATCH::')){const [,a,b]=q[0].split('::');return 'જોડકાં : '+a.split('¦').map((x,i)=>`${i+1}. ${x}`).join('  ')+'  |  '+b.split('¦').map((x,i)=>`(${L[i]}) ${x}`).join('  ')}const [a,b]=q[0].split('||');return a+(b?' '+b:'')}
 function bankView(info){
  const l=info.l,pb=info.pb,tot=l.b.reduce((a,s)=>a+s.q.length,0);
- let h=`<div class="allpdf noprint"><div><b>📚 આ પાઠના બધા પ્રશ્નો</b><small>${l.b.length} પ્રકાર · ${tot} પ્રશ્નો</small></div>
+ let h=`<div class="allpdf noprint"><div><b>📚 આ પાઠના બધા પ્રશ્નો</b><small>${l.b.length} પ્રકાર · ${tot} પ્રશ્નો${l.ts?' · દરેક પ્રકારમાં સરળ 9 · મધ્યમ 12 · અઘરું 9':''}</small></div>
   <div class="bar"><button class="btn wa" data-pdf="all">${WAI} બધા પ્રશ્નોની PDF WhatsApp પર</button>
   <a class="btn pr" style="text-decoration:none" href="${pb}-all.pdf" target="_blank">📄 PDF જુઓ</a>
   <a class="btn gold" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">🔑 જવાબ સાથેની PDF (શિક્ષક)</a></div></div>
@@ -666,7 +721,7 @@ function bankView(info){
   <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
   <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
   ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
-  ${sec.q.map((q,qi)=>{const [a,b]=q[0].split('||');return `<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${esc(a)}${b?`<span class="em">${esc(b)}</span>`:''}<div class="an">✔ ${esc(q[1])}</div></div></div>`}).join('')}
+  ${sec.q.map((q,qi)=>`<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${q[2]!==undefined?`<span class="dl d${q[2]}">${DL[q[2]]}</span>`:''}${qBody(q[0])}<div class="an">✔ ${esc(q[1])}</div></div></div>`).join('')}
   </div></details>`;});
  $('#body').innerHTML=h;
  $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
@@ -677,8 +732,45 @@ function bankView(info){
  pdfBuf(`${pb}-all.pdf`).catch(()=>{}); /* પહેલેથી લાવી રાખો, જેથી શેર ઝડપી થાય */
 }
 
+/* ===== 30 ગુણની એકમ કસોટી (બ્લુપ્રિન્ટ) : 6 પ્રકાર, l.ts = [[પ્રકાર, [પ્રશ્નો], ગુણ]] ===== */
+const SECL=['અ','બ','ક','ડ','ઇ','ફ'];
+function ansSpace(sk,y,mk){
+ if(/જોડકાં/.test(y))return '';
+ if(sk==='mat'&&/દાખલા/.test(y))return `<div class="work" style="height:${mk*42}px">ગણતરી માટે જગ્યા</div><div class="wl"></div>`;
+ if(/વિકલ્પ|ખરાં/.test(y))return '<div class="abox">જવાબ : <i></i></div>';
+ return '<div class="wl"></div>'.repeat(mk>1?mk+1:1);
+}
+function tsView(info){
+ const l=info.l,pb=info.pb,total=l.ts.reduce((a,[si,p,m])=>a+p.length*m,0);
+ let h=`<div class="allpdf noprint"><div><b>📝 એકમ કસોટી (30 ગુણ)</b><small>6 પ્રશ્નપ્રકાર · જવાબ લખવાની જગ્યા સાથે</small></div>
+ <div class="bar"><button class="btn wa" id="shT">${WAI} કસોટીની PDF WhatsApp પર</button>
+ <a class="btn pr" style="text-decoration:none" href="${pb}-test.pdf" target="_blank">📄 કસોટી PDF જુઓ</a>
+ <a class="btn gold" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">🔑 કસોટીની જવાબ કુંજી PDF</a></div></div>
+ ${total!==30?`<div class="warn">⚠ ચેતવણી : ગુણનો સરવાળો ${total} થાય છે, 30 નથી.</div>`:''}
+ <div class="paper"><h3>એકમ કસોટી : ${esc(info.unit)}</h3>
+ <div class="pgrid"><label>ધોરણ : <b>${info.std}</b></label><label>વિષય : <b>${info.sub}</b></label><label>કુલ ગુણ : <b>${total}</b></label><label>સમય : <b>45 મિનિટ</b></label>
+ <label>વિદ્યાર્થીનું નામ : <input id="snm"></label><label>મેળવેલ ગુણ : <b id="got">—</b></label></div>
+ <p style="font-size:14px;color:var(--muted);margin:10px 0 0">શિક્ષક દરેક જવાબ તપાસી ગુણનું બટન દબાવે; કુલ ગુણ આપોઆપ ગણાશે.</p></div>`;
+ let n=0;const all=[];
+ l.ts.forEach(([si,pk,mk],k)=>{const sec=l.b[si];
+  h+=`<div class="card tsc"><div class="tsh"><span>${SECL[k]}.</span> ${esc(sec.y)}<b>${pk.length>1?`${pk.length} × ${mk} = `:''}${pk.length*mk} ગુણ</b></div>`;
+  pk.forEach(qi=>{const q=sec.q[qi],id=n++;all.push(mk);
+   h+=`<div class="bq"><span class="id">${id+1}</span><div class="tx">${qBody(q[0])}${ansSpace(info.sk,sec.y,mk)}</div>
+   <span class="chk noprint">${Array.from({length:mk+1},(_,v)=>`<button data-c="${id}:${v}" class="${ST.chk[id]===v?(v?'y':'x'):''}">${v===mk?'✓ '+v:v}</button>`).join('')}</span></div>`});
+  h+='</div>'});
+ h+='<div id="res"></div>';
+ $('#body').innerHTML=h;
+ const upd=()=>{const v=Object.values(ST.chk),c=v.reduce((a,b)=>a+b,0);$('#got').textContent=v.length?`${c} / ${total} (${v.length}/${all.length} તપાસ્યા)`:'—';
+  if(v.length===all.length){$('#res').innerHTML=resultHtml(c,total)+`<div class="bar noprint" style="justify-content:center"><button class="btn wa" id="shR">${WAI} પરિણામ વાલીને WhatsApp પર મોકલો</button></div>`;
+   $('#shR').onclick=()=>share(headText(info,'📝 એકમ કસોટી – પરિણામ')+`\nવિદ્યાર્થી : ${$('#snm').value.trim()||'—'}\nમેળવેલ ગુણ : ${c} / ${total}`+SIGN)}};
+ upd();
+ $('#body').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.c.split(':').map(Number);ST.chk[id]=v;
+  [...b.parentNode.children].forEach(x=>x.className=x===b?(v?'y':'x'):'');upd()});
+ $('#shT').onclick=()=>sharePdf($('#shT'),`${pb}-test.pdf`,fname(info,'એકમ_કસોટી'),headText(info,'📝 એકમ કસોટી (30 ગુણ)'));
+}
 /* ===== 30 ગુણની એકમ કસોટી : પ્રકારવાર પ્રશ્નોમાંથી (build વખતે નક્કી થયેલા l.tp) ===== */
 function bankTestView(info){
+ if(info.l.ts) return tsView(info);
  const l=info.l,pick=l.tp,pb=info.pb,total=pick.length;
  let h=`<div class="allpdf noprint"><div><b>📝 એકમ કસોટી (30 ગુણ)</b><small>${total} પ્રશ્ન × 1 ગુણ · દરેક પ્રકારમાંથી</small></div>
  <div class="bar"><button class="btn wa" id="shT">${WAI} કસોટીની PDF WhatsApp પર</button>
@@ -714,9 +806,10 @@ function keyView(info){
  <div class="bar"><button class="btn gold" id="show">👁️ જવાબ કુંજી બતાવો</button><button class="btn pr" onclick="window.print()">🖨️ પ્રિન્ટ</button>
  ${l.b?`<a class="btn" style="text-decoration:none" href="${pb}-key.pdf" target="_blank">📄 પ્રકારવાર પ્રશ્નો + જવાબ PDF</a><a class="btn" style="text-decoration:none" href="${pb}-testkey.pdf" target="_blank">📄 કસોટી જવાબ કુંજી PDF</a>`:''}</div><div id="kk" class="hide">`;
  if(l.b){
+  const TK=l.ts?l.ts.flatMap(([si,pk,mk])=>pk.map(qi=>[si,qi,mk])):l.tp.map(([si,qi])=>[si,qi,1]);
   h+=`<div class="card"><b>એકમ કસોટીની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>મૂળ ID</th><th>પ્રશ્ન</th><th>અપેક્ષિત જવાબ / ચકાસણી</th><th>ગુણ</th></tr>
-  ${l.tp.map(([si,qi],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>1</td></tr>`).join('')}
-  <tr><th colspan="4">કુલ</th><th>${l.tp.length}</th></tr></table></div>
+  ${TK.map(([si,qi,mk],ti)=>`<tr><td>${ti+1}</td><td>${bid(si,qi)}</td><td>${esc(bankText(l.b[si].q[qi]))}</td><td>${esc(l.b[si].q[qi][1])}</td><td>${mk}</td></tr>`).join('')}
+  <tr><th colspan="4">કુલ</th><th>${TK.reduce((a,x)=>a+x[2],0)}</th></tr></table></div>
   <div class="card"><b>પ્રકારવાર પ્રશ્નો : મૂલ્યાંકન માપદંડ</b><table class="key"><tr><th>પ્રકાર</th><th>મૂલ્યાંકનમાં ધ્યાનમાં રાખવું</th></tr>${l.b.map(sec=>`<tr><td>${esc(sec.y)}</td><td>${esc(info.crit[sec.y]||'')}</td></tr>`).join('')}</table></div>`;
  } else {
   const {order,marks}=testPlan(info);
@@ -724,7 +817,7 @@ function keyView(info){
   ${order.map((qi,ti)=>`<tr><td>${ti+1}</td><td>અ-${pad(qi+1)}</td><td>(${L[l.q[qi].a]}) ${esc(l.q[qi].o[l.q[qi].a])}</td><td>${marks[ti]}</td></tr>`).join('')}
   <tr><th colspan="3">કુલ ગુણ</th><th>${marks.reduce((a,b)=>a+b,0)}</th></tr></table></div>`;
  }
- h+=`<div class="card"><b>30 MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>${qi+1}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div></div>`+dlHtml(info);
+ h+=`<div class="card"><b>${l.q.length} MCQ ક્વિઝની જવાબ કુંજી</b><table class="key"><tr><th>ક્રમ</th><th>પ્રશ્નપ્રકાર</th><th>પ્રશ્ન</th><th>જવાબ</th></tr>${l.q.map((q,qi)=>`<tr><td>${qi+1}</td><td>${esc(q.y||'MCQ')}</td><td>${esc(q.t.replace('||',' '))}</td><td>(${L[q.a]}) ${esc(q.o[q.a])}</td></tr>`).join('')}</table></div></div>`+dlHtml(info);
  $('#body').innerHTML=h;
  $('#show').onclick=()=>{const k=$('#kk');k.classList.toggle('hide');$('#show').textContent=k.classList.contains('hide')?'👁️ જવાબ કુંજી બતાવો':'🙈 જવાબ કુંજી છુપાવો'};
 }
