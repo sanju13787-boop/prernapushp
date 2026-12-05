@@ -117,7 +117,6 @@ header.top small{display:block;opacity:.95;font-size:14px;font-weight:600}
 .fb.ok{background:var(--okbg);color:var(--ok)}
 .fb.ok::before{content:"🎉 "}
 .fb.bad{background:var(--badbg);color:var(--bad)}
-.fb.bad::before{content:"💡 "}
 .score{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-radius:0 0 20px 20px;padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;font-size:16px;font-weight:600}
 .score b{color:#fde68a}
 
@@ -316,6 +315,10 @@ table.mt{border-collapse:collapse;width:100%;max-width:640px;font-size:inherit}
 table.mt th,table.mt td{border:1px solid #cfdcec;padding:6px 10px;text-align:left;vertical-align:top}
 table.mt th{background:#eaf3ff;color:var(--navy)}
 table.mt .mb{width:70px;text-align:center}
+.tfb{display:inline-block;width:26px;height:26px;border:2.5px solid #7c3aed;border-radius:6px;vertical-align:middle;margin-left:10px;background:#fff}
+.tfl{}
+.work.wsm{height:110px}
+.fb .ex{margin-top:6px;font-weight:600;font-size:.95em;color:#334155;background:#fff;border-radius:10px;padding:6px 10px}
 .dl{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:middle}
 .dl.d0{background:#dcfce7;color:#166534}.dl.d1{background:#fef9c3;color:#854d0e}.dl.d2{background:#fee2e2;color:#991b1b}
 .tsc{padding:12px 14px}.tsh{display:flex;gap:8px;align-items:center;font-weight:800;color:var(--navy);font-size:16px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:4px}
@@ -609,7 +612,10 @@ function optsHtml(q,qi){
 }
 const DL=['સરળ','મધ્યમ','અઘરું'];
 function optSplit(t){const i=t.search(/\s\(ક\)\s/);if(i<0)return [t,null];return [t.slice(0,i),t.slice(i+1).split(/\s(?=\((?:ખ|ગ|ઘ)\)\s)/)]}
-function qBody(t){
+const TFB='<span class="tfb" title="સાચું હોય તો ✔ અને ખોટું હોય તો ✖ કરો"></span>';
+function bankSpace(sk,y){if(sk==='mat'&&/દાખલા/.test(y))return '<div class="work wsm">ગણતરી માટે જગ્યા</div>';return ''}
+function qBody(t,y){
+ if(y&&/ખરાં|સાચું/.test(y)&&!t.startsWith('MATCH::'))return `<span class="tfl">${esc(t)}</span>${TFB}`;
  if(t.startsWith('MATCH::')){const [,a,b]=t.split('::'),A=a.split('¦'),B=b.split('¦');
   return `<div class="mtl">વિભાગ 'અ' ને વિભાગ 'બ' સાથે જોડો :</div><table class="mt"><tr><th>વિભાગ અ</th><th class="mb">જવાબ</th><th>વિભાગ બ</th></tr>${A.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td class="mb"></td><td>(${L[i]}) ${esc(B[i]||'')}</td></tr>`).join('')}</table>`}
  const [a,emo]=t.split('||'),[stem,opts]=optSplit(a);
@@ -628,7 +634,7 @@ function quizCards(info,box,score,onDone){
   score.innerHTML=`જવાબ આપ્યા : <b>${a}/${n}</b> · સાચા ⭐ <b>${c}</b> · ખોટા <b>${a-c}</b>`;if(a===n)onDone(c,n)};
  const paint=qi=>{const card=$('#c'+qi),o=ST.hw[qi],q=l.q[qi];if(o===undefined)return;
   card.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('ok',j===q.a);b.classList.toggle('bad',j===o&&o!==q.a)});
-  card.querySelector('.fbx').innerHTML=o===q.a?`<div class="fb ok">સાચો જવાબ! ${esc(q.e||'')}</div>`:`<div class="fb bad">સાચો જવાબ : (${L[q.a]}) ${esc(q.o[q.a])}. ${esc(q.e||'')}</div>`;};
+  card.querySelector('.fbx').innerHTML=o===q.a?`<div class="fb ok">સાચો જવાબ!${q.e?`<div class="ex">💡 ${esc(q.e)}</div>`:''}</div>`:`<div class="fb bad">❌ સાચો જવાબ : (${L[q.a]}) ${esc(q.o[q.a])}${q.e?`<div class="ex">💡 સમજૂતી : ${esc(q.e)}</div>`:''}</div>`;};
  Object.keys(ST.hw).forEach(paint);upd();
  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;if(ST.hw[qi]!==undefined)return;ST.hw[qi]=+b.dataset.o;paint(qi);upd();
   const nx=$('#c'+(qi+1));if(nx)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),700)});
@@ -721,7 +727,7 @@ function bankView(info){
   <div class="days noprint"><button class="wab" data-pdf="${si}">${WAI} આ ${sec.q.length} પ્રશ્નોની PDF WhatsApp પર</button>
   <button class="btn pr" style="padding:6px 12px;font-size:14px" data-view="${si}">📄 PDF જુઓ</button></div>
   ${info.crit[sec.y]?`<div class="crit">મૂલ્યાંકન : ${esc(info.crit[sec.y])}</div>`:''}
-  ${sec.q.map((q,qi)=>`<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${q[2]!==undefined?`<span class="dl d${q[2]}">${DL[q[2]]}</span>`:''}${qBody(q[0])}<div class="an">✔ ${esc(q[1])}</div></div></div>`).join('')}
+  ${sec.q.map((q,qi)=>`<div class="bq"><span class="id">${bid(si,qi)}</span><div class="tx">${qBody(q[0],sec.y)}${bankSpace(info.sk,sec.y)}<div class="an">✔ ${esc(q[1])}</div></div></div>`).join('')}
   </div></details>`;});
  $('#body').innerHTML=h;
  $('#ans').onclick=()=>{const on=$('#body').classList.toggle('showans');$('#ans').textContent=on?'🙈 જવાબ છુપાવો':'👁️ અપેક્ષિત જવાબ બતાવો (શિક્ષક)'};
@@ -736,8 +742,9 @@ function bankView(info){
 const SECL=['અ','બ','ક','ડ','ઇ','ફ'];
 function ansSpace(sk,y,mk){
  if(/જોડકાં/.test(y))return '';
- if(sk==='mat'&&/દાખલા/.test(y))return `<div class="work" style="height:${mk*42}px">ગણતરી માટે જગ્યા</div><div class="wl"></div>`;
- if(/વિકલ્પ|ખરાં/.test(y))return '<div class="abox">જવાબ : <i></i></div>';
+ if(sk==='mat'&&/દાખલા/.test(y))return `<div class="work" style="height:${mk*70}px">ગણતરી માટે જગ્યા</div><div class="abox">જવાબ : <i></i></div>`;
+ if(/ખરાં/.test(y))return '';
+ if(/વિકલ્પ/.test(y))return '<div class="abox">જવાબ : <i></i></div>';
  return '<div class="wl"></div>'.repeat(mk>1?mk+1:1);
 }
 function tsView(info){
@@ -753,9 +760,9 @@ function tsView(info){
  <p style="font-size:14px;color:var(--muted);margin:10px 0 0">શિક્ષક દરેક જવાબ તપાસી ગુણનું બટન દબાવે; કુલ ગુણ આપોઆપ ગણાશે.</p></div>`;
  let n=0;const all=[];
  l.ts.forEach(([si,pk,mk],k)=>{const sec=l.b[si];
-  h+=`<div class="card tsc"><div class="tsh"><span>${SECL[k]}.</span> ${esc(sec.y)}<b>${pk.length>1?`${pk.length} × ${mk} = `:''}${pk.length*mk} ગુણ</b></div>`;
+  h+=`<div class="card tsc"><div class="tsh"><span>${SECL[k]}.</span> ${esc(sec.y)}${/ખરાં/.test(sec.y)?'<small> (સાચું હોય તો ✔, ખોટું હોય તો ✖ ની નિશાની કરો)</small>':''}<b>${pk.length>1?`${pk.length} × ${mk} = `:''}${pk.length*mk} ગુણ</b></div>`;
   pk.forEach(qi=>{const q=sec.q[qi],id=n++;all.push(mk);
-   h+=`<div class="bq"><span class="id">${id+1}</span><div class="tx">${qBody(q[0])}${ansSpace(info.sk,sec.y,mk)}</div>
+   h+=`<div class="bq"><span class="id">${id+1}</span><div class="tx">${qBody(q[0],sec.y)}${ansSpace(info.sk,sec.y,mk)}</div>
    <span class="chk noprint">${Array.from({length:mk+1},(_,v)=>`<button data-c="${id}:${v}" class="${ST.chk[id]===v?(v?'y':'x'):''}">${v===mk?'✓ '+v:v}</button>`).join('')}</span></div>`});
   h+='</div>'});
  h+='<div id="res"></div>';
