@@ -315,7 +315,8 @@ table.mt{border-collapse:collapse;width:100%;max-width:640px;font-size:inherit}
 table.mt th,table.mt td{border:1px solid #cfdcec;padding:6px 10px;text-align:left;vertical-align:top}
 table.mt th{background:#eaf3ff;color:var(--navy)}
 table.mt .mb{width:70px;text-align:center}
-.tfb{display:inline-block;width:26px;height:26px;border:2.5px solid #7c3aed;border-radius:6px;vertical-align:middle;margin-left:10px;background:#fff}
+.tfb{display:inline-block;flex:none;width:28px;height:28px;border:2.5px solid #7c3aed;border-radius:6px;background:#fff}
+.tfrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
 .tfl{}
 .work.wsm{height:110px}
 .fb .ex{margin-top:6px;font-weight:600;font-size:.95em;color:#334155;background:#fff;border-radius:10px;padding:6px 10px}
@@ -615,7 +616,7 @@ function optSplit(t){const i=t.search(/\s\(ક\)\s/);if(i<0)return [t,null];retu
 const TFB='<span class="tfb" title="સાચું હોય તો ✔ અને ખોટું હોય તો ✖ કરો"></span>';
 function bankSpace(sk,y){if(sk==='mat'&&/દાખલા/.test(y))return '<div class="work wsm">ગણતરી માટે જગ્યા</div>';return ''}
 function qBody(t,y){
- if(y&&/ખરાં|સાચું/.test(y)&&!t.startsWith('MATCH::'))return `<span class="tfl">${esc(t)}</span>${TFB}`;
+ if(y&&/ખરાં|સાચું/.test(y)&&!t.startsWith('MATCH::'))return `<div class="tfrow"><span>${esc(t)}</span>${TFB}</div>`;
  if(t.startsWith('MATCH::')){const [,a,b]=t.split('::'),A=a.split('¦'),B=b.split('¦');
   return `<div class="mtl">વિભાગ 'અ' ને વિભાગ 'બ' સાથે જોડો :</div><table class="mt"><tr><th>વિભાગ અ</th><th class="mb">જવાબ</th><th>વિભાગ બ</th></tr>${A.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td class="mb"></td><td>(${L[i]}) ${esc(B[i]||'')}</td></tr>`).join('')}</table>`}
  const [a,emo]=t.split('||'),[stem,opts]=optSplit(a);
