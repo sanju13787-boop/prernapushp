@@ -470,7 +470,7 @@ function shuffled(arr,seed){const r=seeded(seed),a=arr.slice();for(let i=a.lengt
 
 /* ===== ડાબી બાજુનું મેનુ : ધોરણ → વિષય → પાઠ ===== */
 function sideMenu(cur){
- let h=`<a class="sh ${!cur.k&&!cur.p?'on':''}" href="#/">🏠 હોમ</a><a class="sh ${cur.p==='help'?'on':''}" href="#/help">▶ ઉપયોગ કેવી રીતે કરવો</a><a class="sh ${cur.p==='terms'?'on':''}" href="#/terms">📜 નિયમો અને શરતો</a><a class="sh" href="https://www.facebook.com/sanjay.katba" target="_blank" rel="noopener">👍 Facebook પર ફોલો કરો</a><a class="sh" href="https://www.instagram.com/sanju_13787" target="_blank" rel="noopener">📸 Instagram પર ફોલો કરો</a>`;
+ let h=`<a class="sh ${!cur.k&&!cur.p?'on':''}" href="#/">🏠 હોમ</a><a class="sh ${cur.p==='help'?'on':''}" href="#/help">▶ ઉપયોગ કેવી રીતે કરવો</a>`;
  STDS.forEach(s=>{
   const ix=IDX[s.k];
   if(!ix){h+=`<div class="ss off"><span class="dot" style="background:${s.c}">${s.s}</span>${s.n}<small>ટૂંક સમયમાં</small></div>`;return}
@@ -484,6 +484,7 @@ function sideMenu(cur){
   });
   h+='</details>';
  });
+ h+=`<div style="height:1px;background:#e5e7eb;margin:10px 4px"></div><a class="sh ${cur.p==='terms'?'on':''}" href="#/terms">📜 નિયમો અને શરતો</a><a class="sh" href="https://www.facebook.com/sanjay.katba" target="_blank" rel="noopener">👍 Facebook પર ફોલો કરો</a><a class="sh" href="https://www.instagram.com/sanju_13787" target="_blank" rel="noopener">📸 Instagram પર ફોલો કરો</a>`;
  $('#side').innerHTML=h;
  const on=$('#side .sl.on');if(on&&innerWidth>900)on.scrollIntoView({block:'nearest'});
 }
@@ -522,7 +523,6 @@ function termsPage(){
  <h3>7. બાહ્ય લિંક</h3><p>WhatsApp, Facebook, Instagram જેવી બાહ્ય સેવાઓ તેમની પોતાની નીતિઓ મુજબ ચાલે છે.</p>
  <h3>8. જવાબદારી</h3><p>આ સેવા "જેમ છે તેમ" નિઃશુલ્ક આપવામાં આવે છે. તેના ઉપયોગથી થતા કોઈ પરિણામ/નુકસાન માટે રચનાકાર જવાબદાર નથી. વેબસાઇટ ક્યારેક અપડેટ કે બંધ પણ થઈ શકે.</p>
  <h3>9. ફેરફાર</h3><p>આ નિયમોમાં સમયાંતરે ફેરફાર થઈ શકે; વેબસાઇટનો ઉપયોગ ચાલુ રાખવો એટલે નવા નિયમો માન્ય રાખવા.</p>
- <h3>10. ઇમોજી ક્રેડિટ</h3><p>PDF માં રંગીન ઇમોજી : Twemoji (CC-BY 4.0).</p>
  <h3>સંપર્ક</h3><p>સંજય કતબા · WhatsApp <a href="https://wa.me/919687613787">96876 13787</a></p></div>`;
  scrollTo(0,0)
 }
