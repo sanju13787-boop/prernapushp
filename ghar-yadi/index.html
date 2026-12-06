@@ -360,7 +360,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   // =========================================================================
   const DEFAULT_CFG = {
     url: '',   // દા.ત. 'https://abcdxyz.supabase.co'
-    key: ''    // anon public key (લાંબી key, "eyJ..." થી શરૂ)
+    key: ''    // Publishable key ("sb_publishable_..." થી શરૂ) અથવા જૂની anon key ("eyJ...")
   };
 
   function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -420,7 +420,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     async req(method, path, body, extra = {}) {
       const res = await fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/' + path, {
         method,
-        headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', ...extra },
+        // નવી sb_publishable_ key ફક્ત apikey header માં જાય; જૂની anon (JWT) key બંનેમાં
+        headers: { apikey: cfg.key, ...(cfg.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + cfg.key }), 'Content-Type': 'application/json', ...extra },
         body: body ? JSON.stringify(body) : undefined
       });
       if (!res.ok) {
@@ -1627,9 +1628,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   function openSettings() {
     openModal(`
       <h3 style="margin-top:0; color:var(--primary);">⚙️ Supabase જોડાણ</h3>
-      <p class="muted">Supabase → Project Settings → API માંથી બે વસ્તુ કોપી કરો. (બધા BLO માટે એક જ વાર: HTML ફાઈલમાં DEFAULT_CFG માં લખી દો.)</p>
+      <p class="muted">Project URL: ઉપર લીલું <b>Connect</b> બટન, અથવા Settings → General માં Project ID લઈ https://PROJECT-ID.supabase.co. Key: Settings → API Keys → <b>Publishable key</b>.</p>
       <label>Project URL</label><input type="text" id="cfgUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.url)}" />
-      <label>anon public key</label><input type="password" id="cfgKey" placeholder="eyJ..." value="${esc(cfg.key)}" />
+      <label>Publishable key (sb_publishable_...)</label><input type="password" id="cfgKey" placeholder="eyJ..." value="${esc(cfg.key)}" />
       <div id="cfgMsg" class="muted"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
         <button class="btn btn-secondary btn-sm" onclick="closeModal()">રદ</button>
@@ -1638,7 +1639,10 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       </div>`);
   }
   async function saveSettings(clear) {
-    const next = clear ? { url: '', key: '' } : { url: document.getElementById('cfgUrl').value.trim(), key: document.getElementById('cfgKey').value.trim() };
+    let u = clear ? '' : document.getElementById('cfgUrl').value.trim();
+    if (u && !/^https?:\/\//.test(u)) u = /\./.test(u) ? 'https://' + u : `https://${u}.supabase.co`;  // ફક્ત Project ID લખે તો પણ ચાલે
+    u = u.replace(/\/(rest\/v1)?\/?$/, '');
+    const next = clear ? { url: '', key: '' } : { url: u, key: document.getElementById('cfgKey').value.trim() };
     if (!clear) {
       const old = cfg; cfg = next;
       try { await Store.select('parts', 'select=part_no&limit=1'); }
