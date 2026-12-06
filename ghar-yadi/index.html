@@ -284,7 +284,7 @@ table.member-table tr:nth-child(even) td{background:#fcfcfa}
 .sug{margin-top:5px;font-size:.8rem;color:#4b2a91;background:var(--sug-soft);border:1px solid #ddd0f6;border-radius:8px;padding:4px 7px;font-weight:400;line-height:1.5}
 .sug .btn{margin-left:4px;vertical-align:middle;min-height:26px;padding:2px 9px}
 .tag{font-size:.7rem;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:4px;white-space:nowrap}
-.tag-manual{background:var(--green-soft);color:var(--green)}.tag-changed{background:#fff3d6;color:#8a5a00}.tag-new{background:var(--indigo-soft);color:var(--indigo)}
+.tag-manual{background:var(--green-soft);color:var(--green)}.tag-auto{background:#eef6ff;color:#1d4f91}.tag-changed{background:#fff3d6;color:#8a5a00}.tag-new{background:var(--indigo-soft);color:var(--indigo)}
 .muted{color:var(--muted);font-size:.84rem}
 /* જૂનાં બટન-નામ નવી ડિઝાઇનમાં */
 .btn-secondary{background:#fff;color:var(--indigo);border:1px solid var(--line-2)}.btn-secondary:hover{background:var(--indigo-soft)}
@@ -1025,7 +1025,10 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     return toAsciiDigits(s || '')
       .replace(/[\s.,\-\/'"()]/g, '')
       .replace(/[ઁ-ઃ઼-્]/g, '')
-      .replace(/ધ/g, 'ઘ').replace(/ળ/g, 'ડ').replace(/ષ/g, 'શ').replace(/ઈ/g, 'ઇ').replace(/ઊ/g, 'ઉ');
+      .replace(/ધ/g, 'ઘ').replace(/ળ/g, 'ડ').replace(/ઈ/g, 'ઇ').replace(/ઊ/g, 'ઉ')
+      .replace(/કષ/g, 'ખ')                 // લક્ષ્મણ = લખમણ
+      .replace(/ષ/g, 'શ')
+      .replace(/([\u0A95-\u0AB9])\1+/g, '$1'); // ઠુમ્મર = ઠુંમર, લક્કડ = લકડ
   }
 
   function stripHon(tok) {
@@ -1079,10 +1082,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     return t.length >= 2 ? 'T:' + t : '';
   }
 
-  function famSortKey(f) {
-    const n = (f.houseKey || '').match(/^N:(\d+)/);
-    return n ? parseInt(n[1], 10) : 1e9 + Math.min(...f.members.map(m => m.sno));
-  }
+  // મતદારયાદીનો ક્રમ = બાજુબાજુનાં ઘર, એટલે ઘર પણ યાદીના ક્રમ મુજબ
+  function famSortKey(f) { return Math.min(...f.members.map(m => m.sno)); }
 
   // બે મતદાર એક જ પરિવારના? (એક જ ઘરમાં હોય ત્યારે વપરાય)
   function relatedInHouse(a, b) {
@@ -1183,6 +1184,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       // મારી પત્ની / મારાં સંતાન કોણ?
       if (v.gender === 'પુરુષ') near(byRelFirst, x.first).forEach(m => {
         if (m.v === v || !sim(m.relSur, x.sur)) return;
+        // એના પતિ/પિતા એના પોતાના ઘરમાં જ મળે છે? તો આ બીજો કોઈ સરખા નામવાળો છે — સૂચન નહીં
+        const mf = famOf.get(m.v);
+        if (mf && mf.members.some(o => o !== m.v && o !== v && o.gender === 'પુરુષ' && sim(firstKey(o.name), m.relFirst) && sim(voterSurname(o), m.relSur))) return;
         const d = v.age - m.v.age;
         if (m.v.relType === 'પતિનું' && Math.abs(d) <= 25) add(m, 'પત્ની', 3 + (m.v.secId === v.secId ? 1 : 0));
         else if (m.v.relType !== 'પતિનું' && d >= 14) add(m, 'સંતાન', 2 + (m.v.secId === v.secId ? 1 : 0));
@@ -1227,11 +1231,14 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       });
     });
 
+    appState.voters.forEach(v => { v.autoReason = null; });
     const rest = appState.voters.filter(v => v.status !== 'removed' && !inLocked.has(v.epic));
     const secIds = [...new Set([...Object.keys(appState.sections), ...rest.map(v => v.secId)])];
     secIds.forEach(secId => families.push(...clusterSocietyVoters(secId, rest.filter(v => v.secId === secId))));
 
-    // BLO ની ફાળવણી
+    autoMerge(families);
+
+    // BLO ની ફાળવણી (આપોઆપ ગોઠવણી કરતાં BLO નો નિર્ણય ઉપર)
     const famOf = new Map();
     families.forEach(f => f.members.forEach(m => famOf.set(m.epic, f)));
     const take = v => { const f = famOf.get(v.epic); if (f) f.members = f.members.filter(m => m !== v); };
@@ -1256,8 +1263,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
 
     const fams = families.filter(f => f.members.length);
     fams.forEach(f => {
-      f.members.sort((a, b) => (b.age || 0) - (a.age || 0) || a.sno - b.sno);
-      const head = f.members.find(m => m.gender === 'પુરુષ') || f.members[0];
+      const head = [...f.members].sort((a, b) => (b.age || 0) - (a.age || 0) || a.sno - b.sno).find(m => m.gender === 'પુરુષ')
+        || [...f.members].sort((a, b) => (b.age || 0) - (a.age || 0))[0];
+      f.members.sort((a, b) => a.sno - b.sno);   // યાદીના ક્રમ મુજબ
       f.head = head; f.headName = head.name; f.secId = head.secId;
       // ઘર નંબર: સભ્યોમાં સૌથી વધુ વાર આવતો (ઘર નંબર વગરનો મોભી હોય તો પણ "0" ન દેખાય)
       const cnt = {};
@@ -1272,6 +1280,48 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     Object.values(appState.familiesBySec).forEach(arr => arr.sort((a, b) => famSortKey(a) - famSortKey(b)));
     computeSuggestions(fams);
     updateTopStats();
+  }
+
+  // -------------------------------------------------------------------------
+  // આપોઆપ ગોઠવણી: એકલા પડેલા સભ્યને ખાતરીવાળા એક જ ઘરમાં મૂકો
+  //  (1) અટક મળે + સ્પષ્ટ સંબંધ (પતિ/પત્ની/પિતા/સંતાન) + એ જ વિભાગ + ફક્ત એક જ ઘર
+  //  (2) ઘર નંબર વગરના: યાદીમાં બાજુના ક્રમે (±2) એ જ અટકનું ફક્ત એક જ ઘર
+  //  BLO ની ફાળવણી હોય તેને અડવું નહીં; ખોટું લાગે તો ↪ થી અલગ કરી શકાય
+  // -------------------------------------------------------------------------
+  function autoMerge(fams) {
+    computeSuggestions(fams);
+    const famOf = new Map();
+    fams.forEach(f => f.members.forEach(m => famOf.set(m.epic, f)));
+    const singles = fams.filter(f => !f.locked && f.members.length === 1).map(f => f.members[0])
+      .filter(v => !appState.allocs[v.epic]).sort((a, b) => a.sno - b.sno);
+    singles.forEach(v => {
+      const cur = famOf.get(v.epic);
+      if (!cur || cur.members.length !== 1) return;
+      const targets = new Map();
+      (appState.suggestions[v.uid] || []).forEach(s => {
+        if (s.via.secId !== v.secId) return;
+        const tf = famOf.get(s.via.epic);
+        if (tf && tf !== cur && !tf.locked && !targets.has(tf)) targets.set(tf, `${s.reason} #${s.via.sno}`);
+      });
+      let tf = null, reason = '';
+      if (targets.size === 1) [[tf, reason]] = [...targets];
+      else if (targets.size === 0 && !(appState.suggestions[v.uid] || []).length && !houseKey(v.house)) {
+        const sur = voterSurname(v);
+        if (!sur) return;
+        const near = new Set();
+        fams.forEach(f => {
+          if (f === cur || f.locked || !f.members.length) return;
+          if (f.members.some(m => m.secId === v.secId && Math.abs(m.sno - v.sno) <= 2 && sim(voterSurname(m), sur))) near.add(f);
+        });
+        if (near.size === 1) { [tf] = [...near]; reason = 'યાદીમાં બાજુનો ક્રમ + અટક'; }
+      }
+      if (!tf) return;
+      cur.members = [];
+      tf.members.push(v);
+      tf.isUnmatched = false;
+      famOf.set(v.epic, tf);
+      v.autoReason = reason;
+    });
   }
 
   function allFamilies() { return Object.values(appState.familiesBySec).flat(); }
@@ -1493,6 +1543,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   function memberTags(m) {
     let t = '';
     if (appState.allocs[m.epic]) t += '<span class="tag tag-manual">✋ હાથથી</span>';
+    else if (m.autoReason) t += `<span class="tag tag-auto" title="આપોઆપ ગોઠવ્યા: ${esc(m.autoReason)}. ખોટું હોય તો ↪ થી ખસેડો.">🤖 આપોઆપ (${esc(m.autoReason)})</span>`;
     if (appState.rolls.length > 1 && m.firstRoll === latestLabel()) t += '<span class="tag tag-new">🆕 નવા</span>';
     if (m.changedRoll && m.prev && !m.prev.note) {
       const old = Object.entries(m.prev).map(([k, v]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${v}`).join(', ');
@@ -1537,7 +1588,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
         <button class="btn btn-sm b-grn" onclick="lockAllInSociety()">🔒 સૂચન વગરનાં બધાં ઘર ફાઈનલ કરો</button></div>` +
       (shown.length ? shown.map(renderFamilyCard).join('') : `<div class="panel" style="text-align:center;">કોઈ ઘર મળ્યું નથી.</div>`);
 
-    const um = unmatched.flatMap(f => f.members);
+    const um = unmatched.flatMap(f => f.members).sort((a, b) => a.sno - b.sno);
     document.getElementById('unmatchedCount').textContent = um.length;
     const opts = valid.filter(f => !f.locked).map(f => `<option value="${esc(f.id)}">${esc(famShort(f))}</option>`).join('');
     document.getElementById('unmatchedList').innerHTML = um.length ? um.map(m => `
@@ -1569,7 +1620,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       <div class="family-card ${L ? 'locked' : ''} ${f.review ? 'review' : ''}">
         <div class="family-header">
           <div class="family-title"><span class="house-pill">ઘર ${esc(houseLabel(f))}</span>
-            <span>મોભી: ${esc(f.headName)} <span class="muted">· ${f.members.length} સભ્યો</span></span> ${lockInfo}</div>
+            <span>મોભી: ${esc(f.headName)} <span class="muted">· ${f.members.length} સભ્યો · ક્રમ ${f.members[0].sno}${f.members.length > 1 ? '–' + f.members[f.members.length - 1].sno : ''}</span></span> ${lockInfo}</div>
           <div class="fam-actions">
             <button class="btn btn-secondary btn-sm" onclick="copyFirstMobileToAll('${esc(f.id)}')">📋 1 નંબર બધામાં</button>
             <button class="btn btn-secondary btn-sm" onclick="downloadFamilyPDF('${esc(f.id)}')">🧾 ઘર PDF</button>
