@@ -76,7 +76,7 @@ button,input,select{font:inherit}
     <span class="chip" id="syncChip">—</span>
     <label class="btn btn-sm b-ghost" for="pdfFileInput">📤 <span class="hide-sm">PDF અપલોડ</span></label>
     <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" />
-    <button class="btn btn-sm b-ghost" id="btnSettings" title="સેટિંગ">⚙️</button>
+    <button class="btn btn-sm b-ghost hidden" id="btnSettings" title="સેટિંગ">⚙️</button>
   </div>
 </header>
 <div class="statusbar"><div class="in"><span id="statusText">ભાગ નંબર લખી "ખોલો" દબાવો, અથવા મતદારયાદી PDF અપલોડ કરો.</span>
@@ -92,7 +92,7 @@ button,input,select{font:inherit}
 <main class="wrap">
   <div id="localBanner" class="banner warn hidden">
     <span>💻 હાલ ડેટા ફક્ત આ મોબાઈલ/કોમ્પ્યુટરમાં સચવાય છે. ઓનલાઈન સાચવવા માટે ઓનલાઈન ડેટાબેઝ જોડાવાનું બાકી છે.</span>
-    <button class="btn btn-sm b-line" onclick="openSettings()">⚙️ જોડાણ</button>
+    <button class="btn btn-sm b-line hidden admin-only" onclick="openSettings()">⚙️ જોડાણ</button>
   </div>
   <div id="pendingBanner" class="banner err hidden"><span id="pendingText"></span>
     <button class="btn btn-sm b-ink" onclick="flushPending(true)">🔁 ફરી મોકલો</button></div>
@@ -369,7 +369,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
 
+  // BLO પેજ: હંમેશાં અહીં લખેલું જોડાણ (કોઈ બદલી ન શકે). એડમિન પેજમાં જ ⚙️ થી બદલાય.
   let cfg = (() => {
+    if (!IS_ADMIN && DEFAULT_CFG.url && DEFAULT_CFG.key) return { ...DEFAULT_CFG };
     const s = lsGet('ghar_cfg', null);
     return s && s.url && s.key ? s : { ...DEFAULT_CFG };
   })();
@@ -1680,6 +1682,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   }
 
   function openSettings() {
+    if (!IS_ADMIN) return;
     openModal(`
       <h3 style="margin-top:0; color:var(--primary);">⚙️ Supabase જોડાણ</h3>
       <p class="muted">Project URL: ઉપર લીલું <b>Connect</b> બટન, અથવા Settings → General માં Project ID લઈ https://PROJECT-ID.supabase.co. Key: Settings → API Keys → <b>Publishable key</b>.</p>
@@ -1924,6 +1927,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   }
   function adminReady() {
     document.getElementById('btnAdmin').classList.remove('hidden');
+    document.getElementById('btnSettings').classList.remove('hidden');
+    document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
     applyMode();
     flushPending(false);
     showAdmin();
