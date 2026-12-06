@@ -52,6 +52,8 @@ button,input,select{font:inherit}
 .b-saf{background:var(--saffron);color:#fff}.b-saf:hover{background:#d26a1f}
 .b-grn{background:var(--green);color:#fff}.b-grn:hover{background:#0e6b3d}
 .b-sug{background:var(--sug);color:#fff}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#a12a21}
+.panel.danger{border-color:#f2c5bf;background:#fffafa}
 .b-line{background:#fff;color:var(--indigo);border:1px solid var(--line-2)}.b-line:hover{background:var(--indigo-soft)}
 .b-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}.b-ghost:hover{background:rgba(255,255,255,.22)}
 .statusbar{background:#fff;border-bottom:1px solid var(--line)}
@@ -388,6 +390,12 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       const params = new URLSearchParams(query);
       params.forEach((val, col) => {
         if (['select', 'order', 'limit', 'on_conflict'].includes(col)) return;
+        const mi = val.match(/^in\.\((.*)\)$/);
+        if (mi) {
+          const set = new Set([...mi[1].matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map(x => x[1] !== undefined ? x[1] : x[2]));
+          out = out.filter(r => set.has(String(r[col])));
+          return;
+        }
         const m = val.match(/^(eq|neq)\.(.*)$/);
         if (!m) return;
         out = out.filter(r => (String(r[col]) === m[2]) === (m[1] === 'eq'));
@@ -570,7 +578,14 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       ]);
       appState.part = partNo;
       appState.partRow = parts[0] || null;
-      appState.rolls = rolls;
+      // રદ થયેલી અપલોડ અને "ભાગ કાઢ્યો" પહેલાંની અપલોડ ગણવી નહીં
+      const [undos, dels] = await Promise.all([
+        Store.select('audit_log', q + '&action=eq.undo_import&select=detail,at'),
+        Store.select('audit_log', q + '&action=eq.delete_part&select=detail,at')]);
+      const undone = new Set(undos.map(u => String(u.detail?.roll_id)));
+      const lastDel = dels.reduce((m, d) => Math.max(m, new Date(d.at).getTime()), 0);
+      appState.allRolls = rolls.map(r => ({ ...r, state: undone.has(String(r.id)) ? 'undone' : (new Date(r.uploaded_at).getTime() <= lastDel ? 'deleted' : 'ok') }));
+      appState.rolls = appState.allRolls.filter(r => r.state === 'ok');
       appState.meta = { ac: appState.partRow?.ac || '', part: partNo };
       appState.sections = appState.partRow?.sections || {};
       appState.voters = voters.map(rowToVoter);
@@ -648,6 +663,12 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     }
   }
 
+  function cleanPrev(p) {
+    if (!p) return null;
+    const { _u, ...r } = p;
+    return Object.keys(r).length ? r : null;
+  }
+
   async function importRoll(part, parsed, fileName) {
     const label = rollLabel(fileName, parsed.meta.pubDate);
     const existing = (await Store.select('voters', `part_no=eq.${enc(part)}&select=*`)).map(rowToVoter);
@@ -663,6 +684,12 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
         !confirm(`ધ્યાન: જૂની યાદીમાં ${oldActive} મતદારો હતા, આ PDF માં ફક્ત ${incoming.length} છે.\nઆગળ વધશો તો બાકીના "કમી" ગણાશે. શું આ સાચી અને આખી યાદી છે?`)) return null;
 
     const now = nowIso();
+    const stamp = now;   // આ અપલોડની ઓળખ (રદ કરવા માટે)
+    // દરેક મતદારની અપલોડ પહેલાંની વિગત prev._u માં — "છેલ્લી અપલોડ રદ" ચોક્કસ થાય એ માટે
+    const snap = ov => ({ stamp, sno: ov.sno, secId: ov.secId, secName: ov.secName, name: ov.name, relType: ov.relType,
+      relName: ov.relName, house: ov.house, age: ov.age, gender: ov.gender, status: ov.status, firstRoll: ov.firstRoll,
+      changedRoll: ov.changedRoll, removedRoll: ov.removedRoll, prev: cleanPrev(ov.prev), changedAt: ov.changedAt });
+    const withU = (p, u) => ({ ...(p || {}), _u: u });
     let added = 0, changed = 0, removed = 0;
     const rows = [];
     const newSet = new Set();
@@ -672,8 +699,9 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       const v = { ...nv, status: 'active' };
       if (!ov) {
         v.firstRoll = label; added++;
+        v.prev = withU(null, { stamp, new: true });
       } else {
-        v.firstRoll = ov.firstRoll; v.prev = ov.prev; v.changedRoll = ov.changedRoll; v.changedAt = ov.changedAt;
+        v.firstRoll = ov.firstRoll; v.prev = cleanPrev(ov.prev); v.changedRoll = ov.changedRoll; v.changedAt = ov.changedAt;
         if (ov.status === 'removed') { v.firstRoll = label; v.prev = { note: 'ફરી ઉમેરાયા', removed_roll: ov.removedRoll }; added++; }
         else {
           const diff = {};
@@ -681,16 +709,18 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
           if (ov.age && nv.age && Math.abs(nv.age - ov.age) > 1) diff.age = ov.age;
           if (Object.keys(diff).length) { v.prev = diff; v.changedRoll = label; v.changedAt = now; changed++; }
         }
+        v.prev = withU(v.prev, snap(ov));
       }
       rows.push(voterToRow(v, part));
     });
     existing.forEach(ov => {
       if (!newSet.has(ov.epic) && ov.status !== 'removed') {
         removed++;
-        rows.push(voterToRow({ ...ov, status: 'removed', removedRoll: label, changedAt: now }, part));
+        rows.push(voterToRow({ ...ov, status: 'removed', removedRoll: label, changedAt: now, prev: withU(cleanPrev(ov.prev), snap(ov)) }, part));
       }
     });
 
+    const oldPart = (await Store.select('parts', `part_no=eq.${enc(part)}&select=*`))[0] || null;
     const partRow = {
       part_no: part, ac: parsed.meta.ac || null, sections: parsed.sections, roll_label: label,
       pub_date: parsed.meta.pubDate || null, voter_count: incoming.length, updated_at: now
@@ -701,7 +731,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     appState.part = part;
     await persist(
       { kind: 'insert', table: 'rolls', rows: [{ part_no: part, roll_label: label, file_name: fileName, voter_count: incoming.length, added: first ? incoming.length : added, removed, changed }] },
-      audit('import', null, { label, file: fileName, total: incoming.length, added, removed, changed })
+      audit('import', null, { label, file: fileName, total: incoming.length, added, removed, changed, stamp, prevPart: oldPart })
     );
     return { first, label, total: incoming.length, added, removed, changed };
   }
@@ -1548,7 +1578,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     else if (m.autoReason) t += `<span class="tag tag-auto" title="આપોઆપ ગોઠવ્યા: ${esc(m.autoReason)}. ખોટું હોય તો ↪ થી ખસેડો.">🤖 આપોઆપ (${esc(m.autoReason)})</span>`;
     if (appState.rolls.length > 1 && m.firstRoll === latestLabel()) t += '<span class="tag tag-new">🆕 નવા</span>';
     if (m.changedRoll && m.prev && !m.prev.note) {
-      const old = Object.entries(m.prev).map(([k, v]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${v}`).join(', ');
+      const old = Object.entries(m.prev).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${v}`).join(', ');
       t += `<span class="tag tag-changed" title="પહેલાં — ${esc(old)}">✏️ બદલાયું</span>`;
     }
     return t;
@@ -1722,6 +1752,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     if (!appState.part) { body.innerHTML = '<div class="panel">પહેલાં ભાગ ખોલો.</div>'; return; }
     const lab = latestLabel();
     const rolls = appState.rolls;
+    const allRolls = appState.allRolls || rolls;
+    const stateTxt = { ok: '✅ ચાલુ', undone: '↩ રદ કરી', deleted: '🗑️ ભાગ કાઢ્યો' };
     const sec = v => esc(appState.sections[v.secId] || v.secId);
     const added = appState.voters.filter(v => v.status !== 'removed' && v.firstRoll === lab);
     const changed = appState.voters.filter(v => v.status !== 'removed' && v.changedRoll === lab && v.prev && !v.prev.note);
@@ -1733,9 +1765,17 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="muted">કોઈ નહીં.</div>';
     const first = rolls.length <= 1;
     body.innerHTML = `
-      <div class="panel"><h3>અપલોડ ઇતિહાસ</h3>${tbl(rolls, [
+      <div class="panel"><h3>અપલોડ ઇતિહાસ</h3>${tbl(allRolls, [['સ્થિતિ', r => stateTxt[r.state] || ''],
         ['યાદી', r => esc(r.roll_label)], ['ફાઈલ', r => esc(r.file_name)], ['મતદારો', r => r.voter_count],
         ['નવા', r => r.added], ['કમી', r => r.removed], ['ફેરફાર', r => r.changed], ['ક્યારે', r => esc(new Date(r.uploaded_at).toLocaleString('gu-IN'))]])}</div>
+      <div class="panel danger"><h3>🗑️ યાદી કાઢવી</h3>
+        <p class="muted" style="margin-top:0;">ભૂલથી ખોટી / બીજા ભાગની PDF અપલોડ થઈ હોય ત્યારે જ વાપરો. ખાતરી માટે ભાગ નંબર લખવો પડશે અને આ પ્રવૃત્તિ ઇતિહાસમાં નોંધાશે.</p>
+        <div class="actions">
+          <button class="btn btn-sm b-line" onclick="undoLastImport()" ${canUndo() ? '' : 'disabled title="રદ કરી શકાય એવી અપલોડ નથી"'}>↩ છેલ્લી અપલોડ રદ કરો${rolls[0] ? ' (' + esc(rolls[0].roll_label) + ')' : ''}</button>
+          <button class="btn btn-sm b-red" onclick="deletePart()">🗑️ આખો ભાગ ${esc(appState.part)} કાઢી નાખો</button>
+        </div>
+        <p class="muted" style="margin-bottom:0;">↩ રદ: એ અપલોડથી આવેલા નવા / કમી / ફેરફાર પાછા; મોબાઈલ, ફાળવણી, લોક રહે. 🗑️ આખો ભાગ: મતદારો, ઘર, મોબાઈલ, ફાળવણી, લોક બધું જાય.</p>
+      </div>
       ${first ? `<div class="panel">આ ભાગની આ પહેલી યાદી છે. નવી (સુધારેલી) યાદી આવે ત્યારે એ જ રીતે PDF અપલોડ કરો — અહીં નવા / કમી / બદલાયેલા મતદારો દેખાશે.</div>` : `
       <div class="panel"><h3>❗ લોક થયેલાં ઘર જેમાં ફેરફાર થયો (${review.length + brokenLocks.length})</h3>
         ${tbl(review, [['ઘર', f => esc(houseLabel(f))], ['મોભી', f => esc(f.headName)],
@@ -1744,9 +1784,71 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
         ${brokenLocks.length ? `<div class="muted">${brokenLocks.length} લોક થયેલાં ઘરના બધા સભ્યો કમી થયા.</div>` : ''}</div>
       <div class="panel"><h3>🆕 નવા ઉમેરાયેલા (${added.length})</h3>${tbl(added, [['ક્રમ', v => v.sno], ['નામ', v => esc(v.name)], ['સંબંધ', v => esc(v.relType + ': ' + v.relName)], ['ઘર નં.', v => esc(v.house)], ['વિભાગ', sec], ['હાલ કયા ઘરમાં', fam]])}</div>
       <div class="panel"><h3>✏️ વિગત બદલાઈ (${changed.length})</h3>${tbl(changed, [['ક્રમ', v => v.sno], ['નામ', v => esc(v.name)],
-        ['પહેલાં', v => Object.entries(v.prev).map(([k, x]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(x)}`).join('<br>')],
-        ['હવે', v => Object.keys(v.prev).map(k => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(k === 'secId' ? v.secId : v[k])}`).join('<br>')], ['હાલ કયા ઘરમાં', fam]])}</div>
+        ['પહેલાં', v => Object.entries(v.prev).filter(([k]) => !k.startsWith('_')).map(([k, x]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(x)}`).join('<br>')],
+        ['હવે', v => Object.keys(v.prev).filter(k => !k.startsWith('_')).map(k => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(k === 'secId' ? v.secId : v[k])}`).join('<br>')], ['હાલ કયા ઘરમાં', fam]])}</div>
       <div class="panel"><h3>➖ યાદીમાંથી કમી થયેલા (${removed.length})</h3>${tbl(removed, [['જૂનો ક્રમ', v => v.sno], ['નામ', v => esc(v.name)], ['સંબંધ', v => esc(v.relType + ': ' + v.relName)], ['ઘર નં.', v => esc(v.house)], ['EPIC', v => esc(v.epic)]])}</div>`}`;
+  }
+
+  // ---- યાદી કાઢવી: છેલ્લી અપલોડ રદ / આખો ભાગ ----
+  function lastStamp() {
+    let st = '';
+    appState.voters.forEach(v => { const u = v.prev && v.prev._u; if (u && u.stamp > st) st = u.stamp; });
+    return st;
+  }
+  function canUndo() { return !!lastStamp(); }
+  function confirmPart(action) {
+    const t = prompt(`${action}\n\nખાતરી માટે ભાગ નંબર ${appState.part} લખો:`);
+    if (t == null) return false;
+    if (t.trim() !== String(appState.part)) { alert('ભાગ નંબર મેળ ખાતો નથી — કંઈ કાઢ્યું નથી.'); return false; }
+    return true;
+  }
+  async function undoLastImport() {
+    const st = lastStamp();
+    if (!st) { alert('રદ કરી શકાય એવી અપલોડ નથી.'); return; }
+    const target = appState.voters.filter(v => v.prev && v.prev._u && v.prev._u.stamp === st);
+    const isFirst = target.length === appState.voters.length && target.every(v => v.prev._u.new);
+    if (isFirst) {
+      if (!confirm('આ ભાગની આ પહેલી જ અપલોડ છે. તેને રદ કરવી એટલે આખો ભાગ કાઢી નાખવો. આગળ વધવું છે?')) return;
+      return deletePart(true);
+    }
+    const lab = appState.rolls[0]?.roll_label || '';
+    if (!confirmPart(`છેલ્લી અપલોડ "${lab}" રદ થશે: તેમાં આવેલા ${target.filter(v => v.prev._u.new).length} નવા મતદારો નીકળી જશે અને બાકીના ${target.filter(v => !v.prev._u.new).length} ની વિગત પહેલાં જેવી થશે.`)) return;
+    setStatus('⏳ છેલ્લી અપલોડ રદ થાય છે...');
+    try {
+      const part = appState.part, q = `part_no=eq.${enc(part)}`;
+      const del = target.filter(v => v.prev._u.new).map(v => v.epic);
+      const up = target.filter(v => !v.prev._u.new).map(v => {
+        const u = v.prev._u;
+        return voterToRow({ ...v, sno: u.sno, secId: u.secId, secName: u.secName, name: u.name, relType: u.relType, relName: u.relName,
+          house: u.house, age: u.age, gender: u.gender, status: u.status, firstRoll: u.firstRoll, changedRoll: u.changedRoll,
+          removedRoll: u.removedRoll, prev: u.prev, changedAt: u.changedAt }, part);
+      });
+      if (up.length) await Store.run({ kind: 'upsert', table: 'voters', rows: up, onConflict: 'part_no,epic' });
+      for (let i = 0; i < del.length; i += 100)
+        await Store.run({ kind: 'remove', table: 'voters', query: `${q}&epic=in.(${del.slice(i, i + 100).map(e => '"' + e.replace(/"/g, '') + '"').join(',')})` });
+      const imps = await Store.select('audit_log', `${q}&action=eq.import&select=detail,at&order=at.desc&limit=50`);
+      const imp = imps.find(a => a.detail && a.detail.stamp === st);
+      if (imp && imp.detail.prevPart) await Store.run({ kind: 'upsert', table: 'parts', rows: [{ ...imp.detail.prevPart, updated_at: nowIso() }], onConflict: 'part_no' });
+      await persist(audit('undo_import', null, { stamp: st, roll_id: appState.rolls[0]?.id ?? null, label: lab, removed_new: del.length, restored: up.length }));
+      await openPart(part);
+      showMsg(`↩ "${lab}" અપલોડ રદ થઈ: ${del.length} નવા મતદારો કાઢ્યા, ${up.length} ની વિગત પાછી.`, 'ok');
+      showChanges();
+    } catch (e) { setStatus('❌ રદ ન થયું: ' + e.message); }
+  }
+  async function deletePart(skipAsk) {
+    const part = appState.part;
+    if (!part) return;
+    const n = appState.voters.length;
+    if (!skipAsk && !confirmPart(`ભાગ ${part} નો આખો ડેટા (${n} મતદારો, ઘર, મોબાઈલ, ફાળવણી, લોક) કાયમ માટે કાઢી નાખવો છે?`)) return;
+    if (skipAsk && !confirmPart(`ભાગ ${part} નો આખો ડેટા કાઢી નાખવો છે?`)) return;
+    setStatus(`⏳ ભાગ ${part} કાઢું છું...`);
+    try {
+      const q = `part_no=eq.${enc(part)}`;
+      for (const t of ['allocations', 'mobiles', 'locks', 'voters', 'parts']) await Store.run({ kind: 'remove', table: t, query: q });
+      await persist(audit('delete_part', null, { voters: n, mobiles: Object.values(appState.mobiles).filter(Boolean).length, locks: Object.values(appState.locks).filter(l => l.locked).length }));
+      await openPart(part);
+      showMsg(`🗑️ ભાગ ${part} નો ડેટા કાઢી નાખ્યો. નવેસરથી PDF અપલોડ કરી શકો છો.`, 'ok');
+    } catch (e) { setStatus('❌ કાઢી ન શકાયું: ' + e.message); }
   }
 
   // ---- એડમિન ----
@@ -1765,7 +1867,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
         return { p, v, l, m, a };
       }));
       const logs = await Store.select('audit_log', 'select=*&order=at.desc&limit=60');
-      const actName = { import: '📤 યાદી અપલોડ', allocate: '✋ ફાળવણી', undo_allocate: '↩ ફાળવણી રદ', lock: '🔒 લોક', unlock: '🔓 અનલોક', relock_reviewed: '✔ ચકાસીને લોક', mobile_import: '📱 જૂના મોબાઈલ' };
+      const actName = { import: '📤 યાદી અપલોડ', allocate: '✋ ફાળવણી', undo_allocate: '↩ ફાળવણી રદ', lock: '🔒 લોક', unlock: '🔓 અનલોક', relock_reviewed: '✔ ચકાસીને લોક', mobile_import: '📱 જૂના મોબાઈલ', undo_import: '↩ અપલોડ રદ', delete_part: '🗑️ ભાગ કાઢ્યો' };
       body.innerHTML = `
         <div class="panel"><h3>ભાગ મુજબ પ્રગતિ ${isRemote() ? '' : '(ફક્ત આ બ્રાઉઝર)'}</h3>
           ${rows.length ? `<div class="table-wrap"><table class="plain"><thead><tr><th>ભાગ</th><th>વિધાનસભા</th><th>છેલ્લી યાદી</th><th class="num">મતદારો</th><th class="num">🔒 લોક ઘર</th><th class="num">✋ ફાળવણી</th><th class="num">📱 મોબાઈલ</th><th>છેલ્લો ફેરફાર</th><th></th></tr></thead><tbody>
@@ -1792,6 +1894,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     if (g.action === 'import') return `${d.label || ''}: ${d.total} મતદારો, +${d.added} / -${d.removed} / ✏️${d.changed}`;
     if (g.action === 'allocate') return `${d.name || g.epic} → ${d.to === 'SELF' ? 'અલગ ઘર' : 'EPIC ' + d.to}${d.auto ? ' (સૂચન)' : ''}`;
     if (g.action === 'lock' || g.action === 'relock_reviewed') return `ઘર ${d.house || ''}, ${d.head || ''} (${(d.members || []).length} સભ્યો)`;
+    if (g.action === 'undo_import') return `${d.label || ''}: ${d.removed_new} નવા કાઢ્યા, ${d.restored} પાછા`;
+    if (g.action === 'delete_part') return `${d.voters} મતદારો, ${d.mobiles} મોબાઈલ, ${d.locks} લોક`;
     if (g.action === 'unlock') return `ઘર ${d.house || ''}, ${d.head || ''} — કારણ: ${d.reason || ''}`;
     return g.epic || (d.count != null ? String(d.count) : '');
   }
