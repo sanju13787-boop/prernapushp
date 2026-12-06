@@ -29,6 +29,7 @@ h1,h2,h3,.disp{font-family:'Hind Vadodara','Noto Sans Gujarati',sans-serif;line-
 button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 .hidden{display:none!important}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -77,7 +78,7 @@ button,input,select{font:inherit}
     </form>
     <span class="chip" id="syncChip">—</span>
     <label class="btn btn-sm b-ghost" for="pdfFileInput">📤 <span class="hide-sm">PDF અપલોડ</span></label>
-    <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" />
+    <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" class="file-hidden" />
     <button class="btn btn-sm b-ghost hidden" id="btnSettings" title="સેટિંગ">⚙️</button>
   </div>
 </header>
@@ -351,12 +352,45 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
 
 <div id="modalBg" class="modal-bg hidden"><div class="modal" id="modalBox"></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
   const IS_ADMIN = true;   // build વખતે admin પેજ માટે true થાય
   const ADMIN_PIN_HASH = '1f31c8f85e9dcafac8bbb033c263cd3684cad02e4aafef5e6849eb9fd83dda0b';
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  // ---- મોટી લાઇબ્રેરી પાછળથી લોડ કરો (પેજ અને બટન તરત ચાલુ રહે; ધીમા મોબાઈલ ડેટા પર પણ) ----
+  const LIBS = {
+    pdf: ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+          'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'],
+    html2pdf: ['https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
+               'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js']
+  };
+  const libPromises = {};
+  function loadScriptOnce(name) {
+    if (libPromises[name]) return libPromises[name];
+    libPromises[name] = (async () => {
+      for (const url of LIBS[name]) {
+        try {
+          await new Promise((ok, bad) => {
+            const el = document.createElement('script');
+            el.src = url; el.async = true;
+            el.onload = () => ok(); el.onerror = () => { el.remove(); bad(new Error(url)); };
+            document.head.appendChild(el);
+          });
+          return url;
+        } catch (e) { /* બીજો સર્વર અજમાવો */ }
+      }
+      delete libPromises[name];
+      throw new Error('ઇન્ટરનેટ ધીમું / બંધ છે — થોડી વારે ફરી પ્રયાસ કરો.');
+    })();
+    return libPromises[name];
+  }
+  async function ensurePdfJs() {
+    const url = await loadScriptOnce('pdf');
+    if (!window.pdfjsLib) throw new Error('PDF વાંચવાનું સાધન લોડ ન થયું.');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = url.replace('pdf.min.js', 'pdf.worker.min.js');
+  }
+  async function ensureHtml2pdf() {
+    await loadScriptOnce('html2pdf');
+    if (typeof html2pdf === 'undefined') throw new Error('PDF બનાવવાનું સાધન લોડ ન થયું.');
+  }
 
   // =========================================================================
   // 0. SUPABASE સેટિંગ
@@ -631,13 +665,18 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     if (!file) return;
     const progBar = document.getElementById('progressBar');
     const progFill = document.getElementById('progressFill');
-    progBar.style.display = 'block';
+    const fail = t => { setStatus('❌ ' + t); showMsg('❌ ' + t, 'err'); progBar.style.display = 'none'; };
+    if (!/\.pdf$/i.test(file.name || '') && file.type !== 'application/pdf') { fail(`"${file.name}" PDF ફાઈલ નથી. ECI ની મતદારયાદી PDF પસંદ કરો.`); return; }
+    hideMsg();
+    progBar.style.display = 'block'; progFill.style.width = '1%';
+    setStatus(`📄 ${file.name} મળી — PDF વાંચવાનું સાધન તૈયાર થાય છે...`);
+    window.scrollTo({ top: 0 });
     let parsed;
     try {
+      await ensurePdfJs();
       parsed = await parseRollPdf(file, (pct, txt) => { progFill.style.width = pct + '%'; setStatus('⏳ ' + txt); });
     } catch (e) {
-      setStatus('❌ PDF વાંચી શકાઈ નહીં: ' + e.message);
-      progBar.style.display = 'none';
+      fail('PDF વાંચી શકાઈ નહીં: ' + e.message);
       return;
     }
     progBar.style.display = 'none';
@@ -1930,14 +1969,15 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       <h3 style="margin:0 0 4px; color:#0f766e;">${sub}</h3>
       <div style="font-size:11px; color:#475569; margin-bottom:10px;">યાદી: ${esc(latestLabel() || '')} · તૈયાર: ${esc(new Date().toLocaleString('gu-IN'))}</div>`;
   }
-  function makePdf(html, filename) {
-    if (typeof html2pdf === 'undefined') { alert('PDF લાઇબ્રેરી લોડ ન થઈ (ઇન્ટરનેટ તપાસો).'); return Promise.resolve(); }
+  async function makePdf(html, filename) {
+    try { setStatus('⏳ PDF બનાવું છું...'); await ensureHtml2pdf(); }
+    catch (e) { showMsg('❌ ' + e.message, 'err'); return; }
     const wrap = `<div style="font-family:'Noto Sans Gujarati',sans-serif; padding:14px; color:#000;">${html}</div>`;
     return html2pdf().set({
       margin: 8, filename, image: { type: 'jpeg', quality: 0.95 },
       html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
       pagebreak: { mode: ['css', 'legacy'] }
-    }).from(wrap).save();
+    }).from(wrap).save().then(() => setStatus('✅ PDF તૈયાર.'));
   }
   function downloadSocietyPDF(secId) {
     const fams = appState.familiesBySec[secId] || [];
@@ -1997,6 +2037,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   let adminLocked = false;
   document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg' && !adminLocked) closeModal(); });
   window.addEventListener('online', () => flushPending(false));
+  // PDF વાંચવાનું સાધન પહેલેથી પાછળ લોડ કરી રાખો (BLO PDF પસંદ કરે ત્યાં સુધીમાં તૈયાર)
+  setTimeout(() => loadScriptOnce('pdf').catch(() => {}), 300);
 
   // ---- એડમિન પેનલ (અલગ લિંક + PIN) ----
   async function sha256(t) {
