@@ -225,7 +225,7 @@ button,input,select{font:inherit}
         </div>
         <div class="actions">
           <button class="btn btn-sm b-line" onclick="showChanges()">📋 યાદી ફેરફાર</button>
-          <button class="btn btn-sm b-line" onclick="showAdmin()">📊 એડમિન</button>
+          <button class="btn btn-sm b-line hidden" id="btnAdmin" onclick="showAdmin()">📊 એડમિન</button>
           <button class="btn btn-sm b-ink" onclick="downloadAllSocietiesPDF()">📥 બધી સોસાયટી PDF</button>
           <button class="btn btn-sm b-line" onclick="exportPartCSV()">📊 Excel (CSV)</button>
         </div>
@@ -351,6 +351,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
+  const IS_ADMIN = false;   // build વખતે admin પેજ માટે true થાય
+  const ADMIN_PIN_HASH = '32716181df848343f302e8ca3859379a62c71f5c85b9bc6890d6fa5b6fbc7475';
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
   // =========================================================================
@@ -1695,6 +1697,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
 
   // ---- એડમિન ----
   async function showAdmin() {
+    if (!IS_ADMIN) return;
     setView('admin');
     const body = document.getElementById('adminBody');
     body.innerHTML = '<div class="panel">⏳ લોડ થાય છે...</div>';
@@ -1715,7 +1718,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
           ${rows.map(r => `<tr><td><b>${esc(r.p.part_no)}</b></td><td>${esc(r.p.ac || '')}</td><td>${esc(r.p.roll_label || '')}</td>
             <td class="num">${r.v}</td><td class="num">${r.l}</td><td class="num">${r.a}</td><td class="num">${r.m}</td>
             <td>${esc(new Date(r.p.updated_at).toLocaleDateString('gu-IN'))}</td>
-            <td><button class="btn btn-sm btn-secondary" onclick="openPart('${esc(r.p.part_no)}')">ખોલો</button></td></tr>`).join('')}
+            <td style="white-space:nowrap"><button class="btn btn-sm btn-secondary" onclick="openPart('${esc(r.p.part_no)}')">ખોલો</button>
+              <button class="btn btn-sm btn-secondary" onclick="adminExcel('${esc(r.p.part_no)}')">📊 Excel</button></td></tr>`).join('')}
           </tbody></table></div>` : '<div class="muted">હજુ કોઈ ભાગ અપલોડ થયો નથી.</div>'}</div>
         <div class="panel"><h3>છેલ્લી 60 પ્રવૃત્તિ</h3>
           ${logs.length ? `<div class="table-wrap"><table class="plain"><thead><tr><th>ક્યારે</th><th>ભાગ</th><th>શું</th><th>વિગત</th></tr></thead><tbody>
@@ -1727,6 +1731,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
       body.innerHTML = `<div class="panel">❌ ${esc(e.message)}</div>`;
     }
   }
+  async function adminExcel(part) { await openPart(part); exportPartCSV(); }
+
   function auditText(g) {
     const d = g.detail || {};
     if (g.action === 'import') return `${d.label || ''}: ${d.total} મતદારો, +${d.added} / -${d.removed} / ✏️${d.changed}`;
@@ -1829,14 +1835,56 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
   document.getElementById('btnSettings').addEventListener('click', openSettings);
   document.getElementById('searchInput').addEventListener('input', renderActiveSociety);
   document.getElementById('famFilter').addEventListener('change', renderActiveSociety);
-  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') closeModal(); });
+  let adminLocked = false;
+  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg' && !adminLocked) closeModal(); });
   window.addEventListener('online', () => flushPending(false));
 
+  // ---- એડમિન પેનલ (અલગ લિંક + PIN) ----
+  async function sha256(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function adminGate() {
+    document.title = 'એડમિન — ઘર યાદી';
+    document.querySelector('.brand small').textContent = 'એડમિન પેનલ — બધા ભાગનો ડેટા';
+    let ok = false;
+    try { ok = sessionStorage.getItem('ghar_admin') === ADMIN_PIN_HASH; } catch (e) { /* ignore */ }
+    if (ok) { adminReady(); return; }
+    adminLocked = true;
+    openModal(`<form onsubmit="event.preventDefault(); checkAdminPin();">
+      <h3>🔐 એડમિન પેનલ</h3><p class="muted">આગળ વધવા PIN લખો.</p>
+      <input type="password" id="adminPin" inputmode="numeric" autocomplete="off" style="width:100%;padding:10px;font-size:20px;letter-spacing:6px;text-align:center;border:1px solid var(--line-2);border-radius:10px;" />
+      <div id="pinMsg" class="muted" style="min-height:22px;margin:6px 0;"></div>
+      <button class="btn b-ink" style="width:100%;justify-content:center;" type="submit">ખોલો</button></form>`);
+    setTimeout(() => document.getElementById('adminPin')?.focus(), 50);
+  }
+  async function checkAdminPin() {
+    const v = (document.getElementById('adminPin').value || '').trim();
+    if (await sha256('gharyadi:' + v) !== ADMIN_PIN_HASH) {
+      document.getElementById('pinMsg').textContent = '❌ PIN ખોટો છે.';
+      document.getElementById('adminPin').value = '';
+      return;
+    }
+    try { sessionStorage.setItem('ghar_admin', ADMIN_PIN_HASH); } catch (e) { /* ignore */ }
+    adminLocked = false;
+    closeModal();
+    adminReady();
+  }
+  function adminReady() {
+    document.getElementById('btnAdmin').classList.remove('hidden');
+    applyMode();
+    flushPending(false);
+    showAdmin();
+  }
+
+  if (IS_ADMIN) adminGate();
+  else {
   applyMode();
   flushPending(false);
   {
     const startPart = new URLSearchParams(location.search).get('part') || lsGet('ghar_last_part', '');
     if (startPart) openPart(startPart); else showHome();
+  }
   }
 
 </script>

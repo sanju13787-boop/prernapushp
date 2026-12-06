@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#2b2f7a" />
+<title>ઘર યાદી — BLO પોર્ટલ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@500;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" />
+<style>
+/* VOICE  calm government work tool, trustworthy, quick for a busy BLO
+   IDEA   the voter-roll register: ruled rows, house numbers, a green "ફાઈનલ" rubber stamp
+   PICTURE a society street of houses, each window lit by a voter — on the landing; lock rings on society discs
+   COLOUR election-ink indigo #2b2f7a dominant, paper #fbfaf6, saffron #e8792b accent, stamp green #12804a
+   TYPE   Hind Vadodara for headings, Noto Sans Gujarati for text · LAYOUT top bar, status strip, register cards */
+:root{
+  --ink:#1b1d3a; --indigo:#2b2f7a; --indigo-2:#3c41a3; --indigo-soft:#eef0fb;
+  --paper:#fbfaf6; --card:#ffffff; --line:#e4e2da; --line-2:#d3d0c4; --muted:#5d6075;
+  --saffron:#e8792b; --saffron-soft:#fff3e8; --green:#12804a; --green-soft:#eaf6ef;
+  --red:#c0352b; --red-soft:#fdeeec; --sug:#6b3fc9; --sug-soft:#f3eefc;
+  --r:14px; --shadow:0 1px 2px rgba(27,29,58,.06),0 6px 18px rgba(27,29,58,.06);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.55 'Noto Sans Gujarati','Shruti',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Hind Vadodara','Noto Sans Gujarati',sans-serif;line-height:1.15;margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--indigo);color:#fff;box-shadow:0 2px 12px rgba(27,29,58,.25)}
+.top-in{max-width:1440px;margin:0 auto;padding:10px max(2vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;cursor:pointer;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:'Hind Vadodara',sans-serif;font-size:1.3rem;letter-spacing:.2px}
+.brand small{display:block;font-size:.74rem;opacity:.8;margin-top:-2px}
+.part-form{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 4px 4px 12px;border-radius:999px}
+.part-form label{font-size:.82rem;opacity:.9}
+.part-form input{width:96px;border:0;border-radius:999px;padding:7px 10px;font-weight:700;font-size:1rem;text-align:center;color:var(--ink)}
+.chip{font-size:.76rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;line-height:1.2;transition:transform .12s,background .15s;min-height:38px}
+.btn:active{transform:translateY(1px)}
+.btn-sm{padding:6px 10px;font-size:.8rem;border-radius:8px;min-height:32px}
+.btn-pill{border-radius:999px}
+.b-ink{background:var(--indigo);color:#fff}.b-ink:hover{background:var(--indigo-2)}
+.b-saf{background:var(--saffron);color:#fff}.b-saf:hover{background:#d26a1f}
+.b-grn{background:var(--green);color:#fff}.b-grn:hover{background:#0e6b3d}
+.b-sug{background:var(--sug);color:#fff}
+.b-line{background:#fff;color:var(--indigo);border:1px solid var(--line-2)}.b-line:hover{background:var(--indigo-soft)}
+.b-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}.b-ghost:hover{background:rgba(255,255,255,.22)}
+.statusbar{background:#fff;border-bottom:1px solid var(--line)}
+.statusbar .in{max-width:1440px;margin:0 auto;padding:6px max(2vw,14px);display:flex;gap:12px;align-items:center;min-height:34px;font-size:.86rem;color:var(--muted)}
+#statusText{font-weight:600;color:var(--indigo)}
+.progress-bar{flex:1;max-width:420px;height:8px;background:#ecebe5;border-radius:999px;overflow:hidden;display:none}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--saffron));transition:width .2s}
+@media(max-width:700px){.brand small{display:none}.top-in{gap:8px}.top .hide-sm{display:none}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" onclick="showHome()" title="હોમ">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#fff"/><path d="M8 20 20 9l12 11v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="#2b2f7a"/><rect x="17" y="22" width="6" height="10" rx="1" fill="#e8792b"/><circle cx="29" cy="12" r="4" fill="#12804a"/><path d="m27.3 12 1.2 1.2 2.3-2.4" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+      <span><b>ઘર યાદી</b><small>BLO માટે મતદારયાદીમાંથી ઘર મુજબ પરિવાર</small></span>
+    </a>
+    <form class="part-form" id="partForm">
+      <label for="partInput">ભાગ</label>
+      <input id="partInput" inputmode="numeric" placeholder="દા.ત. 125" autocomplete="off" />
+      <button class="btn btn-sm btn-pill b-saf" type="submit">ખોલો</button>
+    </form>
+    <span class="chip" id="syncChip">—</span>
+    <label class="btn btn-sm b-ghost" for="pdfFileInput">📤 <span class="hide-sm">PDF અપલોડ</span></label>
+    <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" />
+    <button class="btn btn-sm b-ghost" id="btnSettings" title="સેટિંગ">⚙️</button>
+  </div>
+</header>
+<div class="statusbar"><div class="in"><span id="statusText">ભાગ નંબર લખી "ખોલો" દબાવો, અથવા મતદારયાદી PDF અપલોડ કરો.</span>
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div></div></div>
+
+<style>
+.wrap{max-width:1440px;margin:0 auto;padding:16px max(2vw,14px) 60px}
+.banner{border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.88rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.banner.warn{background:var(--saffron-soft);border:1px solid #f6c79f;color:#7a3a0c}
+.banner.err{background:var(--red-soft);border:1px solid #f2b8b2;color:#7a1d16}
+.banner.ok{background:var(--green-soft);border:1px solid #a9dcbf;color:#0b4f2e}
+</style>
+<main class="wrap">
+  <div id="localBanner" class="banner warn hidden">
+    <span>💻 હાલ ડેટા ફક્ત આ મોબાઈલ/કોમ્પ્યુટરમાં સચવાય છે. ઓનલાઈન સાચવવા માટે ઓનલાઈન ડેટાબેઝ જોડાવાનું બાકી છે.</span>
+    <button class="btn btn-sm b-line" onclick="openSettings()">⚙️ જોડાણ</button>
+  </div>
+  <div id="pendingBanner" class="banner err hidden"><span id="pendingText"></span>
+    <button class="btn btn-sm b-ink" onclick="flushPending(true)">🔁 ફરી મોકલો</button></div>
+  <div id="msgBanner" class="banner ok hidden"><span id="msgText"></span><button class="btn btn-sm b-line" onclick="hideMsg()">✕</button></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,48px);box-shadow:var(--shadow);overflow:hidden}
+.hero h1{font-size:clamp(30px,4.2vw,50px);color:var(--indigo);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p.lead{font-size:1.05rem;color:var(--muted);margin:12px 0 18px;max-width:56ch}
+.steps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--indigo-soft);color:var(--indigo);font-weight:700;font-family:'Hind Vadodara',sans-serif}
+.steps b{display:block}.steps span{color:var(--muted);font-size:.9rem}
+.drop{border:2px dashed #b9bde8;border-radius:16px;padding:18px;text-align:center;background:#fafaff;transition:background .15s,border-color .15s}
+.drop.dragover,body.dragover .drop{background:var(--indigo-soft);border-color:var(--indigo)}
+.drop .big{font-family:'Hind Vadodara',sans-serif;font-weight:700;color:var(--indigo);font-size:1.1rem}
+.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.street{width:100%;height:auto;display:block}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.feat b{font-family:'Hind Vadodara',sans-serif;color:var(--indigo);display:block;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:.88rem}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;max-width:520px;margin:0 auto}}
+</style>
+  <section id="landing">
+    <div class="hero">
+      <div>
+        <h1>મતદારયાદીમાંથી <em>ઘર યાદી</em>, થોડી જ મિનિટોમાં</h1>
+        <p class="lead">ECI ની ભાગ મુજબ PDF અપલોડ કરો. ઘર નંબર, અટક, પિતા/પતિનું નામ અને ઉંમર પરથી પરિવાર આપોઆપ બને; બાકી રહેલા સભ્યો એક ક્લિકે ઘરમાં મૂકો, ઘર ફાઈનલ કરો.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>ECI પરથી PDF લો</b><span>voters.eci.gov.in → ગુજરાત → તમારો ભાગ નંબર</span></div></li>
+          <li><span class="n">2</span><div><b>અહીં અપલોડ કરો</b><span>પહેલી વાર આખો ભાગ બને; નવી યાદી આવે ત્યારે જૂની માહિતી સાથે મેળવાય</span></div></li>
+          <li><span class="n">3</span><div><b>ચકાસો, મોબાઈલ લખો, 🔒 ફાઈનલ કરો</b><span>બધું સચવાય; આવતા વર્ષે નવા BLO ને પણ મળે</span></div></li>
+        </ol>
+        <div class="drop" id="dropZone">
+          <div class="big">📄 PDF અહીં મૂકો (Drag &amp; Drop)</div>
+          <div class="row">
+            <label class="btn b-ink" for="pdfFileInput">📤 PDF પસંદ કરો</label>
+            <a class="btn b-line" href="https://voters.eci.gov.in/download-eroll?stateCode=S06" target="_blank" rel="noopener">🌐 ECI પરથી PDF</a>
+          </div>
+        </div>
+      </div>
+      <div class="pic">
+        <svg class="street" viewBox="0 0 520 380" role="img" aria-label="સોસાયટીની શેરીમાં ઘરો; ફાઈનલ થયેલાં ઘર પર લીલું નિશાન">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0fb"/><stop offset="1" stop-color="#fbfaf6"/></linearGradient>
+            <g id="win"><rect width="16" height="16" rx="2" fill="#ffd9a8"/><rect width="16" height="16" rx="2" fill="none" stroke="#2b2f7a" stroke-opacity=".25"/></g>
+          </defs>
+          <rect width="520" height="380" rx="18" fill="url(#sky)"/>
+          <circle cx="430" cy="70" r="30" fill="#ffe2c2"/>
+          <path d="M0 300h520v80H0z" fill="#e7e4da"/>
+          <path d="M0 318h520" stroke="#fff" stroke-width="6" stroke-dasharray="26 18"/>
+          <g transform="translate(22 150)">
+            <path d="M0 60 60 10l60 50v90H0z" fill="#2b2f7a"/><path d="M-6 64 60 6l66 58" fill="none" stroke="#1b1d3a" stroke-width="8" stroke-linecap="round"/>
+            <use href="#win" x="18" y="74"/><use href="#win" x="86" y="74"/><rect x="48" y="104" width="24" height="46" rx="3" fill="#e8792b"/>
+            <rect x="38" y="40" width="44" height="18" rx="4" fill="#fff"/><text x="60" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2f7a" font-family="Hind Vadodara,sans-serif">581</text>
+          </g>
+          <g transform="translate(182 120)">
+            <path d="M0 70 70 14l70 56v110H0z" fill="#3c41a3"/><path d="M-6 74 70 8l76 66" fill="none" stroke="#1b1d3a" stroke-width="8" stroke-linecap="round"/>
+            <use href="#win" x="20" y="88"/><use href="#win" x="104" y="88"/><use href="#win" x="20" y="124"/><use href="#win" x="104" y="124"/>
+            <rect x="56" y="128" width="28" height="52" rx="3" fill="#e8792b"/>
+            <rect x="46" y="46" width="48" height="18" rx="4" fill="#fff"/><text x="70" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2f7a" font-family="Hind Vadodara,sans-serif">602</text>
+            <g transform="translate(112 -2) rotate(-12)"><rect x="-34" y="-14" width="68" height="28" rx="5" fill="#fff" stroke="#12804a" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#12804a" font-family="Hind Vadodara,sans-serif">ફાઈનલ ✓</text></g>
+          </g>
+          <g transform="translate(362 160)">
+            <path d="M0 52 56 8l56 44v88H0z" fill="#2b2f7a"/><path d="M-6 56 56 2l62 54" fill="none" stroke="#1b1d3a" stroke-width="8" stroke-linecap="round"/>
+            <use href="#win" x="16" y="66"/><use href="#win" x="80" y="66"/><rect x="44" y="96" width="24" height="44" rx="3" fill="#e8792b"/>
+            <rect x="34" y="32" width="44" height="18" rx="4" fill="#fff"/><text x="56" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#2b2f7a" font-family="Hind Vadodara,sans-serif">606</text>
+          </g>
+          <g font-family="Noto Sans Gujarati,sans-serif" font-size="12">
+            <g transform="translate(30 330)"><rect width="150" height="34" rx="17" fill="#fff" stroke="#d3d0c4"/><circle cx="17" cy="17" r="9" fill="#12804a"/><text x="32" y="22" fill="#1b1d3a">4 સભ્યો · ઘર 602</text></g>
+            <g transform="translate(196 330)"><rect width="150" height="34" rx="17" fill="#fff" stroke="#d3d0c4"/><circle cx="17" cy="17" r="9" fill="#6b3fc9"/><text x="32" y="22" fill="#1b1d3a">🔗 પિતા બીજા ઘરમાં</text></g>
+            <g transform="translate(362 330)"><rect width="134" height="34" rx="17" fill="#fff" stroke="#d3d0c4"/><circle cx="17" cy="17" r="9" fill="#e8792b"/><text x="32" y="22" fill="#1b1d3a">📱 1 નંબર બધામાં</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="feat">
+      <div><b>🏠 આપોઆપ પરિવાર</b><span>ઘર નંબર (૫૮૧ = 581, 34B = 34બી) અને અટક મુજબ</span></div>
+      <div><b>🔗 સગાંનું સૂચન</b><span>પિતા, પતિ, પત્ની, સંતાન બીજા ઘરમાં હોય તો બતાવે</span></div>
+      <div><b>🔒 ફાઈનલ / અનલોક</b><span>અનલોક કારણ સાથે; આખો ઇતિહાસ સચવાય</span></div>
+      <div><b>🔄 નવી યાદી સાથે મેળ</b><span>EPIC થી: નવા, કમી અને બદલાયેલા મતદારોનો રિપોર્ટ</span></div>
+      <div><b>📥 PDF અને Excel</b><span>ઘર મુજબ, સોસાયટી મુજબ કે આખો ભાગ</span></div>
+    </div>
+  </section>
+
+<style>
+.dash{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .c b{font-family:'Hind Vadodara',sans-serif;font-size:1.7rem;color:var(--green)}
+.ring .c span{font-size:.72rem;color:var(--muted)}
+.dash h2{font-size:clamp(20px,2.4vw,28px);color:var(--indigo)}
+.dash .sub{color:var(--muted);font-size:.88rem;margin:2px 0 10px}
+.stats-row{display:flex;flex-wrap:wrap;gap:8px}
+.stat-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;align-items:baseline;gap:6px}
+.stat-card .val{font-family:'Hind Vadodara',sans-serif;font-weight:700;font-size:1.2rem;color:var(--indigo)}
+.stat-card .lbl{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.society-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.disc{position:relative;aspect-ratio:1/1;border-radius:50%;background:var(--card);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;text-align:center;padding:26px;transition:transform .18s}
+.disc:hover{transform:translateY(-3px)}
+.disc>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.disc .in{position:relative;display:grid;gap:4px;justify-items:center;max-width:150px}
+.disc .no{font-size:.72rem;font-weight:700;background:var(--indigo);color:#fff;border-radius:999px;padding:2px 10px}
+.disc .nm{font-family:'Hind Vadodara',sans-serif;font-weight:700;font-size:.98rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.disc .mt{font-size:.76rem;color:var(--muted);line-height:1.35}
+.disc .mt b{color:var(--ink)}
+.disc .pdf{margin-top:4px}
+.flag{font-size:.7rem;border-radius:999px;padding:1px 7px;font-weight:600}
+.f-un{background:var(--saffron-soft);color:#8a4210}.f-sug{background:var(--sug-soft);color:var(--sug)}.f-rv{background:var(--red-soft);color:var(--red)}
+.update-strip{margin-top:18px;background:var(--card);border:1px dashed var(--line-2);border-radius:var(--r);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){.dash{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}.society-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.disc{padding:16px}.disc .nm{font-size:.85rem}.disc .pdf{display:none}}
+</style>
+  <section id="homeView" class="hidden">
+    <div class="dash">
+      <div class="ring" id="partRing"></div>
+      <div>
+        <h2 id="homeTitle">ભાગ</h2>
+        <div class="sub" id="homeSub"></div>
+        <div class="stats-row" id="statsRow">
+          <div class="stat-card"><span class="val" id="statVoters">0</span><span class="lbl">મતદારો</span></div>
+          <div class="stat-card"><span class="val" id="statFam">0</span><span class="lbl">ઘર</span></div>
+          <div class="stat-card"><span class="val" id="statLock" style="color:var(--green)">0</span><span class="lbl">🔒 ફાઈનલ</span></div>
+          <div class="stat-card"><span class="val" id="statUn" style="color:var(--saffron)">0</span><span class="lbl">ઘર વગરના</span></div>
+          <div class="stat-card"><span class="val" id="statSug" style="color:var(--sug)">0</span><span class="lbl">🔗 સૂચન</span></div>
+          <div class="stat-card"><span class="val" id="statMob">0</span><span class="lbl">📱 મોબાઈલ</span></div>
+          <div class="stat-card hidden"><span class="val" id="statPart">-</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm b-line" onclick="showChanges()">📋 યાદી ફેરફાર</button>
+          <button class="btn btn-sm b-line hidden" id="btnAdmin" onclick="showAdmin()">📊 એડમિન</button>
+          <button class="btn btn-sm b-ink" onclick="downloadAllSocietiesPDF()">📥 બધી સોસાયટી PDF</button>
+          <button class="btn btn-sm b-line" onclick="exportPartCSV()">📊 Excel (CSV)</button>
+        </div>
+      </div>
+    </div>
+    <div class="society-grid" id="societyGrid"></div>
+    <div class="update-strip"><span>🔄 નવી (સુધારેલી) મતદારયાદી આવી? એ જ ભાગની PDF અપલોડ કરો — જૂની ફાળવણી, મોબાઈલ અને લોક જળવાઈ રહેશે.</span>
+      <label class="btn btn-sm b-ink" for="pdfFileInput">📤 નવી યાદી અપલોડ</label></div>
+  </section>
+
+<style>
+.toolbar{position:sticky;top:96px;z-index:20;background:rgba(251,250,246,.96);backdrop-filter:blur(6px);padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.tb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tb-row h2{font-size:1.15rem;color:var(--indigo);margin-right:auto}
+.search-input{padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff;min-width:240px;font-size:16px}
+select.search-input{min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+@media(max-width:1060px){.workspace{grid-template-columns:minmax(0,1fr)}.sidebar{position:static!important;max-height:none!important;order:-1}}
+@media(max-width:700px){.toolbar{top:0;position:static}.search-input{min-width:0;flex:1 1 100%}}
+.count-line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.86rem;margin:8px 0}
+.family-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(27,29,58,.04)}
+.family-card.locked{border-color:#9fd3b6;box-shadow:inset 4px 0 0 var(--green)}
+.family-card.review{border-color:#eba59e;box-shadow:inset 4px 0 0 var(--red)}
+.family-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(#fff,#fbfaf6);border-bottom:1px solid var(--line)}
+.family-title{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.house-pill{font-family:'Hind Vadodara',sans-serif;font-weight:700;background:var(--indigo);color:#fff;border-radius:8px;padding:2px 10px;white-space:nowrap}
+.family-card.locked .house-pill{background:var(--green)}
+.stamp{font-family:'Hind Vadodara',sans-serif;font-weight:700;color:var(--green);border:2px solid var(--green);border-radius:6px;padding:0 8px;transform:rotate(-6deg);display:inline-block;font-size:.85rem;background:#fff}
+.fam-actions{display:flex;gap:6px;flex-wrap:wrap}
+.review-box{background:var(--red-soft);color:#7a1d16;font-size:.84rem;padding:8px 12px;border-bottom:1px solid #f2c5bf}
+table.member-table{width:100%;border-collapse:collapse;font-size:.88rem}
+table.member-table th{background:#f6f5f0;text-align:left;padding:7px 10px;color:var(--muted);font-weight:600;font-size:.8rem;white-space:nowrap}
+table.member-table td{padding:8px 10px;border-top:1px solid #efede6;vertical-align:middle}
+table.member-table tr:nth-child(even) td{background:#fcfcfa}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.mob-input{width:128px;padding:7px 9px;border:1px solid var(--line-2);border-radius:8px;font-family:ui-monospace,monospace;font-size:16px;background:#fff}
+.mob-input.saved{border-color:#7cc49c;background:var(--green-soft)}
+@media(max-width:760px){
+  table.member-table thead{display:none}
+  table.member-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-top:1px solid #efede6}
+  table.member-table td{border:0;padding:0;background:transparent!important}
+  table.member-table td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:.78rem}
+  table.member-table td.c-no{grid-column:2;grid-row:1;text-align:right}
+  table.member-table td.c-name{grid-column:1;grid-row:1}
+  table.member-table td.c-mob,table.member-table td.c-act{grid-column:1/-1}
+  table.member-table td.c-act{display:flex;gap:6px}
+  .mob-input{width:100%}
+}
+.sidebar{background:var(--card);border:1px solid #f1c79e;border-top:5px solid var(--saffron);border-radius:var(--r);padding:12px;position:sticky;top:160px;max-height:calc(100vh - 180px);overflow-y:auto}
+.sidebar h3{font-size:1rem;color:#8a4210;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.badge{background:var(--saffron);color:#fff;border-radius:999px;padding:1px 9px;font-size:.8rem}
+.unmatched-item{background:#fffaf3;border:1px solid #f4dcc2;border-radius:12px;padding:10px;margin-bottom:10px;font-size:.86rem}
+.unmatched-item .uname{font-weight:700}
+.alloc-panel{margin-top:8px;padding-top:8px;border-top:1px dashed #e9b98c;display:none}
+.alloc-panel select,.modal select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line-2);margin-bottom:6px;font-size:16px}
+.sug{margin-top:5px;font-size:.8rem;color:#4b2a91;background:var(--sug-soft);border:1px solid #ddd0f6;border-radius:8px;padding:4px 7px;font-weight:400;line-height:1.5}
+.sug .btn{margin-left:4px;vertical-align:middle;min-height:26px;padding:2px 9px}
+.tag{font-size:.7rem;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:4px;white-space:nowrap}
+.tag-manual{background:var(--green-soft);color:var(--green)}.tag-changed{background:#fff3d6;color:#8a5a00}.tag-new{background:var(--indigo-soft);color:var(--indigo)}
+.muted{color:var(--muted);font-size:.84rem}
+/* જૂનાં બટન-નામ નવી ડિઝાઇનમાં */
+.btn-secondary{background:#fff;color:var(--indigo);border:1px solid var(--line-2)}.btn-secondary:hover{background:var(--indigo-soft)}
+.btn-primary{background:var(--indigo);color:#fff}.btn-teal{background:var(--indigo);color:#fff}
+.btn-lock{background:var(--green);color:#fff}.btn-sug{background:var(--sug);color:#fff}
+</style>
+  <section id="societyView" class="hidden">
+    <div class="toolbar">
+      <div class="tb-row" style="margin-bottom:8px;">
+        <button class="btn btn-sm b-line" onclick="showHome()">⬅️ પાછા</button>
+        <h2 id="activeSocTitle"></h2>
+        <button class="btn btn-sm b-ink" onclick="downloadSocietyPDF(activeSecId)">📥 સોસાયટી PDF</button>
+        <button class="btn btn-sm b-line" onclick="exportSocietyCSV(activeSecId)">📊 CSV</button>
+      </div>
+      <div class="tb-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="🔍 નામ, ઘર નં., EPIC, ક્રમ કે મોબાઈલ" />
+        <select id="famFilter" class="search-input">
+          <option value="">બધાં ઘર</option><option value="sug">🔗 સૂચનવાળાં</option><option value="open">લોક બાકી</option>
+          <option value="locked">🔒 લોક થયેલાં</option><option value="review">❗ ચકાસવાનાં</option>
+        </select>
+        <button class="btn btn-sm b-sug" onclick="acceptAllTopSuggestions()">⚡ સાઇડબારનાં પહેલાં સૂચન સ્વીકારો</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <div id="familiesContainer"></div>
+      <aside class="sidebar">
+        <h3><span>⚠️ ઘર ન મળેલા સભ્યો</span><span class="badge" id="unmatchedCount">0</span></h3>
+        <p class="muted" style="margin-top:0;">સૂચન પર "ત્યાં ખસેડો" દબાવો, યાદીમાંથી ઘર પસંદ કરો, અથવા ખરેખર એકલા રહેતા હોય તો "અલગ ઘર".</p>
+        <div id="unmatchedList"></div>
+      </aside>
+    </div>
+  </section>
+
+<style>
+.view-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.view-bar h2{color:var(--indigo);font-size:1.4rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(27,29,58,.04)}
+.panel h3{color:var(--indigo);font-size:1.05rem;margin-bottom:10px}
+.table-wrap{overflow-x:auto}
+table.plain{width:100%;border-collapse:collapse;font-size:.86rem}
+table.plain th,table.plain td{text-align:left;padding:7px 9px;border-bottom:1px solid #efede6;vertical-align:top}
+table.plain th{color:var(--muted);background:#f6f5f0;font-weight:600;white-space:nowrap}
+.num{text-align:right!important;font-variant-numeric:tabular-nums}
+.modal-bg{position:fixed;inset:0;background:rgba(27,29,58,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px}
+.modal{background:#fff;padding:18px;border-radius:16px;width:min(520px,96vw);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{color:var(--indigo);margin-bottom:6px}
+.modal label{font-weight:600;font-size:.88rem}
+.modal input[type=text],.modal input[type=password]{width:100%;padding:9px;border:1px solid var(--line-2);border-radius:8px;margin:4px 0 10px;font-family:ui-monospace,monospace;font-size:16px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40px}
+</style>
+  <section id="changesView" class="hidden">
+    <div class="view-bar"><h2>📋 યાદી ફેરફાર રિપોર્ટ</h2><button class="btn btn-sm b-line" onclick="showHome()">⬅️ પાછા</button></div>
+    <div id="changesBody"></div>
+  </section>
+  <section id="adminView" class="hidden">
+    <div class="view-bar"><h2>📊 એડમિન — બધા ભાગ</h2><button class="btn btn-sm b-line" onclick="showHome()">⬅️ પાછા</button></div>
+    <div id="adminBody"></div>
+  </section>
+</main>
+<footer>ઘર યાદી · BLO મદદ સાધન · મતદારોની માહિતી ફક્ત ચૂંટણી કામગીરી માટે વાપરો; લિંક ફક્ત BLO સાથે જ શેર કરો.</footer>
+
+<div id="modalBg" class="modal-bg hidden"><div class="modal" id="modalBox"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  const IS_ADMIN = true;   // build વખતે admin પેજ માટે true થાય
+  const ADMIN_PIN_HASH = '32716181df848343f302e8ca3859379a62c71f5c85b9bc6890d6fa5b6fbc7475';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  // =========================================================================
+  // 0. SUPABASE સેટિંગ
+  //    બધા BLO ને એક જ લિંક આપવી હોય તો અહીં તમારા Supabase પ્રોજેક્ટનાં
+  //    URL અને anon key લખી દો (Project Settings → API). પછી કોઈએ ⚙️ ભરવું નહીં પડે.
+  // =========================================================================
+  const DEFAULT_CFG = {
+    url: 'https://jjkiwcmckrsfscctbthg.supabase.co',
+    key: 'sb_publishable_yltE52HOLbjW9BtJByFRIg_JFCG5SmR'   // Publishable key — બ્રાઉઝરમાં વાપરવા માટે સુરક્ષિત
+  };
+
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  let cfg = (() => {
+    const s = lsGet('ghar_cfg', null);
+    return s && s.url && s.key ? s : { ...DEFAULT_CFG };
+  })();
+  function isRemote() { return !!(cfg.url && cfg.key); }
+
+  // =========================================================================
+  // 1. STORE — Supabase (PostgREST) અથવા, જોડાણ ન હોય તો, આ બ્રાઉઝર
+  // =========================================================================
+  const Local = {
+    k: t => 'ghar_local_' + t,
+    rows(t) { return lsGet(this.k(t), []); },
+    save(t, rows) { lsSet(this.k(t), rows); },
+    filter(rows, query) {
+      let out = rows;
+      const params = new URLSearchParams(query);
+      params.forEach((val, col) => {
+        if (['select', 'order', 'limit', 'on_conflict'].includes(col)) return;
+        const m = val.match(/^(eq|neq)\.(.*)$/);
+        if (!m) return;
+        out = out.filter(r => (String(r[col]) === m[2]) === (m[1] === 'eq'));
+      });
+      const ord = params.get('order');
+      if (ord) {
+        const [c, dir] = ord.split('.');
+        out = [...out].sort((a, b) => (a[c] > b[c] ? 1 : a[c] < b[c] ? -1 : 0) * (dir === 'desc' ? -1 : 1));
+      }
+      const lim = params.get('limit');
+      return lim ? out.slice(0, parseInt(lim, 10)) : out;
+    },
+    select(t, q) { return this.filter(this.rows(t), q); },
+    upsert(t, rows, onConflict) {
+      const cols = onConflict.split(',');
+      const all = this.rows(t);
+      const key = r => cols.map(c => r[c]).join('\u0001');
+      const idx = new Map(all.map((r, i) => [key(r), i]));
+      rows.forEach(r => { const i = idx.get(key(r)); if (i == null) { idx.set(key(r), all.length); all.push({ ...r }); } else all[i] = { ...all[i], ...r }; });
+      this.save(t, all);
+    },
+    insert(t, rows) {
+      const all = this.rows(t);
+      rows.forEach(r => all.push({ id: Date.now() + Math.random(), at: new Date().toISOString(), uploaded_at: new Date().toISOString(), ...r }));
+      this.save(t, all);
+    },
+    remove(t, q) {
+      const del = new Set(this.filter(this.rows(t), q));
+      this.save(t, this.rows(t).filter(r => ![...del].some(d => JSON.stringify(d) === JSON.stringify(r))));
+    }
+  };
+
+  const Store = {
+    async req(method, path, body, extra = {}) {
+      const res = await fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/' + path, {
+        method,
+        // નવી sb_publishable_ key ફક્ત apikey header માં જાય; જૂની anon (JWT) key બંનેમાં
+        headers: { apikey: cfg.key, ...(cfg.key.startsWith('sb_') ? {} : { Authorization: 'Bearer ' + cfg.key }), 'Content-Type': 'application/json', ...extra },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!res.ok) {
+        let msg = 'HTTP ' + res.status;
+        try { const j = await res.json(); msg += ': ' + (j.message || j.hint || JSON.stringify(j)); } catch (e) { /* ignore */ }
+        throw new Error(msg);
+      }
+      return res;
+    },
+    async select(table, query) {
+      if (!isRemote()) return Local.select(table, query);
+      const out = [];
+      const lim = new URLSearchParams(query).get('limit');
+      for (let from = 0; ; from += 1000) {
+        const res = await this.req('GET', `${table}?${query}`, null, lim ? {} : { 'Range-Unit': 'items', Range: `${from}-${from + 999}` });
+        const rows = await res.json();
+        out.push(...rows);
+        if (lim || rows.length < 1000) break;
+      }
+      return out;
+    },
+    async count(table, query) {
+      if (!isRemote()) return Local.select(table, query).length;
+      const res = await this.req('GET', `${table}?${query}&select=part_no`, null, { Prefer: 'count=exact', 'Range-Unit': 'items', Range: '0-0' });
+      const n = (res.headers.get('content-range') || '').split('/')[1];
+      return n && n !== '*' ? parseInt(n, 10) : 0;
+    },
+    async run(op) {
+      if (!isRemote()) {
+        if (op.kind === 'upsert') Local.upsert(op.table, op.rows, op.onConflict);
+        else if (op.kind === 'insert') Local.insert(op.table, op.rows);
+        else if (op.kind === 'remove') Local.remove(op.table, op.query);
+        return;
+      }
+      if (op.kind === 'upsert') {
+        for (let i = 0; i < op.rows.length; i += 500)
+          await this.req('POST', `${op.table}?on_conflict=${op.onConflict}`, op.rows.slice(i, i + 500), { Prefer: 'resolution=merge-duplicates,return=minimal' });
+      } else if (op.kind === 'insert') {
+        await this.req('POST', op.table, op.rows, { Prefer: 'return=minimal' });
+      } else if (op.kind === 'remove') {
+        await this.req('DELETE', `${op.table}?${op.query}`, null, { Prefer: 'return=minimal' });
+      }
+    }
+  };
+
+  // ---- લખવાનું: નિષ્ફળ જાય તો કતારમાં રાખી પછી ફરી મોકલો ----
+  let pending = lsGet('ghar_pending', []);
+  let flushing = false;
+  function setSync(state, text) {
+    const c = document.getElementById('syncChip');
+    const map = { ok: '☁️ સેવ', busy: '⏳ સેવ થાય છે...', err: '❌ સેવ બાકી', local: '💻 ફક્ત આ બ્રાઉઝર' };
+    c.textContent = text || map[state] || state;
+  }
+  function renderPending() {
+    const b = document.getElementById('pendingBanner');
+    if (pending.length) {
+      b.classList.remove('hidden');
+      document.getElementById('pendingText').textContent = `❌ ${pending.length} ફેરફાર હજુ ઓનલાઈન સેવ નથી થયા (ઇન્ટરનેટ તપાસો). આ બ્રાઉઝરમાં સચવાયા છે.`;
+      setSync('err');
+    } else {
+      b.classList.add('hidden');
+      setSync(isRemote() ? 'ok' : 'local');
+    }
+  }
+  async function flushPending(manual) {
+    if (flushing || !pending.length) { renderPending(); return; }
+    flushing = true;
+    setSync('busy');
+    try {
+      while (pending.length) {
+        await Store.run(pending[0]);
+        pending.shift();
+        lsSet('ghar_pending', pending);
+      }
+    } catch (e) {
+      if (manual) showMsg('હજુ સેવ ન થયું: ' + e.message, 'err');
+    } finally {
+      flushing = false;
+      renderPending();
+    }
+  }
+  async function persist(...ops) {
+    pending.push(...ops);
+    lsSet('ghar_pending', pending);
+    await flushPending(false);
+  }
+  function audit(action, epic, detail) {
+    return { kind: 'insert', table: 'audit_log', rows: [{ part_no: appState.part, action, epic: epic || null, detail: detail || null }] };
+  }
+  const nowIso = () => new Date().toISOString();
+
+  // =========================================================================
+  // 2. STATE
+  // =========================================================================
+  let appState = {
+    part: '', partRow: null, rolls: [],
+    meta: { ac: '', part: '' },
+    sections: {}, voters: [],
+    allocs: {},      // EPIC → anchor EPIC / 'SELF'
+    mobiles: {},     // EPIC → મોબાઈલ
+    locks: {},       // lock_id → row
+    familiesBySec: {}, suggestions: {}
+  };
+  let activeSecId = null;
+  let currentView = 'home';
+
+  function rowToVoter(r) {
+    return {
+      uid: r.epic, epic: r.epic, sno: r.sno, secId: String(r.sec_id), secName: r.sec_name,
+      name: r.name || '', relType: r.rel_type || '', relName: r.rel_name || '', house: r.house || '',
+      age: r.age || 0, gender: r.gender || '', status: r.status || 'active',
+      firstRoll: r.first_roll, changedRoll: r.changed_roll, removedRoll: r.removed_roll,
+      prev: r.prev, changedAt: r.changed_at
+    };
+  }
+  function voterToRow(v, part) {
+    return {
+      part_no: part, epic: v.epic, sno: v.sno, sec_id: String(v.secId), sec_name: v.secName,
+      name: v.name, rel_type: v.relType, rel_name: v.relName, house: v.house, age: v.age || null, gender: v.gender,
+      status: v.status || 'active', first_roll: v.firstRoll || null, changed_roll: v.changedRoll || null,
+      removed_roll: v.removedRoll || null, prev: v.prev || null, changed_at: v.changedAt || null, updated_at: nowIso()
+    };
+  }
+  const enc = s => encodeURIComponent(s);
+
+  // =========================================================================
+  // 3. ભાગ ખોલો (સર્વર પરથી બધો ડેટા)
+  // =========================================================================
+  async function openPart(partNo) {
+    partNo = String(partNo || '').trim();
+    if (!partNo) return;
+    setStatus(`⏳ ભાગ ${partNo} ખોલું છું...`);
+    try {
+      const q = `part_no=eq.${enc(partNo)}`;
+      const [parts, voters, allocs, mobs, locks, rolls] = await Promise.all([
+        Store.select('parts', q + '&select=*'),
+        Store.select('voters', q + '&select=*'),
+        Store.select('allocations', q + '&select=*'),
+        Store.select('mobiles', q + '&select=*'),
+        Store.select('locks', q + '&select=*'),
+        Store.select('rolls', q + '&select=*&order=uploaded_at.desc')
+      ]);
+      appState.part = partNo;
+      appState.partRow = parts[0] || null;
+      appState.rolls = rolls;
+      appState.meta = { ac: appState.partRow?.ac || '', part: partNo };
+      appState.sections = appState.partRow?.sections || {};
+      appState.voters = voters.map(rowToVoter);
+      appState.allocs = Object.fromEntries(allocs.map(a => [a.epic, a.anchor_epic]));
+      appState.mobiles = Object.fromEntries(mobs.map(m => [m.epic, m.mobile || '']));
+      appState.locks = Object.fromEntries(locks.map(l => [l.lock_id, l]));
+      // જૂની v2/v3 ફાઈલમાં સાચવેલા મોબાઈલ નંબર (આ બ્રાઉઝરમાં) હોય તો એકવાર ઉમેરી દો
+      migrateOldMobiles();
+      lsSet('ghar_last_part', partNo);
+      document.getElementById('partInput').value = partNo;
+      buildFamilies();
+      setStatus(voters.length ? `✅ ભાગ ${partNo}: ${voters.filter(v => v.status !== 'removed').length} મતદારો` : `ભાગ ${partNo} માટે હજુ યાદી અપલોડ થઈ નથી — PDF અપલોડ કરો.`);
+      showHome();
+    } catch (e) {
+      setStatus('❌ ભાગ ખૂલ્યો નહીં: ' + e.message);
+    }
+  }
+
+  function migrateOldMobiles() {
+    const v3 = lsGet('guj_voter_mobiles_v3', {});
+    const add = [];
+    appState.voters.forEach(v => {
+      const m = v3[v.epic];
+      if (m && m.length >= 10 && !appState.mobiles[v.epic]) { appState.mobiles[v.epic] = m; add.push({ part_no: appState.part, epic: v.epic, mobile: m, updated_at: nowIso() }); }
+    });
+    if (add.length) persist({ kind: 'upsert', table: 'mobiles', rows: add, onConflict: 'part_no,epic' }, audit('mobile_import', null, { count: add.length }));
+  }
+
+  // =========================================================================
+  // 4. PDF અપલોડ: પહેલી વાર / નવી યાદી સાથે જૂની માહિતી મેળવો
+  // =========================================================================
+  function rollLabel(fileName, pubDate) {
+    const f = fileName || '';
+    const type = (f.match(/(DraftRoll|FinalRoll|Supplement[A-Za-z]*|Final|Draft)/i) || [])[1] || 'Roll';
+    const rev = (f.match(/Revision\s*(\d+)/i) || [])[1];
+    return `${type}${rev ? '-Rev' + rev : ''}${pubDate ? ' (' + pubDate + ')' : ''}`;
+  }
+  const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const CHANGE_FIELDS = [['name', 'નામ'], ['relType', 'સંબંધ'], ['relName', 'પિતા/પતિ'], ['house', 'ઘર નં.'], ['secId', 'વિભાગ']];
+
+  async function handlePdfFile(file) {
+    if (!file) return;
+    const progBar = document.getElementById('progressBar');
+    const progFill = document.getElementById('progressFill');
+    progBar.style.display = 'block';
+    let parsed;
+    try {
+      parsed = await parseRollPdf(file, (pct, txt) => { progFill.style.width = pct + '%'; setStatus('⏳ ' + txt); });
+    } catch (e) {
+      setStatus('❌ PDF વાંચી શકાઈ નહીં: ' + e.message);
+      progBar.style.display = 'none';
+      return;
+    }
+    progBar.style.display = 'none';
+    if (!parsed.voters.length) { setStatus('❌ આ PDF માંથી કોઈ મતદાર ન મળ્યા. ECI ની ગુજરાતી મતદારયાદી PDF છે તે તપાસો.'); return; }
+    let part = parsed.meta.part;
+    if (!part) part = (prompt('PDF માંથી ભાગ નંબર ન મળ્યો. ભાગ નંબર લખો:') || '').trim();
+    if (!part) return;
+    if (appState.part && appState.part !== part &&
+        !confirm(`આ PDF ભાગ ${part} ની છે, હાલ ભાગ ${appState.part} ખુલ્લો છે.\nભાગ ${part} માં સેવ કરું?`)) return;
+
+    setStatus('⏳ જૂની માહિતી સાથે મેળવું છું...');
+    try {
+      const summary = await importRoll(part, parsed, file.name);
+      if (!summary) { setStatus('અપલોડ રદ કર્યું.'); return; }
+      await openPart(part);
+      if (summary.first) {
+        showMsg(`✅ ભાગ ${part} ની યાદી સેવ થઈ: ${summary.total} મતદારો, ${Object.keys(parsed.sections).length} વિભાગ.`, 'ok');
+      } else {
+        showMsg(`✅ નવી યાદી (${summary.label}) મેળવાઈ: ${summary.added} નવા, ${summary.removed} કમી, ${summary.changed} માં ફેરફાર. જૂની ફાળવણી, મોબાઈલ અને લોક જળવાયાં છે.`, 'ok');
+        showChanges();
+      }
+    } catch (e) {
+      setStatus('❌ સેવ ન થયું: ' + e.message);
+    }
+  }
+
+  async function importRoll(part, parsed, fileName) {
+    const label = rollLabel(fileName, parsed.meta.pubDate);
+    const existing = (await Store.select('voters', `part_no=eq.${enc(part)}&select=*`)).map(rowToVoter);
+    const oldBy = new Map(existing.map(v => [v.epic, v]));
+    const oldActive = existing.filter(v => v.status !== 'removed').length;
+    const first = existing.length === 0;
+
+    // PDF માં એક જ EPIC બે વાર હોય તો પહેલો રાખો
+    const seen = new Set();
+    const incoming = parsed.voters.filter(v => !seen.has(v.epic) && seen.add(v.epic));
+
+    if (!first && incoming.length < oldActive * 0.5 &&
+        !confirm(`ધ્યાન: જૂની યાદીમાં ${oldActive} મતદારો હતા, આ PDF માં ફક્ત ${incoming.length} છે.\nઆગળ વધશો તો બાકીના "કમી" ગણાશે. શું આ સાચી અને આખી યાદી છે?`)) return null;
+
+    const now = nowIso();
+    let added = 0, changed = 0, removed = 0;
+    const rows = [];
+    const newSet = new Set();
+    incoming.forEach(nv => {
+      newSet.add(nv.epic);
+      const ov = oldBy.get(nv.epic);
+      const v = { ...nv, status: 'active' };
+      if (!ov) {
+        v.firstRoll = label; added++;
+      } else {
+        v.firstRoll = ov.firstRoll; v.prev = ov.prev; v.changedRoll = ov.changedRoll; v.changedAt = ov.changedAt;
+        if (ov.status === 'removed') { v.firstRoll = label; v.prev = { note: 'ફરી ઉમેરાયા', removed_roll: ov.removedRoll }; added++; }
+        else {
+          const diff = {};
+          CHANGE_FIELDS.forEach(([f]) => { if (norm(ov[f]) !== norm(nv[f])) diff[f] = ov[f]; });
+          if (ov.age && nv.age && Math.abs(nv.age - ov.age) > 1) diff.age = ov.age;
+          if (Object.keys(diff).length) { v.prev = diff; v.changedRoll = label; v.changedAt = now; changed++; }
+        }
+      }
+      rows.push(voterToRow(v, part));
+    });
+    existing.forEach(ov => {
+      if (!newSet.has(ov.epic) && ov.status !== 'removed') {
+        removed++;
+        rows.push(voterToRow({ ...ov, status: 'removed', removedRoll: label, changedAt: now }, part));
+      }
+    });
+
+    const partRow = {
+      part_no: part, ac: parsed.meta.ac || null, sections: parsed.sections, roll_label: label,
+      pub_date: parsed.meta.pubDate || null, voter_count: incoming.length, updated_at: now
+    };
+    // મોટો ડેટા: સીધો મોકલો (કતારમાં નહીં) — નિષ્ફળ જાય તો BLO ને તરત ખબર પડે
+    await Store.run({ kind: 'upsert', table: 'voters', rows, onConflict: 'part_no,epic' });
+    await Store.run({ kind: 'upsert', table: 'parts', rows: [partRow], onConflict: 'part_no' });
+    appState.part = part;
+    await persist(
+      { kind: 'insert', table: 'rolls', rows: [{ part_no: part, roll_label: label, file_name: fileName, voter_count: incoming.length, added: first ? incoming.length : added, removed, changed }] },
+      audit('import', null, { label, file: fileName, total: incoming.length, added, removed, changed })
+    );
+    return { first, label, total: incoming.length, added, removed, changed };
+  }
+
+
+  // =========================================================================
+  // 1. GUJARATI VISUAL-TO-LOGICAL UNICODE & ANUSWAR (ં) RECONSTRUCTOR
+  // =========================================================================
+  const COMBINING_MARKS = new Set([
+    '\u0A81', '\u0A82', '\u0A83', '\u0ABC',
+    '\u0ABE', '\u0ABF', '\u0AC0', '\u0AC1', '\u0AC2', '\u0AC3', '\u0AC4',
+    '\u0AC5', '\u0AC7', '\u0AC8', '\u0AC9', '\u0ACB', '\u0ACC', '\u0ACD'
+  ]);
+
+  // ECI PDF ના ફોન્ટમાં જોડાક્ષરના ભાગ (લ્લ, ગ્રા, શ્વિ, ર્ષા...) Unicode વગરના છે; pdf.js તેને " " તરીકે આપે છે
+  // ("વલ્લ ભભાઇ", "અગ્રા વત"). સાચી space ની પહોળાઈ એક ફોન્ટ સાઈઝમાં હંમેશાં એક જ હોય છે
+  // (9pt માં 2.29), એટલે જે પહોળાઈ સૌથી વધુ વાર આવે તે સાચી, બાકીની નાની "space" ખોટી.
+  function markFakeSpaces(items) {
+    const groups = {};
+    items.forEach(it => {
+      if (it.str !== ' ' || !(it.width > 0)) return;
+      const fs = Math.abs(it.transform[0]).toFixed(1);
+      const w = it.width.toFixed(2);
+      (groups[fs] = groups[fs] || {})[w] = ((groups[fs] || {})[w] || 0) + 1;
+    });
+    const mode = {};
+    Object.entries(groups).forEach(([fs, ws]) => {
+      const [w, n] = Object.entries(ws).sort((a, b) => b[1] - a[1])[0];
+      const total = Object.values(ws).reduce((a, b) => a + b, 0);
+      if (n >= 10 && n / total >= 0.5) mode[fs] = parseFloat(w);
+    });
+    items.forEach((it, i) => {
+      if (it.str !== ' ') return;
+      if (!(it.width > 0)) { it._fake = true; return; }
+      const fs = Math.abs(it.transform[0]);
+      const m = mode[fs.toFixed(1)];
+      if (m == null || it.width >= 1.2 * fs || Math.abs(it.width - m) <= 0.15) return;
+      // હ્રસ્વ ઇ (િ) પહેલાંની સાચી space: આગળનો અક્ષર પહોળો હોય (જોડાક્ષરનો સાંકડો ટુકડો નહીં)
+      const next = items[i + 1], prev = items[i - 1];
+      if (next && next.str.startsWith('\u0ABF') && prev && prev.width >= 3.2) return;
+      it._fake = true;
+    });
+  }
+
+  function rebuildLineFromPdfItems(items) {
+    // Separate base glyphs from zero-width/combining marks (including Anuswar \u0A82)
+    const bases = [];
+    const marks = [];
+    items.forEach((it, idx) => {
+      const str = it.str || '';
+      const x0 = it.transform[4];
+      const y0 = it.transform[5];
+      const w = it.width || 0;
+      if (!str) return;
+
+      // Split multi-char strings carefully if needed
+      if (str.length === 1 && COMBINING_MARKS.has(str)) {
+        marks.push({ x0, y0, w, ch: str, idx });
+      } else {
+        bases.push({ x0, x1: x0 + w, w, ch: str, idx, attached: [], fake: !!it._fake });
+      }
+    });
+
+    bases.sort((a, b) => (Math.abs(a.x0 - b.x0) > 0.05 ? a.x0 - b.x0 : a.idx - b.idx));
+
+    // PDF એ જોડાક્ષર પછી મૂકેલા ખોટા " " (markFakeSpaces માં નિશાન કરેલા) કાઢો
+    for (let i = bases.length - 1; i >= 0; i--) if (bases[i].fake) bases.splice(i, 1);
+
+    // Attach each combining mark (ં, ુ, ૂ, ે, ૈ, ો, ૌ, ્) to the base glyph whose right edge [x0, x1] matches mx0
+    marks.forEach(m => {
+      let bestIdx = -1;
+      let bestDist = 999;
+      for (let i = 0; i < bases.length; i++) {
+        const b = bases[i];
+        if (b.ch.trim() === '') continue;
+        if (m.x0 >= b.x0 - 0.5 && m.x0 <= b.x1 + 0.6) {
+          const dist = Math.abs(b.x1 - m.x0);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+      }
+      if (bestIdx === -1) {
+        for (let i = bases.length - 1; i >= 0; i--) {
+          if (bases[i].ch.trim() !== '' && bases[i].x0 <= m.x0 + 1.2) {
+            bestIdx = i;
+            break;
+          }
+        }
+      }
+      if (bestIdx !== -1) {
+        bases[bestIdx].attached.push(m);
+      }
+    });
+
+    let raw = '';
+    bases.forEach(b => {
+      raw += b.ch;
+      if (b.attached.length) {
+        b.attached.sort((a, c) => {
+          // Put Anuswar (\u0A82) & Visarga (\u0A83) AFTER vowel matras/virama
+          const rankA = (a.ch === '\u0A82' || a.ch === '\u0A83') ? 2 : 1;
+          const rankC = (c.ch === '\u0A82' || c.ch === '\u0A83') ? 2 : 1;
+          return rankA !== rankC ? rankA - rankC : a.idx - c.idx;
+        });
+        let lastCh = '';
+        b.attached.forEach(m => {
+          if (m.ch !== lastCh) { // Deduplicate bold double-struck anuswar 'ંં' -> 'ં'
+            raw += m.ch;
+            lastCh = m.ch;
+          }
+        });
+      }
+    });
+
+    return fixGujaratiVisualOrder(raw);
+  }
+
+  function fixGujaratiVisualOrder(text) {
+    // Collapse duplicate anuswar or matras
+    text = text.replace(/\u0A82+/g, '\u0A82');
+    text = text.replace(/([\u0ABE-\u0ACD])\1+/g, '$1');
+
+    // Fix pre-base short-i 'િ' (\u0ABF) stored before consonant cluster
+    const cons = '([\u0A95-\u0AB9\u0AB3](?:\u0ACD[\u0A95-\u0AB9\u0AB3])*)';
+    text = text.replace(new RegExp('\u0ABF' + cons, 'g'), '$1\u0ABF');
+
+    // Fix Reph 'ર્' (\u0AB0\u0ACD) stored after the consonant+matra it sits on (e.g. અજુર્ન -> અર્જુન, પાકર્ -> પાર્ક)
+    const syllable = '([\u0A95-\u0AB9\u0AB3](?:\u0ACD[\u0A95-\u0AB9\u0AB3])*[\u0ABE-\u0ACC\u0A82\u0A81\u0A83]*)';
+    text = text.replace(new RegExp(syllable + '([,.\\-\\s]?)\u0AB0\u0ACD', 'g'), '\u0AB0\u0ACD$1$2');
+
+    // Remove stray spaces before matras or anuswar
+    text = text.replace(/\s+([\u0A81-\u0A83\u0ABE-\u0ACD])/g, '$1');
+
+    // Normalize ECI Gujarati field labels
+    text = text.replace(/મ[ૃૂ]ત[દધઘ][ાા]રન[ુૂ]ં\s*નામ/g, 'મતદારનું નામ');
+    text = text.replace(/મ[ુૂ]તદારન[ુૂ]ં\s*નામ/g, 'મતદારનું નામ');
+    text = text.replace(/િપતાન[ુૂ]ં\s*નામ|પિતાન[ુૂ]ં\s*નામ/g, 'પિતાનું નામ');
+    text = text.replace(/પિતન[ુૂ]ં\s*નામ|પતિન[ુૂ]ં\s*નામ/g, 'પતિનું નામ');
+    text = text.replace(/માતાન[ુૂ]ં\s*નામ/g, 'માતાનું નામ');
+    text = text.replace(/ઘર\s*ન[ંમ][બબૈખ][રર]/g, 'ઘર નંબર');
+    text = text.replace(/ઉ[ંમ]મ[રેર]|ઉ[ંમ]મેર/g, 'ઉંમર');
+    text = text.replace(/જા[િી]ત|જાતિ|જોતિ|જાર્તિ/g, 'જાતિ');
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
+  // =========================================================================
+  // 2. CLIENT-SIDE ECI PDF PARSER (3-COLUMN x 10-ROW CARD GRID + SECTION HEADER)
+  // =========================================================================
+  async function parseRollPdf(file, onProgress) {
+    onProgress(2, 'PDF વાંચવાની શરૂઆત...');
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+    const totalPages = pdf.numPages;
+
+    const meta = { ac: '', part: '', pubDate: '' };
+    const sections = {};
+    const voters = [];
+
+    for (let p = 1; p <= totalPages; p++) {
+      onProgress(Math.round((p / totalPages) * 100), `પેજ ${p} / ${totalPages} વાંચું છું...`);
+
+      const page = await pdf.getPage(p);
+      const viewport = page.getViewport({ scale: 1.0 });
+      const tc = await page.getTextContent();
+      const items = tc.items;
+      markFakeSpaces(items);
+
+      // Page 1: Extract AC, Part No & Master List of Societies/Sections
+      if (p === 1) {
+        const lines = groupItemsIntoLines(items, 3.0);
+        lines.forEach(ln => {
+          const fullTxt = rebuildLineFromPdfItems(ln);
+          if (fullTxt.includes('વિધાનસભા મત વિભાગનો નંબર') && fullTxt.includes(':')) {
+            const m = fullTxt.match(/:\s*(.+?)(?=ભાગ|$)/);
+            if (m) meta.ac = m[1].trim();
+          }
+          if (fullTxt.includes('ભાગ નંબર')) {
+            const m = fullTxt.match(/ભાગ નંબર\s*:\s*(\d+)/);
+            if (m) meta.part = m[1].trim();
+          }
+          const leftItems = ln.filter(it => it.transform[4] < viewport.width * 0.43);
+          if (leftItems.length) {
+            let ltxt = rebuildLineFromPdfItems(leftItems).replace(/^[|\[\(]+/, '').trim();
+            const sm = ltxt.match(/^(\d+)\s*[-–]\s*(.+)$/);
+            if (sm && parseInt(sm[1]) <= 35 && !ltxt.includes('01-01-') && !ltxt.includes('27-11-') && !ltxt.includes('રૂમ')) {
+              sections[sm[1]] = `${sm[1]}-${sm[2].trim()}`;
+            }
+          }
+        });
+        continue;
+      }
+
+      if (p === 2) continue; // Map / Polling station photo page
+
+      // પ્રસિદ્ધિની તારીખ (footer) — યાદીની ઓળખ માટે
+      if (!meta.pubDate) {
+        const all = items.map(it => it.str).join('');
+        const dm = all.match(/તારીખ\s*-\s*(\d{2}-\d{2}-\d{4})/) || all.match(/(\d{2}-\d{2}-\d{4})(?![\s\S]*\d{2}-\d{2}-\d{4})/);
+        if (dm) meta.pubDate = dm[1];
+      }
+
+      // Extract Section Header at top of voter page (y > viewport.height - 42)
+      const hdrItems = items.filter(it => it.transform[5] > viewport.height - 42);
+      const hdrTxt = rebuildLineFromPdfItems(hdrItems);
+      const secMatch = hdrTxt.match(/વિભાગનો\s*નંબર\s*અને\s*નામ\s*(\d+)\s*[-–]\s*(.+)$/);
+      if (!secMatch) continue; // Skip summary last page
+
+      const currentSecId = secMatch[1];
+      const currentSecName = sections[currentSecId] || `${currentSecId}-${secMatch[2].trim()}`;
+      if (!sections[currentSecId]) sections[currentSecId] = currentSecName;
+
+      // Parse 3 columns x 10 rows of voter boxes
+      const colWidth = viewport.width / 3;
+      const topStart = viewport.height - 36;
+      const rowHeight = (topStart - 16) / 10;
+
+      for (let r = 0; r < 10; r++) {
+        const yTop = topStart - r * rowHeight;
+        const yBot = yTop - rowHeight;
+        for (let c = 0; c < 3; c++) {
+          const xMin = c * colWidth;
+          const xMax = (c + 1) * colWidth;
+          const boxItems = items.filter(it => {
+            const x = it.transform[4];
+            const y = it.transform[5];
+            return x >= xMin && x < xMax && y >= yBot && y < yTop;
+          });
+          if (boxItems.length < 6) continue;
+
+          const blines = groupItemsIntoLines(boxItems, 3.0);
+          let sno = '';
+          let epic = '';
+          const bodyParts = [];
+
+          blines.forEach((bln, li) => {
+            if (li === 0) {
+              const midX = xMin + colWidth * 0.58;
+              const sStr = bln.filter(it => it.transform[4] < midX).map(it => it.str).join('').trim();
+              const eStr = bln.filter(it => it.transform[4] >= midX).map(it => it.str).join('').trim();
+              const sm = sStr.match(/(\d+)/);
+              if (sm) sno = sm[1];
+              const em = eStr.match(/([A-Z0-9\/]{8,18})/);
+              if (em) epic = em[1];
+            } else {
+              // 'ફોટો ઉપલબ્ધ' 7pt ફોન્ટમાં છે — x પરથી કાપવાને બદલે ફોન્ટ સાઈઝથી કાઢો
+              // (નહીં તો લાંબાં નામનો છેલ્લો ભાગ કપાઈ જાય: "ભટ્ટ" → "ભ")
+              const mainItems = bln.filter(it => Math.abs(it.transform[0]) >= 8);
+              if (mainItems.length) {
+                const lineStr = rebuildLineFromPdfItems(mainItems);
+                if (lineStr && !lineStr.includes('ફોટો')) {
+                  bodyParts.push(lineStr);
+                }
+              }
+            }
+          });
+
+          const fullBox = bodyParts.join(' ');
+          const nameM = fullBox.match(/મતદારનું\s*નામ\s*[:;]?\s*(.+?)(?=(?:પિતાનું|પતિનું|માતાનું)\s*નામ|અન્ય\s*[:;]|ઘર\s*નંબર|$)/);
+          const relM = fullBox.match(/(પિતાનું|પતિનું|માતાનું)\s*નામ\s*[:;]?\s*(.+?)(?=ઘર\s*નંબર|ઉંમર|$)/) ||
+                       fullBox.match(/(અન્ય)\s*[:;]\s*(.+?)(?=ઘર\s*નંબર|ઉંમર|$)/);
+          const houseM = fullBox.match(/ઘર\s*નંબર\s*[:;]?\s*(.+?)(?=ઉંમર|જાતિ|$)/);
+          const ageM = fullBox.match(/ઉંમર\s*[:;]?\s*(\d{1,3})/);
+          const genM = fullBox.match(/જાતિ\s*[:;]?\s*(પુરુષ|સ્ત્રી|અન્ય)/);
+
+          const name = nameM ? nameM[1].trim() : '';
+          const relType = relM ? relM[1].trim() : 'પિતાનું';
+          const relName = relM ? relM[2].trim() : '';
+          const house = houseM ? houseM[1].trim() : '';
+          const age = ageM ? parseInt(ageM[1], 10) : 0;
+          const gender = genM ? genM[1].trim() : (relType === 'પતિનું' ? 'સ્ત્રી' : 'પુરુષ');
+
+          if (sno && (name || epic)) {
+            voters.push({
+              uid: epic || `NOEPIC_${meta.part || 'P'}_${sno}`,   // EPIC = કાયમી ઓળખ
+              epic: epic || `NOEPIC_${meta.part || 'P'}_${sno}`,
+              sno: parseInt(sno, 10),
+              secId: currentSecId,
+              secName: currentSecName,
+              name,
+              relType,
+              relName,
+              house,
+              age,
+              gender
+            });
+          }
+        }
+      }
+    }
+
+    meta.ac = (meta.ac || '').replace(/\s+([\u0A95-\u0AB9][\u0A81-\u0A83\u0ABE-\u0ACD]*)$/, '$1');
+    return { meta, sections, voters };
+  }
+
+  function groupItemsIntoLines(items, yTol) {
+    const sorted = [...items].sort((a, b) => {
+      const dy = b.transform[5] - a.transform[5];
+      return Math.abs(dy) > yTol ? dy : a.transform[4] - b.transform[4];
+    });
+    const lines = [];
+    sorted.forEach(it => {
+      if (!lines.length || Math.abs(lines[lines.length - 1][0].transform[5] - it.transform[5]) > yTol) {
+        lines.push([it]);
+      } else {
+        lines[lines.length - 1].push(it);
+      }
+    });
+    return lines;
+  }
+
+
+  const GDIG = '૦૧૨૩૪૫૬૭૮૯';
+  function toAsciiDigits(s) { return (s || '').replace(/[૦-૯]/g, d => String(GDIG.indexOf(d))); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // અક્ષરોનું "હાડપિંજર": માત્રા/અનુસ્વાર/હલંત કાઢી, સરખા દેખાતા અક્ષર એક કરો
+  function skel(s) {
+    return toAsciiDigits(s || '')
+      .replace(/[\s.,\-\/'"()]/g, '')
+      .replace(/[ઁ-ઃ઼-્]/g, '')
+      .replace(/ધ/g, 'ઘ').replace(/ળ/g, 'ડ').replace(/ષ/g, 'શ').replace(/ઈ/g, 'ઇ').replace(/ઊ/g, 'ઉ');
+  }
+
+  function stripHon(tok) {
+    const t = (tok || '').trim();
+    const m = t.match(/^(.{2,}?)(ભાઈ|ભાઇ|બહેન|બેન|કુમાર|લાલ|ભા|બા)$/);
+    return m ? m[1] : t;
+  }
+  function tokens(s) { return (s || '').replace(/[,.]/g, ' ').trim().split(/\s+/).filter(Boolean); }
+  function firstKey(s) { const t = tokens(s); return t.length ? skel(stripHon(t[0])) : ''; }
+  function surnameKey(s) { const t = tokens(s); return t.length >= 2 ? skel(t[t.length - 1]) : ''; }
+
+  function lev(a, b) {
+    if (a === b) return 0;
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return dp[a.length][b.length];
+  }
+  function sim(a, b) { return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 4 && lev(a, b) <= 1)); }
+
+  function voterSurname(v) { return surnameKey(v.name) || surnameKey(v.relName); }
+  function relSurname(v) { return surnameKey(v.relName) || voterSurname(v); }
+
+  // ઘર નંબર → સ્થિર કી. "01","1","001" → "N:1"; "34 B","34બી" → "N:34B"; "412-ક્" → "N:412ક";
+  // "472-1" → "N:472" (એક જ મકાનનો પેટા ભાગ; અટક મુજબ પછી અલગ પડશે); "૫૮૧" → "N:581"
+  const SUFFIX = { 'એ': 'A', 'અ': 'A', 'a': 'A', 'A': 'A', 'બી': 'B', 'બ': 'B', 'b': 'B', 'B': 'B', 'સી': 'C', 'c': 'C', 'C': 'C', 'ડી': 'D', 'd': 'D', 'D': 'D', 'કે': 'ક' };
+  function houseKey(h) {
+    let s = toAsciiDigits(h).replace(/્/g, '').trim();
+    if (!s) return '';
+    const m = s.match(/^0*(\d+)\s*(?:[-\/]?\s*(બી|સી|ડી|જી|કે|એ|અ|બ|ક|ખ|ગ|ચ|[A-Da-d])(?![઀-૿]))?/);
+    if (m) {
+      if (m[1] === '' || /^0+$/.test(m[0].trim())) return '';
+      const n = String(parseInt(m[1], 10));
+      if (n === '0') return '';
+      const suf = m[2] ? (SUFFIX[m[2]] || m[2]) : '';
+      return 'N:' + n + suf;
+    }
+    const bl = s.match(/બ્?લ\s*[ૉો]?\s*ક\s*(?:નં|નો)?\.?\s*-?\s*(\d+)/);
+    if (bl) return 'N:BL' + parseInt(bl[1], 10);
+    // ફક્ત નામવાળું મકાન (પિતૃ કૃપા, અંબિકા જ્વેલર્સ...) — સોસાયટીનું સામાન્ય નામ કાઢી નાખો
+    let t = s
+      .replace(/(જુ|જૂ)ન[ાુૂં]*\s*સુભા[ષશસ]\s*(નગર)?/g, '')
+      .replace(/(ઓલ્ડ|ન્યૂ|ન્યુ)\s*સુભા[ષશસ]\s*(નગર)?/g, '')
+      .replace(/સુભા[ષશસ]\s*નગર/g, '')
+      .replace(/અર્જુન\s*પાર્ક(\s*-\s*\d)?/g, '')
+      .replace(/શેરી\s*નં\.?|મ[ેે]?ઈન\s*રોડ|મઈન\s*રોડ|પટેલ\s*ચોક|પ્લૉટ\s*નો\.?|મકાન\s*સામે/g, '')
+      .replace(/\d+/g, '');
+    t = skel(t);
+    return t.length >= 2 ? 'T:' + t : '';
+  }
+
+  function famSortKey(f) {
+    const n = (f.houseKey || '').match(/^N:(\d+)/);
+    return n ? parseInt(n[1], 10) : 1e9 + Math.min(...f.members.map(m => m.sno));
+  }
+
+  // બે મતદાર એક જ પરિવારના? (એક જ ઘરમાં હોય ત્યારે વપરાય)
+  function relatedInHouse(a, b) {
+    if (sim(voterSurname(a), voterSurname(b))) return true;
+    const af = firstKey(a.name), bf = firstKey(b.name);
+    if (sim(firstKey(a.relName), bf) || sim(firstKey(b.relName), af)) return true;
+    return false;
+  }
+  // ઘર નંબર વગરના બે મતદાર: અટક + સંબંધ બંને જોઈએ
+  function relatedStrict(a, b) {
+    const af = firstKey(a.name), bf = firstKey(b.name);
+    const link = sim(firstKey(a.relName), bf) || sim(firstKey(b.relName), af) ||
+      (sim(firstKey(a.relName), firstKey(b.relName)) && a.relType === 'પિતાનું' && b.relType === 'પિતાનું');
+    return link && sim(voterSurname(a), voterSurname(b));
+  }
+
+  function components(list, linkFn) {
+    const parent = list.map((_, i) => i);
+    const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++)
+        if (linkFn(list[i], list[j])) parent[find(i)] = find(j);
+    const groups = {};
+    list.forEach((v, i) => { (groups[find(i)] = groups[find(i)] || []).push(v); });
+    return Object.values(groups);
+  }
+
+  function clusterSocietyVoters(secId, list) {
+    const byKey = {};
+    const noHouse = [];
+    list.forEach(v => {
+      v.houseKey = houseKey(v.house);
+      if (v.houseKey) (byKey[v.houseKey] = byKey[v.houseKey] || []).push(v);
+      else noHouse.push(v);
+    });
+
+    const families = [];
+    const usedIds = {};
+    const mkId = (hk, members) => {
+      const head = members.find(m => m.gender === 'પુરુષ') || members[0];
+      let id = `${secId}|${hk || 'NH'}|${voterSurname(head) || head.uid}`;
+      if (usedIds[id]) id += '#' + (++usedIds[id]); else usedIds[id] = 1;
+      return id;
+    };
+
+    Object.entries(byKey).forEach(([hk, members]) => {
+      components(members, relatedInHouse).forEach(grp => {
+        families.push({ id: mkId(hk, grp), secId, houseKey: hk, house: grp[0].house, headName: grp[0].name, members: grp, isUnmatched: false });
+      });
+    });
+
+    components(noHouse, relatedStrict).forEach(grp => {
+      families.push({
+        id: mkId('', grp), secId, houseKey: '', house: grp[0].house || 'નથી', headName: grp[0].name,
+        members: grp, isUnmatched: grp.length < 2, noHouse: true
+      });
+    });
+    return families;
+  }
+
+  // -------------------------------------------------------------------------
+  // સૂચન: દરેક મતદાર માટે બીજા પરિવારમાં પિતા / પતિ / પત્ની / સંતાન શોધો
+  // -------------------------------------------------------------------------
+  function computeSuggestions(families) {
+    const famOf = new Map();
+    families.forEach(f => f.members.forEach(m => famOf.set(m, f)));
+    const voters = appState.voters.filter(v => v.status !== 'removed').map(v => ({
+      v, first: firstKey(v.name), relFirst: firstKey(v.relName), sur: voterSurname(v), relSur: relSurname(v)
+    }));
+    const byFirst = {};
+    voters.forEach(x => { if (x.first) (byFirst[x.first] = byFirst[x.first] || []).push(x); });
+    const byRelFirst = {};
+    voters.forEach(x => { if (x.relFirst) (byRelFirst[x.relFirst] = byRelFirst[x.relFirst] || []).push(x); });
+    const near = (map, key) => {
+      if (!key) return [];
+      if (key.length < 3) return map[key] || [];
+      return Object.keys(map).filter(k => sim(k, key)).flatMap(k => map[k]);
+    };
+
+    appState.suggestions = {};
+    voters.forEach(x => {
+      const v = x.v, myFam = famOf.get(v);
+      if (!myFam || myFam.locked) return;
+      const out = new Map();
+      const add = (m, reason, score) => {
+        const f = famOf.get(m.v);
+        if (!f || f === myFam || f.locked) return;
+        const prev = out.get(f);
+        if (!prev || prev.score < score) out.set(f, { famId: f.id, score, reason, via: m.v });
+      };
+      // મારા પિતા/પતિ કોણ?
+      near(byFirst, x.relFirst).forEach(m => {
+        if (m.v === v || m.v.gender !== 'પુરુષ' || !sim(m.sur, x.relSur)) return;
+        const d = m.v.age - v.age;
+        if (v.relType === 'પતિનું' && Math.abs(d) <= 25) add(m, 'પતિ', 3 + (m.v.secId === v.secId ? 1 : 0));
+        else if (v.relType !== 'પતિનું' && d >= 14) add(m, 'પિતા', 3 + (m.v.secId === v.secId ? 1 : 0));
+      });
+      // મારી પત્ની / મારાં સંતાન કોણ?
+      if (v.gender === 'પુરુષ') near(byRelFirst, x.first).forEach(m => {
+        if (m.v === v || !sim(m.relSur, x.sur)) return;
+        const d = v.age - m.v.age;
+        if (m.v.relType === 'પતિનું' && Math.abs(d) <= 25) add(m, 'પત્ની', 3 + (m.v.secId === v.secId ? 1 : 0));
+        else if (m.v.relType !== 'પતિનું' && d >= 14) add(m, 'સંતાન', 2 + (m.v.secId === v.secId ? 1 : 0));
+      });
+      const list = [...out.values()].sort((a, b) => b.score - a.score).slice(0, 3);
+      if (list.length) appState.suggestions[v.uid] = list;
+    });
+  }
+
+  function findFamily(famId) {
+    for (const arr of Object.values(appState.familiesBySec)) {
+      const f = arr.find(x => x.id === famId);
+      if (f) return f;
+    }
+    return null;
+  }
+
+
+  // =========================================================================
+  // 6. પરિવાર બનાવો: (1) લોક થયેલાં ઘર જેમ છે તેમ (2) બાકીના આપોઆપ
+  //    (3) BLO ની ફાળવણી (EPIC → જે સભ્યના ઘરમાં મૂક્યા તેનો EPIC)
+  // =========================================================================
+  function buildFamilies() {
+    const byEpic = new Map(appState.voters.map(v => [v.epic, v]));
+    const families = [];
+    const inLocked = new Set();
+
+    Object.values(appState.locks).filter(l => l.locked).forEach(l => {
+      const members = [], missing = [];
+      (l.member_epics || []).forEach(e => {
+        const v = byEpic.get(e);
+        if (v && v.status !== 'removed' && !inLocked.has(e)) { members.push(v); inLocked.add(e); }
+        else if (!v || v.status === 'removed') missing.push(v || { epic: e, name: e, sno: '?' });
+      });
+      if (!members.length) return;
+      const lockedAt = new Date(l.locked_at).getTime();
+      const changedMembers = members.filter(m => m.changedAt && new Date(m.changedAt).getTime() > lockedAt);
+      families.push({
+        id: 'L|' + l.lock_id, locked: true, lock: l, members, missing, changedMembers,
+        review: missing.length > 0 || changedMembers.length > 0,
+        houseKey: houseKey(members[0].house), house: members[0].house, isUnmatched: false
+      });
+    });
+
+    const rest = appState.voters.filter(v => v.status !== 'removed' && !inLocked.has(v.epic));
+    const secIds = [...new Set([...Object.keys(appState.sections), ...rest.map(v => v.secId)])];
+    secIds.forEach(secId => families.push(...clusterSocietyVoters(secId, rest.filter(v => v.secId === secId))));
+
+    // BLO ની ફાળવણી
+    const famOf = new Map();
+    families.forEach(f => f.members.forEach(m => famOf.set(m.epic, f)));
+    const take = v => { const f = famOf.get(v.epic); if (f) f.members = f.members.filter(m => m !== v); };
+    const allocEntries = Object.entries(appState.allocs).filter(([e]) => byEpic.has(e) && !inLocked.has(e) && byEpic.get(e).status !== 'removed');
+    allocEntries.filter(([, a]) => a === 'SELF').forEach(([e]) => {
+      const v = byEpic.get(e), cur = famOf.get(e);
+      if (cur && cur.members.length === 1) { cur.isUnmatched = false; cur.manual = true; return; }
+      take(v);
+      const nf = { id: 'S|' + e, secId: v.secId, houseKey: '', house: v.house, members: [v], isUnmatched: false, manual: true };
+      families.push(nf); famOf.set(e, nf);
+    });
+    const resolve = e => {
+      let a = appState.allocs[e], n = 0;
+      while (a && a !== 'SELF' && appState.allocs[a] && appState.allocs[a] !== 'SELF' && !inLocked.has(a) && n++ < 10) a = appState.allocs[a];
+      return a;
+    };
+    allocEntries.filter(([, a]) => a !== 'SELF').forEach(([e]) => {
+      const tf = famOf.get(resolve(e)), v = byEpic.get(e), cur = famOf.get(e);
+      if (!tf || tf === cur || tf.locked) return;
+      take(v); tf.members.push(v); tf.isUnmatched = false; famOf.set(e, tf);
+    });
+
+    const fams = families.filter(f => f.members.length);
+    fams.forEach(f => {
+      f.members.sort((a, b) => (b.age || 0) - (a.age || 0) || a.sno - b.sno);
+      const head = f.members.find(m => m.gender === 'પુરુષ') || f.members[0];
+      f.head = head; f.headName = head.name; f.secId = head.secId;
+      // ઘર નંબર: સભ્યોમાં સૌથી વધુ વાર આવતો (ઘર નંબર વગરનો મોભી હોય તો પણ "0" ન દેખાય)
+      const cnt = {};
+      f.members.forEach(m => { const k = houseKey(m.house); if (k) (cnt[k] = cnt[k] || []).push(m); });
+      const best = Object.values(cnt).sort((a, b) => b.length - a.length)[0];
+      if (best) { f.houseKey = f.houseKey || houseKey(best[0].house); f.house = best[0].house; }
+      else f.house = head.house;
+      if (!f.locked && f.members.length > 1) f.isUnmatched = false;
+    });
+    appState.familiesBySec = {};
+    fams.forEach(f => (appState.familiesBySec[f.secId] = appState.familiesBySec[f.secId] || []).push(f));
+    Object.values(appState.familiesBySec).forEach(arr => arr.sort((a, b) => famSortKey(a) - famSortKey(b)));
+    computeSuggestions(fams);
+    updateTopStats();
+  }
+
+  function allFamilies() { return Object.values(appState.familiesBySec).flat(); }
+  function famOfEpic(epic) { return allFamilies().find(f => f.members.some(m => m.epic === epic)); }
+
+  // =========================================================================
+  // 7. ક્રિયાઓ: ખસેડો, રદ, મોબાઈલ, લોક/અનલોક
+  // =========================================================================
+  function moveMember(epic, famId) {
+    let anchor = 'SELF';
+    if (famId !== 'SELF') {
+      const f = findFamily(famId);
+      if (!f) return;
+      if (f.locked) { alert('આ ઘર લોક છે. પહેલાં અનલોક કરો.'); return; }
+      const a = f.members.find(m => m.epic !== epic);
+      if (!a) return;
+      anchor = a.epic;
+    }
+    const v = appState.voters.find(x => x.epic === epic);
+    appState.allocs[epic] = anchor;
+    closeModal();
+    persist(
+      { kind: 'upsert', table: 'allocations', rows: [{ part_no: appState.part, epic, anchor_epic: anchor, updated_at: nowIso() }], onConflict: 'part_no,epic' },
+      audit('allocate', epic, { name: v?.name, to: anchor })
+    );
+    rerender();
+  }
+
+  function undoAlloc(epic) {
+    delete appState.allocs[epic];
+    persist(
+      { kind: 'remove', table: 'allocations', query: `part_no=eq.${enc(appState.part)}&epic=eq.${enc(epic)}` },
+      audit('undo_allocate', epic, null)
+    );
+    rerender();
+  }
+
+  function acceptAllTopSuggestions() {
+    const singles = (appState.familiesBySec[activeSecId] || []).filter(f => f.isUnmatched).flatMap(f => f.members);
+    const todo = [];
+    singles.forEach(m => { const s = (appState.suggestions[m.uid] || [])[0]; if (s && !appState.allocs[m.epic]) todo.push([m, s]); });
+    if (!todo.length) { alert('સાઇડબારમાં સૂચનવાળો કોઈ સભ્ય નથી.'); return; }
+    if (!confirm(`${todo.length} સભ્યોને તેમના પહેલા સૂચન મુજબના ઘરમાં ખસેડવા છે? (પછી ↩ થી રદ થઈ શકે)`)) return;
+    const rows = [], logs = [];
+    todo.forEach(([m, s]) => {
+      const f = findFamily(s.famId);
+      const a = f && f.members.find(x => x.epic !== m.epic);
+      if (!a) return;
+      appState.allocs[m.epic] = a.epic;
+      rows.push({ part_no: appState.part, epic: m.epic, anchor_epic: a.epic, updated_at: nowIso() });
+      logs.push(audit('allocate', m.epic, { name: m.name, to: a.epic, auto: true }));
+    });
+    persist({ kind: 'upsert', table: 'allocations', rows, onConflict: 'part_no,epic' }, ...logs);
+    rerender();
+  }
+
+  function saveMobile(epic, inputEl) {
+    const val = (inputEl.value || '').replace(/\D/g, '').slice(0, 10);
+    inputEl.value = val;
+    if ((appState.mobiles[epic] || '') === val) return;
+    if (val && val.length !== 10) { inputEl.classList.remove('saved'); inputEl.title = '10 અંક જોઈએ'; return; }
+    appState.mobiles[epic] = val;
+    inputEl.classList.toggle('saved', val.length === 10);
+    persist({ kind: 'upsert', table: 'mobiles', rows: [{ part_no: appState.part, epic, mobile: val, updated_at: nowIso() }], onConflict: 'part_no,epic' });
+    updateTopStats();
+  }
+
+  function copyFirstMobileToAll(famId) {
+    const fam = findFamily(famId);
+    if (!fam) return;
+    const first = fam.members.map(m => appState.mobiles[m.epic]).find(x => x && x.length === 10);
+    if (!first) { alert('પહેલાં ઘરના કોઈ એક સભ્યનો મોબાઈલ નંબર લખો!'); return; }
+    const rows = [];
+    fam.members.forEach(m => { if (!appState.mobiles[m.epic]) { appState.mobiles[m.epic] = first; rows.push({ part_no: appState.part, epic: m.epic, mobile: first, updated_at: nowIso() }); } });
+    if (rows.length) persist({ kind: 'upsert', table: 'mobiles', rows, onConflict: 'part_no,epic' });
+    rerender();
+  }
+
+  function lockFamily(famId) {
+    const f = findFamily(famId);
+    if (!f) return;
+    const lockId = f.locked ? f.lock.lock_id : f.head.epic;
+    const row = {
+      part_no: appState.part, lock_id: lockId, member_epics: f.members.map(m => m.epic),
+      locked: true, locked_at: nowIso(), unlocked_at: null, unlock_reason: null
+    };
+    appState.locks[lockId] = row;
+    persist({ kind: 'upsert', table: 'locks', rows: [row], onConflict: 'part_no,lock_id' },
+      audit(f.locked ? 'relock_reviewed' : 'lock', lockId, { house: f.house, head: f.headName, members: row.member_epics }));
+    rerender();
+  }
+
+  function unlockFamily(famId) {
+    const f = findFamily(famId);
+    if (!f || !f.locked) return;
+    const reason = (prompt(`ઘર ${f.house} (${f.headName}) અનલોક કરવાનું કારણ લખો:`) || '').trim();
+    if (!reason) { alert('કારણ લખ્યા વગર અનલોક નહીં થાય.'); return; }
+    const row = { ...f.lock, locked: false, unlocked_at: nowIso(), unlock_reason: reason };
+    appState.locks[row.lock_id] = row;
+    persist({ kind: 'upsert', table: 'locks', rows: [row], onConflict: 'part_no,lock_id' },
+      audit('unlock', row.lock_id, { house: f.house, head: f.headName, reason }));
+    rerender();
+  }
+
+  function lockAllInSociety() {
+    const open = (appState.familiesBySec[activeSecId] || []).filter(f => !f.locked && !f.isUnmatched && !suggestionsFor(f).length);
+    if (!open.length) { alert('લોક કરવા જેવું કોઈ ઘર બાકી નથી (સૂચનવાળાં ઘર પહેલાં ચકાસો).'); return; }
+    if (!confirm(`સૂચન વગરનાં ${open.length} ઘર એક સાથે ફાઈનલ (લોક) કરવાં છે?`)) return;
+    const rows = [], logs = [];
+    open.forEach(f => {
+      const row = { part_no: appState.part, lock_id: f.head.epic, member_epics: f.members.map(m => m.epic), locked: true, locked_at: nowIso(), unlocked_at: null, unlock_reason: null };
+      appState.locks[row.lock_id] = row; rows.push(row);
+      logs.push(audit('lock', row.lock_id, { house: f.house, head: f.headName, members: row.member_epics, bulk: true }));
+    });
+    persist({ kind: 'upsert', table: 'locks', rows, onConflict: 'part_no,lock_id' }, ...logs);
+    rerender();
+  }
+
+  function suggestionsFor(f) {
+    return f.members.filter(m => appState.suggestions[m.uid] && !appState.allocs[m.epic]);
+  }
+
+  function rerender() {
+    buildFamilies();
+    if (currentView === 'society') renderActiveSociety();
+    else if (currentView === 'home') renderHome();
+    else if (currentView === 'changes') renderChanges();
+  }
+
+  // =========================================================================
+  // 8. સ્ક્રીન
+  // =========================================================================
+  function setStatus(t) { document.getElementById('statusText').textContent = t; }
+  function showMsg(t, kind) {
+    const b = document.getElementById('msgBanner');
+    b.className = 'banner ' + (kind || 'ok');
+    document.getElementById('msgText').textContent = t;
+  }
+  function hideMsg() { document.getElementById('msgBanner').className = 'banner hidden'; }
+
+  function setView(name) {
+    currentView = name;
+    const hasData = Object.keys(appState.familiesBySec).length > 0;
+    const target = name === 'home' && !hasData ? 'landing' : name + 'View';
+    ['landing', 'homeView', 'societyView', 'changesView', 'adminView'].forEach(id =>
+      document.getElementById(id).classList.toggle('hidden', id !== target));
+    window.scrollTo({ top: 0 });
+  }
+
+  function updateTopStats() {
+    const fams = allFamilies();
+    const active = appState.voters.filter(v => v.status !== 'removed');
+    const $ = id => document.getElementById(id);
+    $('statPart').textContent = appState.part ? `${appState.meta.ac ? appState.meta.ac.split('-')[0].trim() + ' / ' : ''}ભાગ ${appState.part}` : '-';
+    $('statVoters').textContent = active.length;
+    $('statFam').textContent = fams.filter(f => !f.isUnmatched).length;
+    $('statLock').textContent = fams.filter(f => f.locked).length;
+    $('statUn').textContent = fams.filter(f => f.isUnmatched).length;
+    $('statSug').textContent = fams.reduce((n, f) => n + (f.locked ? 0 : suggestionsFor(f).length), 0);
+    $('statMob').textContent = active.filter(v => (appState.mobiles[v.epic] || '').length === 10).length;
+  }
+
+  function showHome() { activeSecId = null; setView('home'); renderHome(); }
+
+  function ringSvg(pct, size, stroke, color) {
+    const r = 50 - stroke / 2, c = 2 * Math.PI * r;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#ecebe5" stroke-width="${stroke}"/>
+      ${pct > 0 ? `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${(c * pct / 100).toFixed(1)} ${c.toFixed(1)}"/>` : ''}</svg>`;
+  }
+  function renderHome() {
+    if (currentView === 'home') setView('home');
+    const grid = document.getElementById('societyGrid');
+    const secIds = Object.keys(appState.familiesBySec).sort((a, b) => parseInt(a) - parseInt(b));
+    if (!secIds.length) { grid.innerHTML = ''; return; }
+    const all = allFamilies(), valid = all.filter(f => !f.isUnmatched), locked = all.filter(f => f.locked).length;
+    const pct = valid.length ? Math.round(locked * 100 / valid.length) : 0;
+    document.getElementById('partRing').innerHTML = ringSvg(pct, 118, 9, '#12804a') + `<div class="c"><div><b>${pct}%</b><br><span>ઘર ફાઈનલ</span></div></div>`;
+    document.getElementById('homeTitle').textContent = `ભાગ ${appState.part}${appState.meta.ac ? ' · ' + appState.meta.ac : ''}`;
+    document.getElementById('homeSub').textContent = `યાદી: ${appState.partRow?.roll_label || '-'} · ${secIds.length} સોસાયટી / વિભાગ · 🔒 ${locked} / ${valid.length} ઘર ફાઈનલ`;
+    grid.innerHTML = secIds.map(secId => {
+      const fams = appState.familiesBySec[secId] || [];
+      const v = fams.filter(f => !f.isUnmatched);
+      const lk = fams.filter(f => f.locked).length;
+      const unm = fams.filter(f => f.isUnmatched).length;
+      const rv = fams.filter(f => f.review).length;
+      const sug = fams.reduce((n, f) => n + (f.locked ? 0 : suggestionsFor(f).length), 0);
+      const tv = fams.reduce((a, f) => a + f.members.length, 0);
+      const p = v.length ? Math.round(lk * 100 / v.length) : 0;
+      const nm = appState.sections[secId] || `વિભાગ ${secId}`;
+      return `<div class="disc" role="button" tabindex="0" onclick="openSociety('${esc(secId)}')" onkeydown="if(event.key==='Enter')openSociety('${esc(secId)}')" title="${esc(nm)}">
+          ${ringSvg(p, 100, 5, p === 100 ? '#12804a' : '#2b2f7a')}
+          <div class="in">
+            <span class="no">વિભાગ ${esc(secId)}</span>
+            <span class="nm">${esc(nm.replace(/^\d+\s*-\s*/, ''))}</span>
+            <span class="mt"><b>${v.length}</b> ઘર · <b>${tv}</b> મતદારો<br>🔒 <b>${lk}</b> ફાઈનલ (${p}%)</span>
+            <span>${unm ? `<span class="flag f-un">⚠️ ${unm}</span> ` : ''}${sug ? `<span class="flag f-sug">🔗 ${sug}</span> ` : ''}${rv ? `<span class="flag f-rv">❗ ${rv}</span>` : ''}</span>
+            <button class="btn btn-sm b-line pdf" onclick="event.stopPropagation(); downloadSocietyPDF('${esc(secId)}')">📥 PDF</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function openSociety(secId) {
+    activeSecId = secId;
+    setView('society');
+    document.getElementById('activeSocTitle').textContent = appState.sections[secId] || `વિભાગ ${secId}`;
+    document.getElementById('searchInput').value = '';
+    renderActiveSociety();
+  }
+
+  function houseLabel(f) {
+    if (f.locked) return f.houseKey ? f.house : 'ઘર નં. નથી';
+    if (f.noHouse || !f.houseKey) return f.manual ? 'અલગ ઘર' : 'ઘર નં. નથી';
+    return f.house;
+  }
+  function famShort(f) { return `ઘર ${houseLabel(f)} - ${f.headName}`; }
+  const latestLabel = () => appState.partRow?.roll_label;
+
+  function memberTags(m) {
+    let t = '';
+    if (appState.allocs[m.epic]) t += '<span class="tag tag-manual">✋ હાથથી</span>';
+    if (appState.rolls.length > 1 && m.firstRoll === latestLabel()) t += '<span class="tag tag-new">🆕 નવા</span>';
+    if (m.changedRoll && m.prev && !m.prev.note) {
+      const old = Object.entries(m.prev).map(([k, v]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${v}`).join(', ');
+      t += `<span class="tag tag-changed" title="પહેલાં — ${esc(old)}">✏️ બદલાયું</span>`;
+    }
+    return t;
+  }
+
+  function suggestionChips(m, fam) {
+    const list = appState.suggestions[m.uid];
+    if (!list || appState.allocs[m.epic] || fam?.locked) return '';
+    return list.map(s => {
+      const f = findFamily(s.famId);
+      if (!f) return '';
+      return `<div class="sug">🔗 <b>${s.reason}</b>: #${s.via.sno} ${esc(s.via.name)} (${s.via.age}) — ${esc(houseLabel(f))}
+        <button class="btn btn-sm btn-sug" onclick="moveMember('${esc(m.epic)}','${esc(s.famId)}')">ત્યાં ખસેડો</button></div>`;
+    }).join('');
+  }
+
+  function renderActiveSociety() {
+    if (!activeSecId) return;
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const filt = document.getElementById('famFilter').value;
+    const fams = appState.familiesBySec[activeSecId] || [];
+    const valid = fams.filter(f => !f.isUnmatched);
+    const unmatched = fams.filter(f => f.isUnmatched);
+
+    const shown = valid.filter(f => {
+      if (filt === 'sug' && (f.locked || !suggestionsFor(f).length)) return false;
+      if (filt === 'open' && f.locked) return false;
+      if (filt === 'locked' && !f.locked) return false;
+      if (filt === 'review' && !f.review) return false;
+      if (!q) return true;
+      return String(f.house).toLowerCase().includes(q) || f.members.some(m => String(m.house).toLowerCase().includes(q) ||
+        m.name.toLowerCase().includes(q) || m.relName.toLowerCase().includes(q) ||
+        m.epic.toLowerCase().includes(q) || String(m.sno) === q || (appState.mobiles[m.epic] || '').includes(q));
+    });
+
+    const openCount = valid.filter(f => !f.locked).length;
+    document.getElementById('familiesContainer').innerHTML =
+      `<div class="count-line"><span>${shown.length} ઘર બતાવ્યાં · 🔒 ${valid.length - openCount} ફાઈનલ · ${openCount} બાકી</span>
+        <button class="btn btn-sm b-grn" onclick="lockAllInSociety()">🔒 સૂચન વગરનાં બધાં ઘર ફાઈનલ કરો</button></div>` +
+      (shown.length ? shown.map(renderFamilyCard).join('') : `<div class="panel" style="text-align:center;">કોઈ ઘર મળ્યું નથી.</div>`);
+
+    const um = unmatched.flatMap(f => f.members);
+    document.getElementById('unmatchedCount').textContent = um.length;
+    const opts = valid.filter(f => !f.locked).map(f => `<option value="${esc(f.id)}">${esc(famShort(f))}</option>`).join('');
+    document.getElementById('unmatchedList').innerHTML = um.length ? um.map(m => `
+      <div class="unmatched-item">
+        <div class="uname">#${m.sno} - ${esc(m.name)} ${memberTags(m)}</div>
+        <div>${esc(m.relType)}: <b>${esc(m.relName || '-')}</b></div>
+        <div>ઘર નં: <b>${esc(m.house || 'નથી')}</b> | ઉંમર: ${m.age || '-'} (${esc(m.gender)})</div>
+        ${suggestionChips(m)}
+        <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <input type="tel" maxlength="10" class="mob-input" placeholder="મોબાઈલ નં." value="${esc(appState.mobiles[m.epic] || '')}" onchange="saveMobile('${esc(m.epic)}', this)" />
+          <button class="btn btn-primary btn-sm" onclick="toggleAllocPanel('${esc(m.epic)}')">✏️ ઘરમાં ફાળવો</button>
+          <button class="btn btn-secondary btn-sm" onclick="moveMember('${esc(m.epic)}','SELF')">🏠 અલગ ઘર</button>
+        </div>
+        <div class="alloc-panel" id="alloc_${esc(m.epic)}">
+          <select id="sel_${esc(m.epic)}"><option value="">-- ઘર પસંદ કરો --</option>${opts}</select>
+          <button class="btn btn-teal btn-sm" style="width:100%;" onclick="allocateMember('${esc(m.epic)}')">✅ સેવ &amp; ઘરમાં ઉમેરો</button>
+        </div>
+      </div>`).join('') : `<div style="color:#0f766e; font-weight:600;">🎉 તમામ સભ્યો ઘરમાં ગોઠવાઈ ગયા છે!</div>`;
+  }
+
+  function renderFamilyCard(f) {
+    const L = f.locked;
+    const review = f.review ? `<div class="review-box">❗ લોક પછી યાદીમાં ફેરફાર:
+        ${f.missing.map(m => `#${m.sno} ${esc(m.name)} કમી થયા`).join(', ')}
+        ${f.changedMembers.map(m => `#${m.sno} ${esc(m.name)} ની વિગત બદલાઈ`).join(', ')}
+        — ચકાસીને "✔ ચકાસ્યું" દબાવો અથવા અનલોક કરો.</div>` : '';
+    const lockInfo = L ? `<span class="stamp" title="${esc(new Date(f.lock.locked_at).toLocaleString('gu-IN'))}">ફાઈનલ ✓</span>` : '';
+    return `
+      <div class="family-card ${L ? 'locked' : ''} ${f.review ? 'review' : ''}">
+        <div class="family-header">
+          <div class="family-title"><span class="house-pill">ઘર ${esc(houseLabel(f))}</span>
+            <span>મોભી: ${esc(f.headName)} <span class="muted">· ${f.members.length} સભ્યો</span></span> ${lockInfo}</div>
+          <div class="fam-actions">
+            <button class="btn btn-secondary btn-sm" onclick="copyFirstMobileToAll('${esc(f.id)}')">📋 1 નંબર બધામાં</button>
+            <button class="btn btn-secondary btn-sm" onclick="downloadFamilyPDF('${esc(f.id)}')">🧾 ઘર PDF</button>
+            ${L ? (f.review ? `<button class="btn btn-lock btn-sm" onclick="lockFamily('${esc(f.id)}')">✔ ચકાસ્યું</button>` : '') +
+                  `<button class="btn btn-secondary btn-sm" onclick="unlockFamily('${esc(f.id)}')">🔓 અનલોક</button>`
+                : `<button class="btn btn-lock btn-sm" onclick="lockFamily('${esc(f.id)}')">🔒 ફાઈનલ (લોક)</button>`}
+          </div>
+        </div>
+        ${review}
+        <div><table class="member-table">
+          <thead><tr><th>ક્રમ</th><th>મતદારનું નામ</th><th>પિતા / પતિ</th><th>ઘર નં. (યાદી)</th><th>ઉંમર</th><th>EPIC</th><th>📱 મોબાઈલ</th><th></th></tr></thead>
+          <tbody>${f.members.map(m => {
+            const mob = appState.mobiles[m.epic] || '';
+            return `<tr>
+              <td class="c-no"><b>#${m.sno}</b></td>
+              <td class="c-name"><b>${esc(m.name)}</b>${memberTags(m)}${suggestionChips(m, f)}</td>
+              <td data-l="${esc(m.relType.replace('નું', ''))}">${esc(m.relName)}</td>
+              <td data-l="ઘર નં." class="muted">${esc(m.house)}</td>
+              <td data-l="ઉંમર">${m.age || '-'} · ${esc(m.gender)}</td>
+              <td data-l="EPIC" class="mono">${esc(m.epic)}</td>
+              <td class="c-mob"><input type="tel" inputmode="numeric" maxlength="10" class="mob-input ${mob.length === 10 ? 'saved' : ''}" placeholder="📱 મોબાઈલ નં." value="${esc(mob)}" onchange="saveMobile('${esc(m.epic)}', this)" /></td>
+              <td class="c-act" style="white-space:nowrap">${L ? '' : `
+                <button class="btn btn-secondary btn-sm" title="બીજા ઘરમાં ખસેડો" onclick="openMove('${esc(m.epic)}')">↪</button>
+                ${appState.allocs[m.epic] ? `<button class="btn btn-secondary btn-sm" title="હાથથી કરેલી ફાળવણી રદ" onclick="undoAlloc('${esc(m.epic)}')">↩</button>` : ''}`}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table></div>
+      </div>`;
+  }
+
+  function toggleAllocPanel(epic) {
+    const el = document.getElementById('alloc_' + epic);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+  function allocateMember(epic) {
+    const id = document.getElementById('sel_' + epic).value;
+    if (!id) { alert('કૃપા કરીને ઘર પસંદ કરો.'); return; }
+    moveMember(epic, id);
+  }
+
+  // ---- Modal ----
+  function openModal(html) { document.getElementById('modalBox').innerHTML = html; document.getElementById('modalBg').classList.remove('hidden'); }
+  function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
+
+  function openMove(epic) {
+    const v = appState.voters.find(x => x.epic === epic);
+    const fams = (appState.familiesBySec[activeSecId] || []).filter(f => !f.isUnmatched && !f.locked && !f.members.includes(v));
+    openModal(`
+      <div style="font-weight:700; margin-bottom:8px;">#${v.sno} ${esc(v.name)} ને ક્યાં ખસેડવા છે?</div>
+      <select id="moveSel"><option value="SELF">🏠 અલગ ઘર (એકલા)</option>
+        ${fams.map(f => `<option value="${esc(f.id)}">${esc(famShort(f))}</option>`).join('')}</select>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">રદ</button>
+        <button class="btn btn-teal btn-sm" onclick="moveMember('${esc(epic)}', document.getElementById('moveSel').value)">✅ ખસેડો</button>
+      </div>`);
+  }
+
+  function openSettings() {
+    openModal(`
+      <h3 style="margin-top:0; color:var(--primary);">⚙️ Supabase જોડાણ</h3>
+      <p class="muted">Project URL: ઉપર લીલું <b>Connect</b> બટન, અથવા Settings → General માં Project ID લઈ https://PROJECT-ID.supabase.co. Key: Settings → API Keys → <b>Publishable key</b>.</p>
+      <label>Project URL</label><input type="text" id="cfgUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.url)}" />
+      <label>Publishable key (sb_publishable_...)</label><input type="password" id="cfgKey" placeholder="eyJ..." value="${esc(cfg.key)}" />
+      <div id="cfgMsg" class="muted"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">રદ</button>
+        <button class="btn btn-secondary btn-sm" onclick="saveSettings(true)">🧹 જોડાણ કાઢો</button>
+        <button class="btn btn-teal btn-sm" onclick="saveSettings(false)">✅ ચકાસો &amp; સેવ</button>
+      </div>`);
+  }
+  async function saveSettings(clear) {
+    let u = clear ? '' : document.getElementById('cfgUrl').value.trim();
+    if (u && !/^https?:\/\//.test(u)) u = /\./.test(u) ? 'https://' + u : `https://${u}.supabase.co`;  // ફક્ત Project ID લખે તો પણ ચાલે
+    u = u.replace(/\/(rest\/v1)?\/?$/, '');
+    const next = clear ? { url: '', key: '' } : { url: u, key: document.getElementById('cfgKey').value.trim() };
+    if (!clear) {
+      const old = cfg; cfg = next;
+      try { await Store.select('parts', 'select=part_no&limit=1'); }
+      catch (e) { cfg = old; document.getElementById('cfgMsg').textContent = '❌ જોડાણ ન થયું: ' + e.message + ' (URL/key અને SQL setup તપાસો)'; return; }
+    }
+    cfg = next;
+    lsSet('ghar_cfg', clear ? null : next);
+    closeModal();
+    applyMode();
+    if (appState.part) openPart(appState.part);
+  }
+  function applyMode() {
+    document.getElementById('localBanner').classList.toggle('hidden', isRemote());
+    renderPending();
+  }
+
+  // ---- યાદી ફેરફાર રિપોર્ટ ----
+  function showChanges() { setView('changes'); renderChanges(); }
+  function renderChanges() {
+    const body = document.getElementById('changesBody');
+    if (!appState.part) { body.innerHTML = '<div class="panel">પહેલાં ભાગ ખોલો.</div>'; return; }
+    const lab = latestLabel();
+    const rolls = appState.rolls;
+    const sec = v => esc(appState.sections[v.secId] || v.secId);
+    const added = appState.voters.filter(v => v.status !== 'removed' && v.firstRoll === lab);
+    const changed = appState.voters.filter(v => v.status !== 'removed' && v.changedRoll === lab && v.prev && !v.prev.note);
+    const removed = appState.voters.filter(v => v.status === 'removed' && v.removedRoll === lab);
+    const review = allFamilies().filter(f => f.review);
+    const brokenLocks = Object.values(appState.locks).filter(l => l.locked && !allFamilies().some(f => f.lock === l));
+    const fam = v => { const f = famOfEpic(v.epic); return f ? esc(houseLabel(f)) + (f.locked ? ' 🔒' : '') : '-'; };
+    const tbl = (rows, cols) => rows.length ? `<div class="table-wrap"><table class="plain"><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="muted">કોઈ નહીં.</div>';
+    const first = rolls.length <= 1;
+    body.innerHTML = `
+      <div class="panel"><h3>અપલોડ ઇતિહાસ</h3>${tbl(rolls, [
+        ['યાદી', r => esc(r.roll_label)], ['ફાઈલ', r => esc(r.file_name)], ['મતદારો', r => r.voter_count],
+        ['નવા', r => r.added], ['કમી', r => r.removed], ['ફેરફાર', r => r.changed], ['ક્યારે', r => esc(new Date(r.uploaded_at).toLocaleString('gu-IN'))]])}</div>
+      ${first ? `<div class="panel">આ ભાગની આ પહેલી યાદી છે. નવી (સુધારેલી) યાદી આવે ત્યારે એ જ રીતે PDF અપલોડ કરો — અહીં નવા / કમી / બદલાયેલા મતદારો દેખાશે.</div>` : `
+      <div class="panel"><h3>❗ લોક થયેલાં ઘર જેમાં ફેરફાર થયો (${review.length + brokenLocks.length})</h3>
+        ${tbl(review, [['ઘર', f => esc(houseLabel(f))], ['મોભી', f => esc(f.headName)],
+          ['શું થયું', f => [...f.missing.map(m => `#${m.sno} ${esc(m.name)} કમી`), ...f.changedMembers.map(m => `#${m.sno} ${esc(m.name)} બદલાયું`)].join('<br>')],
+          ['', f => `<button class="btn btn-sm btn-secondary" onclick="openSociety('${esc(f.secId)}')">ખોલો</button>`]])}
+        ${brokenLocks.length ? `<div class="muted">${brokenLocks.length} લોક થયેલાં ઘરના બધા સભ્યો કમી થયા.</div>` : ''}</div>
+      <div class="panel"><h3>🆕 નવા ઉમેરાયેલા (${added.length})</h3>${tbl(added, [['ક્રમ', v => v.sno], ['નામ', v => esc(v.name)], ['સંબંધ', v => esc(v.relType + ': ' + v.relName)], ['ઘર નં.', v => esc(v.house)], ['વિભાગ', sec], ['હાલ કયા ઘરમાં', fam]])}</div>
+      <div class="panel"><h3>✏️ વિગત બદલાઈ (${changed.length})</h3>${tbl(changed, [['ક્રમ', v => v.sno], ['નામ', v => esc(v.name)],
+        ['પહેલાં', v => Object.entries(v.prev).map(([k, x]) => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(x)}`).join('<br>')],
+        ['હવે', v => Object.keys(v.prev).map(k => `${(CHANGE_FIELDS.find(c => c[0] === k) || [k, k === 'age' ? 'ઉંમર' : k])[1]}: ${esc(k === 'secId' ? v.secId : v[k])}`).join('<br>')], ['હાલ કયા ઘરમાં', fam]])}</div>
+      <div class="panel"><h3>➖ યાદીમાંથી કમી થયેલા (${removed.length})</h3>${tbl(removed, [['જૂનો ક્રમ', v => v.sno], ['નામ', v => esc(v.name)], ['સંબંધ', v => esc(v.relType + ': ' + v.relName)], ['ઘર નં.', v => esc(v.house)], ['EPIC', v => esc(v.epic)]])}</div>`}`;
+  }
+
+  // ---- એડમિન ----
+  async function showAdmin() {
+    if (!IS_ADMIN) return;
+    setView('admin');
+    const body = document.getElementById('adminBody');
+    body.innerHTML = '<div class="panel">⏳ લોડ થાય છે...</div>';
+    try {
+      const parts = await Store.select('parts', 'select=*&order=part_no.asc');
+      const rows = await Promise.all(parts.map(async p => {
+        const q = `part_no=eq.${enc(p.part_no)}`;
+        const [v, l, m, a] = await Promise.all([
+          Store.count('voters', q + '&status=eq.active'), Store.count('locks', q + '&locked=eq.true'),
+          Store.count('mobiles', q + '&mobile=neq.'), Store.count('allocations', q)]);
+        return { p, v, l, m, a };
+      }));
+      const logs = await Store.select('audit_log', 'select=*&order=at.desc&limit=60');
+      const actName = { import: '📤 યાદી અપલોડ', allocate: '✋ ફાળવણી', undo_allocate: '↩ ફાળવણી રદ', lock: '🔒 લોક', unlock: '🔓 અનલોક', relock_reviewed: '✔ ચકાસીને લોક', mobile_import: '📱 જૂના મોબાઈલ' };
+      body.innerHTML = `
+        <div class="panel"><h3>ભાગ મુજબ પ્રગતિ ${isRemote() ? '' : '(ફક્ત આ બ્રાઉઝર)'}</h3>
+          ${rows.length ? `<div class="table-wrap"><table class="plain"><thead><tr><th>ભાગ</th><th>વિધાનસભા</th><th>છેલ્લી યાદી</th><th class="num">મતદારો</th><th class="num">🔒 લોક ઘર</th><th class="num">✋ ફાળવણી</th><th class="num">📱 મોબાઈલ</th><th>છેલ્લો ફેરફાર</th><th></th></tr></thead><tbody>
+          ${rows.map(r => `<tr><td><b>${esc(r.p.part_no)}</b></td><td>${esc(r.p.ac || '')}</td><td>${esc(r.p.roll_label || '')}</td>
+            <td class="num">${r.v}</td><td class="num">${r.l}</td><td class="num">${r.a}</td><td class="num">${r.m}</td>
+            <td>${esc(new Date(r.p.updated_at).toLocaleDateString('gu-IN'))}</td>
+            <td style="white-space:nowrap"><button class="btn btn-sm btn-secondary" onclick="openPart('${esc(r.p.part_no)}')">ખોલો</button>
+              <button class="btn btn-sm btn-secondary" onclick="adminExcel('${esc(r.p.part_no)}')">📊 Excel</button></td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="muted">હજુ કોઈ ભાગ અપલોડ થયો નથી.</div>'}</div>
+        <div class="panel"><h3>છેલ્લી 60 પ્રવૃત્તિ</h3>
+          ${logs.length ? `<div class="table-wrap"><table class="plain"><thead><tr><th>ક્યારે</th><th>ભાગ</th><th>શું</th><th>વિગત</th></tr></thead><tbody>
+          ${logs.map(g => `<tr><td style="white-space:nowrap">${esc(new Date(g.at).toLocaleString('gu-IN'))}</td><td>${esc(g.part_no)}</td>
+            <td>${esc(actName[g.action] || g.action)}</td><td class="muted">${esc(auditText(g))}</td></tr>`).join('')}
+          </tbody></table></div>` : '<div class="muted">કંઈ નથી.</div>'}</div>
+        <p class="muted">આખો ડેટા Supabase → Table Editor માં પણ જોઈ / Excel (CSV) માં ઉતારી શકાય છે.</p>`;
+    } catch (e) {
+      body.innerHTML = `<div class="panel">❌ ${esc(e.message)}</div>`;
+    }
+  }
+  async function adminExcel(part) { await openPart(part); exportPartCSV(); }
+
+  function auditText(g) {
+    const d = g.detail || {};
+    if (g.action === 'import') return `${d.label || ''}: ${d.total} મતદારો, +${d.added} / -${d.removed} / ✏️${d.changed}`;
+    if (g.action === 'allocate') return `${d.name || g.epic} → ${d.to === 'SELF' ? 'અલગ ઘર' : 'EPIC ' + d.to}${d.auto ? ' (સૂચન)' : ''}`;
+    if (g.action === 'lock' || g.action === 'relock_reviewed') return `ઘર ${d.house || ''}, ${d.head || ''} (${(d.members || []).length} સભ્યો)`;
+    if (g.action === 'unlock') return `ઘર ${d.house || ''}, ${d.head || ''} — કારણ: ${d.reason || ''}`;
+    return g.epic || (d.count != null ? String(d.count) : '');
+  }
+
+
+  // =========================================================================
+  // 9. PDF (ઘર / સોસાયટી) અને Excel (CSV)
+  // =========================================================================
+  function familyBlockHtml(f, i) {
+    return `
+      <div style="border:1px solid #94a3b8; border-radius:6px; margin-bottom:10px; page-break-inside:avoid;">
+        <div style="background:${f.locked ? '#dcfce7' : '#e2e8f0'}; padding:5px 10px; font-weight:bold; font-size:13px;">
+          પરિવાર #${i + 1} | ઘર નંબર: ${esc(houseLabel(f))} | મોભી: ${esc(f.headName)} | ${f.members.length} સભ્યો ${f.locked ? '| 🔒 ફાઈનલ' : ''}
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead><tr style="background:#f8fafc; border-bottom:1px solid #cbd5e1;">
+            <th style="padding:4px 6px; text-align:left;">ક્રમ</th><th style="padding:4px 6px; text-align:left;">મતદારનું નામ</th>
+            <th style="padding:4px 6px; text-align:left;">પિતા / પતિનું નામ</th><th style="padding:4px 6px; text-align:left;">ઉંમર/જાતિ</th>
+            <th style="padding:4px 6px; text-align:left;">EPIC</th><th style="padding:4px 6px; text-align:left;">મોબાઈલ નંબર</th></tr></thead>
+          <tbody>${f.members.map(m => `
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:4px 6px;">${m.sno}</td><td style="padding:4px 6px; font-weight:600;">${esc(m.name)}</td>
+              <td style="padding:4px 6px;">${esc(m.relType)}: ${esc(m.relName)}</td><td style="padding:4px 6px;">${m.age || '-'} (${esc(m.gender)})</td>
+              <td style="padding:4px 6px;">${esc(m.epic)}</td><td style="padding:4px 6px; font-weight:600;">${esc(appState.mobiles[m.epic] || '____________')}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+  }
+  function pdfHeader(sub) {
+    return `<h2 style="margin:0 0 4px; color:#1e3a8a;">વિધાનસભા: ${esc(appState.meta.ac)} | ભાગ નં: ${esc(appState.part)}</h2>
+      <h3 style="margin:0 0 4px; color:#0f766e;">${sub}</h3>
+      <div style="font-size:11px; color:#475569; margin-bottom:10px;">યાદી: ${esc(latestLabel() || '')} · તૈયાર: ${esc(new Date().toLocaleString('gu-IN'))}</div>`;
+  }
+  function makePdf(html, filename) {
+    if (typeof html2pdf === 'undefined') { alert('PDF લાઇબ્રેરી લોડ ન થઈ (ઇન્ટરનેટ તપાસો).'); return Promise.resolve(); }
+    const wrap = `<div style="font-family:'Noto Sans Gujarati',sans-serif; padding:14px; color:#000;">${html}</div>`;
+    return html2pdf().set({
+      margin: 8, filename, image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'] }
+    }).from(wrap).save();
+  }
+  function downloadSocietyPDF(secId) {
+    const fams = appState.familiesBySec[secId] || [];
+    if (!fams.length) return;
+    const secName = appState.sections[secId] || `વિભાગ ${secId}`;
+    const locked = fams.filter(f => f.locked).length;
+    return makePdf(pdfHeader(`સોસાયટી / વિભાગ: ${esc(secName)} — ${fams.length} ઘર (🔒 ${locked} ફાઈનલ)`) + fams.map(familyBlockHtml).join(''),
+      `Part_${appState.part}_Society_${secId}.pdf`);
+  }
+  function downloadFamilyPDF(famId) {
+    const f = findFamily(famId);
+    if (!f) return;
+    const secName = appState.sections[f.secId] || '';
+    return makePdf(pdfHeader(`ઘર યાદી — ${esc(secName)}`) + familyBlockHtml(f, 0),
+      `Part_${appState.part}_Ghar_${String(houseLabel(f)).replace(/[^\w઀-૿-]+/g, '_')}.pdf`);
+  }
+  async function downloadAllSocietiesPDF() {
+    const ids = Object.keys(appState.familiesBySec).sort((a, b) => parseInt(a) - parseInt(b));
+    if (!ids.length) { alert('પહેલાં ભાગ ખોલો / PDF અપલોડ કરો!'); return; }
+    for (const id of ids) { setStatus(`⏳ વિભાગ ${id} ની PDF બને છે...`); await downloadSocietyPDF(id); }
+    setStatus('✅ બધી સોસાયટીની PDF તૈયાર.');
+  }
+
+  function csvRows(secIds) {
+    const rows = [['ભાગ', 'વિભાગ', 'ઘર નંબર', 'ઘર સ્થિતિ', 'મોભી', 'ક્રમ', 'મતદારનું નામ', 'સંબંધ', 'પિતા/પતિનું નામ', 'ઉંમર', 'જાતિ', 'EPIC', 'મોબાઈલ નંબર']];
+    secIds.forEach(secId => (appState.familiesBySec[secId] || []).forEach(f => f.members.forEach(m => rows.push([
+      appState.part, appState.sections[secId] || secId, houseLabel(f), f.locked ? 'લોક' : (f.isUnmatched ? 'ઘર વગર' : 'બાકી'),
+      f.headName, m.sno, m.name, m.relType, m.relName, m.age, m.gender, m.epic, appState.mobiles[m.epic] || '']))));
+    return rows;
+  }
+  function saveCsv(rows, filename) {
+    const csv = '﻿' + rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = filename;
+    a.click();
+  }
+  function exportSocietyCSV(secId) { saveCsv(csvRows([secId]), `Part_${appState.part}_Society_${secId}.csv`); }
+  function exportPartCSV() {
+    const ids = Object.keys(appState.familiesBySec).sort((a, b) => parseInt(a) - parseInt(b));
+    if (!ids.length) { alert('પહેલાં ભાગ ખોલો!'); return; }
+    saveCsv(csvRows(ids), `Part_${appState.part}_Ghar_Yadi.csv`);
+  }
+
+  // =========================================================================
+  // 10. શરૂઆત
+  // =========================================================================
+  document.getElementById('pdfFileInput').addEventListener('change', e => { handlePdfFile(e.target.files[0]); e.target.value = ''; });
+  // આખા પેજ પર PDF મૂકી શકાય
+  document.addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('dragover'); });
+  document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('dragover'); });
+  document.addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('dragover'); if (e.dataTransfer.files[0]) handlePdfFile(e.dataTransfer.files[0]); });
+  document.getElementById('partForm').addEventListener('submit', e => { e.preventDefault(); openPart(document.getElementById('partInput').value); });
+  document.getElementById('btnSettings').addEventListener('click', openSettings);
+  document.getElementById('searchInput').addEventListener('input', renderActiveSociety);
+  document.getElementById('famFilter').addEventListener('change', renderActiveSociety);
+  let adminLocked = false;
+  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg' && !adminLocked) closeModal(); });
+  window.addEventListener('online', () => flushPending(false));
+
+  // ---- એડમિન પેનલ (અલગ લિંક + PIN) ----
+  async function sha256(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function adminGate() {
+    document.title = 'એડમિન — ઘર યાદી';
+    document.querySelector('.brand small').textContent = 'એડમિન પેનલ — બધા ભાગનો ડેટા';
+    let ok = false;
+    try { ok = sessionStorage.getItem('ghar_admin') === ADMIN_PIN_HASH; } catch (e) { /* ignore */ }
+    if (ok) { adminReady(); return; }
+    adminLocked = true;
+    openModal(`<form onsubmit="event.preventDefault(); checkAdminPin();">
+      <h3>🔐 એડમિન પેનલ</h3><p class="muted">આગળ વધવા PIN લખો.</p>
+      <input type="password" id="adminPin" inputmode="numeric" autocomplete="off" style="width:100%;padding:10px;font-size:20px;letter-spacing:6px;text-align:center;border:1px solid var(--line-2);border-radius:10px;" />
+      <div id="pinMsg" class="muted" style="min-height:22px;margin:6px 0;"></div>
+      <button class="btn b-ink" style="width:100%;justify-content:center;" type="submit">ખોલો</button></form>`);
+    setTimeout(() => document.getElementById('adminPin')?.focus(), 50);
+  }
+  async function checkAdminPin() {
+    const v = (document.getElementById('adminPin').value || '').trim();
+    if (await sha256('gharyadi:' + v) !== ADMIN_PIN_HASH) {
+      document.getElementById('pinMsg').textContent = '❌ PIN ખોટો છે.';
+      document.getElementById('adminPin').value = '';
+      return;
+    }
+    try { sessionStorage.setItem('ghar_admin', ADMIN_PIN_HASH); } catch (e) { /* ignore */ }
+    adminLocked = false;
+    closeModal();
+    adminReady();
+  }
+  function adminReady() {
+    document.getElementById('btnAdmin').classList.remove('hidden');
+    applyMode();
+    flushPending(false);
+    showAdmin();
+  }
+
+  if (IS_ADMIN) adminGate();
+  else {
+  applyMode();
+  flushPending(false);
+  {
+    const startPart = new URLSearchParams(location.search).get('part') || lsGet('ghar_last_part', '');
+    if (startPart) openPart(startPart); else showHome();
+  }
+  }
+
+</script>
+</body>
+</html>
