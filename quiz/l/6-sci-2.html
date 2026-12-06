@@ -872,9 +872,7 @@ route();
 
 /* ===== ફોલો કરો પોપ-અપ ===== */
 (function(){const FB='https://www.facebook.com/sanjay.katba',IG='https://www.instagram.com/sanju_13787';
-let seen=false;try{seen=sessionStorage.getItem('pp_follow')}catch(e){}
-if(seen)return;
-setTimeout(()=>{try{sessionStorage.setItem('pp_follow','1')}catch(e){}
+setTimeout(()=>{if(document.getElementById('ppf'))return;
 const d=document.createElement('div');d.id='ppf';
 d.innerHTML=`<style>#ppf{position:fixed;inset:0;background:#0007;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;animation:ppfi .3s}
 @keyframes ppfi{from{opacity:0}to{opacity:1}}
