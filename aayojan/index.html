@@ -199,6 +199,25 @@ html.dark .apr{color:#0a1a44}
 @media print{.side,.top,.dnav button,.dnav input,.tabs,.foot{display:none!important}.main{margin:0}.wrap{padding:0}}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');})();</script>
+<style id="fpop-css">
+#fpop{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(6,14,40,.62);backdrop-filter:blur(3px);padding:18px}
+#fpop.show{display:flex;animation:fpf .25s ease}
+@keyframes fpf{from{opacity:0}to{opacity:1}}
+#fpop .bx{background:#fff;border-radius:24px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;position:relative;animation:fpz .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fpz{from{transform:scale(.85)}to{transform:none}}
+#fpop .tp{background:linear-gradient(120deg,#0a1a44,#1b3a8f);color:#fff;padding:22px 20px 18px}
+#fpop .tp .av{width:64px;height:64px;border-radius:50%;background:#ffc928;color:#0a1a44;display:grid;place-items:center;font-size:30px;margin:0 auto 8px;box-shadow:0 6px 0 #f2a900}
+#fpop .tp b{display:block;font-size:20px}#fpop .tp span{color:#ffc928;font-size:13.5px;font-weight:600}
+#fpop .bd{padding:16px 18px 18px}
+#fpop .bd p{color:#4a5678;font-size:14px;margin-bottom:14px;line-height:1.5}
+#fpop a.fb,#fpop a.ig,#fpop a.wa{display:flex;align-items:center;gap:12px;justify-content:center;text-decoration:none;color:#fff;font-weight:700;font-size:16px;border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:transform .15s}
+#fpop a:hover{transform:translateY(-2px)}
+#fpop a.fb{background:#1877f2}#fpop a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4)}#fpop a.wa{background:#25d366}
+#fpop a i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:15px}
+#fpop .cl{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+#fpop .lt{border:0;background:none;color:#5b6785;font:inherit;font-weight:600;margin-top:4px;cursor:pointer;text-decoration:underline}
+html.dark #fpop .bx{background:#131a33}html.dark #fpop .bd p{color:#c3cbe3}html.dark #fpop .lt{color:#9aa6c4}
+</style>
 </head>
 <body>
 <aside class="side" id="side">
@@ -413,6 +432,19 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 // refresh daily automatically when date changes (page kept open overnight)
 let lastToday=iso(new Date());setInterval(()=>{const t=iso(new Date());if(t!==lastToday){lastToday=t;curDay=null;render();}},60000);
 render();
+</script>
+<div id="fpop" role="dialog" aria-modal="true"><div class="bx"><button class="cl" aria-label="બંધ કરો" onclick="fpClose()">✕</button>
+<div class="tp"><div class="av">🙏</div><b>સંજય કતબા</b><span>શૈક્ષણિક આયોજન 2026-27</span></div>
+<div class="bd"><p>નવું આયોજન, PDF અને શૈક્ષણિક સાહિત્ય સૌથી પહેલાં મેળવવા માટે અમને <b>Facebook</b> અને <b>Instagram</b> પર ફૉલો કરો.</p>
+<a class="fb" href="https://facebook.com/sanjay.katba" target="_blank" rel="noopener" onclick="fpClose()"><i>f</i>Facebook પર ફૉલો કરો</a>
+<a class="ig" href="https://instagram.com/sanju_13787" target="_blank" rel="noopener" onclick="fpClose()"><i>◎</i>Instagram પર ફૉલો કરો</a>
+<a class="wa" href="https://wa.me/919687613787" target="_blank" rel="noopener" onclick="fpClose()"><i>✆</i>WhatsApp : 96876 13787</a>
+<button class="lt" onclick="fpClose()">પછી, હમણાં વેબસાઇટ જુઓ ➜</button></div></div></div>
+<script>
+function fpClose(){document.getElementById('fpop').classList.remove('show')}
+document.getElementById('fpop').addEventListener('click',e=>{if(e.target.id==='fpop')fpClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fpClose()});
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('fpop').classList.add('show'),700));
 </script>
 </body>
 </html>
