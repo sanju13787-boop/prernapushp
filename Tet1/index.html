@@ -215,60 +215,36 @@ h2.page-h{font-size:1.5rem;color:var(--brand);margin:0 0 4px;font-weight:700;tex
 </style>
 </head>
 <body>
-<style>
-#fpop{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-#fpop .fbox{background:#fff;color:#0f172a;border-radius:20px;max-width:380px;width:100%;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;animation:fpin .25s ease-out}
-@keyframes fpin{from{transform:translateY(20px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){#fpop .fbox{animation:none}}
-#fpop .fx{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:#f1f5f9;border-radius:50%;font-size:1.2rem;cursor:pointer;color:#334155}
-#fpop .fav{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
-#fpop h3{margin:0 0 4px;font-size:1.2rem}
-#fpop p{margin:0 0 14px;color:#475569;font-size:.93rem;line-height:1.5}
-#fpop a.fbtn{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px;margin:8px 0;min-height:48px;font-size:1rem}
-#fpop a.fb{background:#1877f2}
-#fpop a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
-#fpop .flater{background:none;border:0;color:#64748b;font:inherit;font-size:.9rem;margin-top:6px;cursor:pointer;padding:8px;min-height:40px}
-#fbfab{position:fixed;left:12px;bottom:14px;z-index:55;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(45deg,#1877f2,#dd2a7b);color:#fff;font:inherit;font-weight:700;font-size:.85rem;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer}
-body:has(#runner) #fbfab{display:none}
+<style id="fpop-css">
+#fpop{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(6,14,40,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:18px}
+#fpop.show{display:flex;animation:fpf .25s ease}
+@keyframes fpf{from{opacity:0}to{opacity:1}}
+#fpop .bx{background:#fff;border-radius:24px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;position:relative;animation:fpz .3s cubic-bezier(.2,1.4,.4,1);font-family:inherit}
+@keyframes fpz{from{transform:scale(.85)}to{transform:none}}
+#fpop .tp{background:linear-gradient(120deg,#0a1a44,#1b3a8f);color:#fff;padding:22px 20px 18px}
+#fpop .tp .av{width:64px;height:64px;border-radius:50%;background:#ffc928;color:#0a1a44;display:grid;place-items:center;font-size:30px;margin:0 auto 8px;box-shadow:0 6px 0 #f2a900}
+#fpop .tp b{display:block;font-size:20px}#fpop .tp span{color:#ffc928;font-size:13.5px;font-weight:600}
+#fpop .bd{padding:16px 18px 18px}
+#fpop .bd p{color:#4a5678;font-size:14px;margin:0 0 14px;line-height:1.5}
+#fpop a.fb,#fpop a.ig,#fpop a.wa{display:flex;align-items:center;gap:12px;justify-content:center;text-decoration:none;color:#fff;font-weight:700;font-size:16px;border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:transform .15s}
+#fpop a:hover{transform:translateY(-2px)}
+#fpop a.fb{background:#1877f2}#fpop a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4)}#fpop a.wa{background:#25d366}
+#fpop a i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:15px}
+#fpop .cl{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+#fpop .lt{border:0;background:none;color:#5b6785;font:inherit;font-weight:600;margin-top:4px;cursor:pointer;text-decoration:underline;padding:8px}
+[data-theme="dark"] #fpop .bx{background:#131a33}[data-theme="dark"] #fpop .bd p{color:#c3cbe3}[data-theme="dark"] #fpop .lt{color:#9aa6c4}
 </style>
+<div id="fpop" class="show" role="dialog" aria-modal="true" aria-label="Facebook અને Instagram પર ફૉલો કરો"><div class="bx"><button class="cl" aria-label="બંધ કરો" onclick="fpClose()">✕</button>
+<div class="tp"><div class="av">🙏</div><b>સંજય કતબા</b><span>TET-1 સંપૂર્ણ માર્ગદર્શિકા 2026</span></div>
+<div class="bd"><p>TET-1 નાં નવાં મોડેલ પેપર, અપડેટ અને શૈક્ષણિક સાહિત્ય સૌથી પહેલાં મેળવવા માટે અમને <b>Facebook</b> અને <b>Instagram</b> પર ફૉલો કરો.</p>
+<a class="fb" href="https://facebook.com/sanjay.katba" target="_blank" rel="noopener" onclick="fpClose()"><i>f</i>Facebook પર ફૉલો કરો</a>
+<a class="ig" href="https://instagram.com/sanju_13787" target="_blank" rel="noopener" onclick="fpClose()"><i>◎</i>Instagram પર ફૉલો કરો</a>
+<a class="wa" href="https://wa.me/919687613787" target="_blank" rel="noopener" onclick="fpClose()"><i>✆</i>WhatsApp : 96876 13787</a>
+<button class="lt" onclick="fpClose()">પછી, હમણાં તૈયારી શરૂ કરો ➜</button></div></div></div>
 <script>
-(function(){
- var FB='https://www.facebook.com/sanjay.katba', IG='https://www.instagram.com/sanju_13787';
- function get(k){try{return localStorage.getItem('tet:follow:'+k);}catch(e){return null;}}
- function put(k,v){try{localStorage.setItem('tet:follow:'+k,v);}catch(e){}}
- function show(){
-  if(document.getElementById('fpop'))return;
-  var w=document.createElement('div');w.id='fpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Facebook અને Instagram પર ફોલો કરો');
-  w.innerHTML='<div class="fbox"><button class="fx" aria-label="બંધ કરો">✕</button>'+
-   '<div class="fav">સં</div><h3>સંજય કતબા સાથે જોડાઓ</h3>'+
-   '<p>TET-1 ની નવી સામગ્રી, મોડેલ પેપર અને અપડેટ સૌથી પહેલાં મેળવવા માટે Facebook અને Instagram પર ફોલો કરો.</p>'+
-   '<a class="fbtn fb" href="'+FB+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg> Facebook પર ફોલો કરો</a>'+
-   '<a class="fbtn ig" href="'+IG+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg> Instagram પર ફોલો કરો</a>'+
-   '<button class="flater">પછીથી</button></div>';
-  document.body.appendChild(w);
-  function close(){w.remove();}
-  w.querySelector('.fx').onclick=function(){put('later',Date.now());close();};
-  w.querySelector('.flater').onclick=function(){put('later',Date.now());close();};
-  w.onclick=function(e){if(e.target===w){put('later',Date.now());close();}};
-  w.querySelectorAll('a.fbtn').forEach(function(a){a.addEventListener('click',function(){put(a.classList.contains('fb')?'fb':'ig','1');if(get('fb')&&get('ig'))setTimeout(close,300);});});
-  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc);}});
-  w.querySelector('a.fbtn').focus();
- }
- function due(){
-  if(get('fb')&&get('ig'))return false;
-  var l=+get('later')||0;return Date.now()-l>2*86400000;   // ask again after 2 days
- }
- function tryShow(n){
-  if(document.getElementById('runner')||document.querySelector('.sheet')){if(n<40)setTimeout(function(){tryShow(n+1);},15000);return;}
-  show();
- }
- function start(){
-  if(document.getElementById('fbfab'))return;
-  tryShow(0);   // every visit, right away
-  var b=document.createElement('button');b.id='fbfab';b.textContent='👍 ફોલો કરો';b.setAttribute('aria-label','Facebook અને Instagram પર ફોલો કરો');b.onclick=show;document.body.appendChild(b);
- }
- start();
-})();
+function fpClose(){var p=document.getElementById('fpop');if(p)p.classList.remove('show');}
+document.getElementById('fpop').addEventListener('click',function(e){if(e.target.id==='fpop')fpClose();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fpClose();});
 </script>
 
 <div id="app">
