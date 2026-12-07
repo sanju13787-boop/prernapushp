@@ -266,6 +266,9 @@ table.member-table tr:nth-child(even) td{background:#fcfcfa}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
 .mob-input{width:128px;padding:7px 9px;border:1px solid var(--line-2);border-radius:8px;font-family:ui-monospace,monospace;font-size:16px;background:#fff}
 .mob-input.saved{border-color:#7cc49c;background:var(--green-soft)}
+.mob-wrap{display:flex;align-items:center;gap:6px}
+.call{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 2px 6px rgba(18,128,74,.35);text-decoration:none}
+.call:active{transform:scale(.94)}
 @media(max-width:760px){
   table.member-table thead{display:none}
   table.member-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border-top:1px solid #efede6}
@@ -275,7 +278,8 @@ table.member-table tr:nth-child(even) td{background:#fcfcfa}
   table.member-table td.c-name{grid-column:1;grid-row:1}
   table.member-table td.c-mob,table.member-table td.c-act{grid-column:1/-1}
   table.member-table td.c-act{display:flex;gap:6px}
-  .mob-input{width:100%}
+  .mob-wrap .mob-input{flex:1;width:auto}
+  .call{width:44px;height:44px}
 }
 .sidebar{background:var(--card);border:1px solid #f1c79e;border-top:5px solid var(--saffron);border-radius:var(--r);padding:12px;position:sticky;top:160px;max-height:calc(100vh - 180px);overflow-y:auto}
 .sidebar h3{font-size:1rem;color:#8a4210;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
@@ -1449,9 +1453,28 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
     rerender();
   }
 
+  // મોબાઈલ ખાનું + 📞 કૉલ બટન (10 અંક હોય ત્યારે જ દેખાય; દબાવતાં સીધો કૉલ)
+  const PHONE_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+  function mobCell(epic) {
+    const mob = appState.mobiles[epic] || '';
+    const ok = /^\d{10}$/.test(mob);
+    return `<div class="mob-wrap"><input type="tel" inputmode="numeric" maxlength="10" class="mob-input ${ok ? 'saved' : ''}" placeholder="📱 મોબાઈલ નં." value="${esc(mob)}"
+        oninput="liveCall(this)" onchange="saveMobile('${esc(epic)}', this)" />
+      <a class="call ${ok ? '' : 'hidden'}" href="${ok ? 'tel:+91' + mob : '#'}" title="કૉલ કરો" aria-label="કૉલ કરો">${PHONE_SVG}</a></div>`;
+  }
+  function liveCall(inputEl) {
+    const val = (inputEl.value || '').replace(/\D/g, '').slice(0, 10);
+    const a = inputEl.parentElement && inputEl.parentElement.querySelector('a.call');
+    if (!a) return;
+    const ok = val.length === 10;
+    a.classList.toggle('hidden', !ok);
+    a.href = ok ? 'tel:+91' + val : '#';
+  }
+
   function saveMobile(epic, inputEl) {
     const val = (inputEl.value || '').replace(/\D/g, '').slice(0, 10);
     inputEl.value = val;
+    liveCall(inputEl);
     if ((appState.mobiles[epic] || '') === val) return;
     if (val && val.length !== 10) { inputEl.classList.remove('saved'); inputEl.title = '10 અંક જોઈએ'; return; }
     appState.mobiles[epic] = val;
@@ -1669,7 +1692,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
         <div>ઘર નં: <b>${esc(m.house || 'નથી')}</b> | ઉંમર: ${m.age || '-'} (${esc(m.gender)})</div>
         ${suggestionChips(m)}
         <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <input type="tel" maxlength="10" class="mob-input" placeholder="મોબાઈલ નં." value="${esc(appState.mobiles[m.epic] || '')}" onchange="saveMobile('${esc(m.epic)}', this)" />
+          ${mobCell(m.epic)}
           <button class="btn btn-primary btn-sm" onclick="toggleAllocPanel('${esc(m.epic)}')">✏️ ઘરમાં ફાળવો</button>
           <button class="btn btn-secondary btn-sm" onclick="moveMember('${esc(m.epic)}','SELF')">🏠 અલગ ઘર</button>
         </div>
@@ -1712,7 +1735,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 12px 40
               <td data-l="ઘર નં." class="muted">${esc(m.house)}</td>
               <td data-l="ઉંમર">${m.age || '-'} · ${esc(m.gender)}</td>
               <td data-l="EPIC" class="mono">${esc(m.epic)}</td>
-              <td class="c-mob"><input type="tel" inputmode="numeric" maxlength="10" class="mob-input ${mob.length === 10 ? 'saved' : ''}" placeholder="📱 મોબાઈલ નં." value="${esc(mob)}" onchange="saveMobile('${esc(m.epic)}', this)" /></td>
+              <td class="c-mob">${mobCell(m.epic)}</td>
               <td class="c-act" style="white-space:nowrap">${L ? '' : `
                 <button class="btn btn-secondary btn-sm" title="બીજા ઘરમાં ખસેડો" onclick="openMove('${esc(m.epic)}')">↪</button>
                 ${appState.allocs[m.epic] ? `<button class="btn btn-secondary btn-sm" title="હાથથી કરેલી ફાળવણી રદ" onclick="undoAlloc('${esc(m.epic)}')">↩</button>` : ''}`}</td>
