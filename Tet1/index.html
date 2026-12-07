@@ -507,7 +507,6 @@ function pDaily(){
  c.appendChild(hero({c:['#0e7490','#22d3ee'],icon:'📅',kick:'TET-I 2027 તૈયારી',title:'દૈનિક પેપર',sub:`${fmtD(DSTART)} થી ${fmtD(dDate(DN))} – રોજ એક પેપર · જાહેરનામાના અભ્યાસક્રમ મુજબ 5 વિભાગ × 30 પ્રશ્નો`,
   stats:[[DN,'પેપર'],['150','પ્રશ્ન દરેક'],[Math.max(0,daysToExam()),'દિવસ બાકી'],[Array.from({length:DN},(_,i)=>i+1).filter(n=>ls('paper-best:d'+n,null)!=null).length,'આપ્યાં']]}));
  c.appendChild(todayCard());
- c.appendChild(el('div','card','<b>આ પેપર કેવી રીતે બન્યાં?</b><div class="page-sub" style="margin-top:6px;line-height:1.6">TET-I 2027 ના જાહેરનામા મુજબનું માળખું: વિભાગ 1 (બાળ વિકાસ 15 + સમાવેશી 5 + અધ્યયન 10), વિભાગ 2 અને 3 (ગદ્યખંડ + કાવ્ય 15 + ભાષા પદ્ધતિ 15), વિભાગ 4 (વિષયવસ્તુ 15 + પદ્ધતિ 15), વિભાગ 5 (પર્યાવરણ 10 + પદ્ધતિ 10 + રીઝનિંગ/GK 5 + વર્તમાન પ્રવાહો 5). એક પેપરમાં એક પણ પ્રશ્ન બે વાર નથી, અને સળંગ બે પ્રશ્નોના જવાબ એક જ વિકલ્પ (A/B/C/D) માં નથી. ટેસ્ટ વચ્ચે ⏸ થોભો બટન છે.</div>'));
  const g=el('div','grid c2');const t=todayDailyNo();
  for(let n=1;n<=DN;n++){const d=dDate(n),st=dailyStatus(n);
   const col=st.k==='done'?'#15803d':st.k==='today'?'#0e7490':st.k==='run'?'#b45309':'#64748b';
