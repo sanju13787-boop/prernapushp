@@ -813,5 +813,59 @@ buildNav();
 const start=location.hash.slice(1);
 go(start&&NAV.flatMap(g=>g.items).some(i=>i.id===start.split(':')[0]||['th','bankq','paper','oldp'].includes(start.split(':')[0]))?start:'home',false);
 </script>
+
+<style>
+#fpop{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#fpop .fbox{background:#fff;color:#0f172a;border-radius:20px;max-width:380px;width:100%;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;animation:fpin .25s ease-out}
+@keyframes fpin{from{transform:translateY(20px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#fpop .fbox{animation:none}}
+#fpop .fx{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:#f1f5f9;border-radius:50%;font-size:1.2rem;cursor:pointer;color:#334155}
+#fpop .fav{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+#fpop h3{margin:0 0 4px;font-size:1.2rem}
+#fpop p{margin:0 0 14px;color:#475569;font-size:.93rem;line-height:1.5}
+#fpop a.fbtn{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px;margin:8px 0;min-height:48px;font-size:1rem}
+#fpop a.fb{background:#1877f2}
+#fpop a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+#fpop .flater{background:none;border:0;color:#64748b;font:inherit;font-size:.9rem;margin-top:6px;cursor:pointer;padding:8px;min-height:40px}
+#fbfab{position:fixed;left:12px;bottom:14px;z-index:55;border:0;border-radius:999px;padding:9px 14px;background:linear-gradient(45deg,#1877f2,#dd2a7b);color:#fff;font:inherit;font-weight:700;font-size:.85rem;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer}
+body:has(#runner) #fbfab{display:none}
+</style>
+<script>
+(function(){
+ var FB='https://www.facebook.com/sanjay.katba', IG='https://www.instagram.com/sanju_13787';
+ function get(k){try{return localStorage.getItem('tet:follow:'+k);}catch(e){return null;}}
+ function put(k,v){try{localStorage.setItem('tet:follow:'+k,v);}catch(e){}}
+ function show(){
+  if(document.getElementById('fpop'))return;
+  var w=document.createElement('div');w.id='fpop';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Facebook અને Instagram પર ફોલો કરો');
+  w.innerHTML='<div class="fbox"><button class="fx" aria-label="બંધ કરો">✕</button>'+
+   '<div class="fav">સં</div><h3>સંજય કતબા સાથે જોડાઓ</h3>'+
+   '<p>TET-1 ની નવી સામગ્રી, મોડેલ પેપર અને અપડેટ સૌથી પહેલાં મેળવવા માટે Facebook અને Instagram પર ફોલો કરો.</p>'+
+   '<a class="fbtn fb" href="'+FB+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.9c0-.6.4-.9 1-.9z"/></svg> Facebook પર ફોલો કરો</a>'+
+   '<a class="fbtn ig" href="'+IG+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg> Instagram પર ફોલો કરો</a>'+
+   '<button class="flater">પછીથી</button></div>';
+  document.body.appendChild(w);
+  function close(){w.remove();}
+  w.querySelector('.fx').onclick=function(){put('later',Date.now());close();};
+  w.querySelector('.flater').onclick=function(){put('later',Date.now());close();};
+  w.onclick=function(e){if(e.target===w){put('later',Date.now());close();}};
+  w.querySelectorAll('a.fbtn').forEach(function(a){a.addEventListener('click',function(){put(a.classList.contains('fb')?'fb':'ig','1');if(get('fb')&&get('ig'))setTimeout(close,300);});});
+  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc);}});
+  w.querySelector('a.fbtn').focus();
+ }
+ function due(){
+  if(get('fb')&&get('ig'))return false;
+  var l=+get('later')||0;return Date.now()-l>2*86400000;   // ask again after 2 days
+ }
+ function tryShow(n){
+  if(document.getElementById('runner')||document.querySelector('.sheet')){if(n<40)setTimeout(function(){tryShow(n+1);},15000);return;}
+  show();
+ }
+ window.addEventListener('load',function(){
+  if(due())setTimeout(function(){tryShow(0);},4000);
+  var b=document.createElement('button');b.id='fbfab';b.textContent='👍 ફોલો કરો';b.setAttribute('aria-label','Facebook અને Instagram પર ફોલો કરો');b.onclick=show;document.body.appendChild(b);
+ });
+})();
+</script>
 </body>
 </html>
